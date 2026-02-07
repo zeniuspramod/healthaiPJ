@@ -334,6 +334,16 @@ export type EmergencyContact = $Result.DefaultSelection<Prisma.$EmergencyContact
  */
 export type PatientDocument = $Result.DefaultSelection<Prisma.$PatientDocumentPayload>
 /**
+ * Model PatientSocialHistory
+ * 
+ */
+export type PatientSocialHistory = $Result.DefaultSelection<Prisma.$PatientSocialHistoryPayload>
+/**
+ * Model SocialHistoryRecord
+ * 
+ */
+export type SocialHistoryRecord = $Result.DefaultSelection<Prisma.$SocialHistoryRecordPayload>
+/**
  * Model GSTConfiguration
  * 
  */
@@ -668,7 +678,8 @@ export const RecordStatus: {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
   ARCHIVED: 'ARCHIVED',
-  DELETED: 'DELETED'
+  DELETED: 'DELETED',
+  ANONYMIZED: 'ANONYMIZED'
 };
 
 export type RecordStatus = (typeof RecordStatus)[keyof typeof RecordStatus]
@@ -1837,6 +1848,26 @@ export class PrismaClient<
   get patientDocument(): Prisma.PatientDocumentDelegate<ExtArgs>;
 
   /**
+   * `prisma.patientSocialHistory`: Exposes CRUD operations for the **PatientSocialHistory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PatientSocialHistories
+    * const patientSocialHistories = await prisma.patientSocialHistory.findMany()
+    * ```
+    */
+  get patientSocialHistory(): Prisma.PatientSocialHistoryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.socialHistoryRecord`: Exposes CRUD operations for the **SocialHistoryRecord** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SocialHistoryRecords
+    * const socialHistoryRecords = await prisma.socialHistoryRecord.findMany()
+    * ```
+    */
+  get socialHistoryRecord(): Prisma.SocialHistoryRecordDelegate<ExtArgs>;
+
+  /**
    * `prisma.gSTConfiguration`: Exposes CRUD operations for the **GSTConfiguration** model.
     * Example usage:
     * ```ts
@@ -2880,6 +2911,8 @@ export namespace Prisma {
     PatientContact: 'PatientContact',
     EmergencyContact: 'EmergencyContact',
     PatientDocument: 'PatientDocument',
+    PatientSocialHistory: 'PatientSocialHistory',
+    SocialHistoryRecord: 'SocialHistoryRecord',
     GSTConfiguration: 'GSTConfiguration',
     GSTReport: 'GSTReport',
     Payment: 'Payment',
@@ -2949,7 +2982,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "consentFormTemplate" | "patientConsent" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
+      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "consentFormTemplate" | "patientConsent" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "patientSocialHistory" | "socialHistoryRecord" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7430,6 +7463,146 @@ export namespace Prisma {
           count: {
             args: Prisma.PatientDocumentCountArgs<ExtArgs>
             result: $Utils.Optional<PatientDocumentCountAggregateOutputType> | number
+          }
+        }
+      }
+      PatientSocialHistory: {
+        payload: Prisma.$PatientSocialHistoryPayload<ExtArgs>
+        fields: Prisma.PatientSocialHistoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PatientSocialHistoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PatientSocialHistoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          findFirst: {
+            args: Prisma.PatientSocialHistoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PatientSocialHistoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          findMany: {
+            args: Prisma.PatientSocialHistoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>[]
+          }
+          create: {
+            args: Prisma.PatientSocialHistoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          createMany: {
+            args: Prisma.PatientSocialHistoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PatientSocialHistoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>[]
+          }
+          delete: {
+            args: Prisma.PatientSocialHistoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          update: {
+            args: Prisma.PatientSocialHistoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.PatientSocialHistoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PatientSocialHistoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PatientSocialHistoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PatientSocialHistoryPayload>
+          }
+          aggregate: {
+            args: Prisma.PatientSocialHistoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePatientSocialHistory>
+          }
+          groupBy: {
+            args: Prisma.PatientSocialHistoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PatientSocialHistoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PatientSocialHistoryCountArgs<ExtArgs>
+            result: $Utils.Optional<PatientSocialHistoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      SocialHistoryRecord: {
+        payload: Prisma.$SocialHistoryRecordPayload<ExtArgs>
+        fields: Prisma.SocialHistoryRecordFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SocialHistoryRecordFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SocialHistoryRecordFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          findFirst: {
+            args: Prisma.SocialHistoryRecordFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SocialHistoryRecordFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          findMany: {
+            args: Prisma.SocialHistoryRecordFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>[]
+          }
+          create: {
+            args: Prisma.SocialHistoryRecordCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          createMany: {
+            args: Prisma.SocialHistoryRecordCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SocialHistoryRecordCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>[]
+          }
+          delete: {
+            args: Prisma.SocialHistoryRecordDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          update: {
+            args: Prisma.SocialHistoryRecordUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          deleteMany: {
+            args: Prisma.SocialHistoryRecordDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SocialHistoryRecordUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SocialHistoryRecordUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SocialHistoryRecordPayload>
+          }
+          aggregate: {
+            args: Prisma.SocialHistoryRecordAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSocialHistoryRecord>
+          }
+          groupBy: {
+            args: Prisma.SocialHistoryRecordGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SocialHistoryRecordGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SocialHistoryRecordCountArgs<ExtArgs>
+            result: $Utils.Optional<SocialHistoryRecordCountAggregateOutputType> | number
           }
         }
       }
@@ -12163,12 +12336,14 @@ export namespace Prisma {
     contacts: number
     emergencyContacts: number
     documents: number
+    socialHistoryRecords: number
   }
 
   export type PatientCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     contacts?: boolean | PatientCountOutputTypeCountContactsArgs
     emergencyContacts?: boolean | PatientCountOutputTypeCountEmergencyContactsArgs
     documents?: boolean | PatientCountOutputTypeCountDocumentsArgs
+    socialHistoryRecords?: boolean | PatientCountOutputTypeCountSocialHistoryRecordsArgs
   }
 
   // Custom InputTypes
@@ -12201,6 +12376,13 @@ export namespace Prisma {
    */
   export type PatientCountOutputTypeCountDocumentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PatientDocumentWhereInput
+  }
+
+  /**
+   * PatientCountOutputType without action
+   */
+  export type PatientCountOutputTypeCountSocialHistoryRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SocialHistoryRecordWhereInput
   }
 
 
@@ -100739,6 +100921,9 @@ export namespace Prisma {
     bloodGroup: string | null
     maritalStatus: string | null
     aadhaarNumber: string | null
+    aadhaarEncrypted: string | null
+    aadhaarIndex: string | null
+    aadhaarMasked: string | null
     abhaId: string | null
     abhaAddress: string | null
     abhaLinked: boolean | null
@@ -100804,6 +100989,9 @@ export namespace Prisma {
     bloodGroup: string | null
     maritalStatus: string | null
     aadhaarNumber: string | null
+    aadhaarEncrypted: string | null
+    aadhaarIndex: string | null
+    aadhaarMasked: string | null
     abhaId: string | null
     abhaAddress: string | null
     abhaLinked: boolean | null
@@ -100869,6 +101057,9 @@ export namespace Prisma {
     bloodGroup: number
     maritalStatus: number
     aadhaarNumber: number
+    aadhaarEncrypted: number
+    aadhaarIndex: number
+    aadhaarMasked: number
     abhaId: number
     abhaAddress: number
     abhaLinked: number
@@ -100936,6 +101127,9 @@ export namespace Prisma {
     bloodGroup?: true
     maritalStatus?: true
     aadhaarNumber?: true
+    aadhaarEncrypted?: true
+    aadhaarIndex?: true
+    aadhaarMasked?: true
     abhaId?: true
     abhaAddress?: true
     abhaLinked?: true
@@ -101001,6 +101195,9 @@ export namespace Prisma {
     bloodGroup?: true
     maritalStatus?: true
     aadhaarNumber?: true
+    aadhaarEncrypted?: true
+    aadhaarIndex?: true
+    aadhaarMasked?: true
     abhaId?: true
     abhaAddress?: true
     abhaLinked?: true
@@ -101066,6 +101263,9 @@ export namespace Prisma {
     bloodGroup?: true
     maritalStatus?: true
     aadhaarNumber?: true
+    aadhaarEncrypted?: true
+    aadhaarIndex?: true
+    aadhaarMasked?: true
     abhaId?: true
     abhaAddress?: true
     abhaLinked?: true
@@ -101204,6 +101404,9 @@ export namespace Prisma {
     bloodGroup: string | null
     maritalStatus: string | null
     aadhaarNumber: string | null
+    aadhaarEncrypted: string | null
+    aadhaarIndex: string | null
+    aadhaarMasked: string | null
     abhaId: string | null
     abhaAddress: string | null
     abhaLinked: boolean
@@ -101286,6 +101489,9 @@ export namespace Prisma {
     bloodGroup?: boolean
     maritalStatus?: boolean
     aadhaarNumber?: boolean
+    aadhaarEncrypted?: boolean
+    aadhaarIndex?: boolean
+    aadhaarMasked?: boolean
     abhaId?: boolean
     abhaAddress?: boolean
     abhaLinked?: boolean
@@ -101338,6 +101544,8 @@ export namespace Prisma {
     contacts?: boolean | Patient$contactsArgs<ExtArgs>
     emergencyContacts?: boolean | Patient$emergencyContactsArgs<ExtArgs>
     documents?: boolean | Patient$documentsArgs<ExtArgs>
+    socialHistory?: boolean | Patient$socialHistoryArgs<ExtArgs>
+    socialHistoryRecords?: boolean | Patient$socialHistoryRecordsArgs<ExtArgs>
     _count?: boolean | PatientCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["patient"]>
 
@@ -101356,6 +101564,9 @@ export namespace Prisma {
     bloodGroup?: boolean
     maritalStatus?: boolean
     aadhaarNumber?: boolean
+    aadhaarEncrypted?: boolean
+    aadhaarIndex?: boolean
+    aadhaarMasked?: boolean
     abhaId?: boolean
     abhaAddress?: boolean
     abhaLinked?: boolean
@@ -101422,6 +101633,9 @@ export namespace Prisma {
     bloodGroup?: boolean
     maritalStatus?: boolean
     aadhaarNumber?: boolean
+    aadhaarEncrypted?: boolean
+    aadhaarIndex?: boolean
+    aadhaarMasked?: boolean
     abhaId?: boolean
     abhaAddress?: boolean
     abhaLinked?: boolean
@@ -101477,6 +101691,8 @@ export namespace Prisma {
     contacts?: boolean | Patient$contactsArgs<ExtArgs>
     emergencyContacts?: boolean | Patient$emergencyContactsArgs<ExtArgs>
     documents?: boolean | Patient$documentsArgs<ExtArgs>
+    socialHistory?: boolean | Patient$socialHistoryArgs<ExtArgs>
+    socialHistoryRecords?: boolean | Patient$socialHistoryRecordsArgs<ExtArgs>
     _count?: boolean | PatientCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PatientIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -101490,6 +101706,8 @@ export namespace Prisma {
       contacts: Prisma.$PatientContactPayload<ExtArgs>[]
       emergencyContacts: Prisma.$EmergencyContactPayload<ExtArgs>[]
       documents: Prisma.$PatientDocumentPayload<ExtArgs>[]
+      socialHistory: Prisma.$PatientSocialHistoryPayload<ExtArgs> | null
+      socialHistoryRecords: Prisma.$SocialHistoryRecordPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -101506,6 +101724,9 @@ export namespace Prisma {
       bloodGroup: string | null
       maritalStatus: string | null
       aadhaarNumber: string | null
+      aadhaarEncrypted: string | null
+      aadhaarIndex: string | null
+      aadhaarMasked: string | null
       abhaId: string | null
       abhaAddress: string | null
       abhaLinked: boolean
@@ -101922,6 +102143,8 @@ export namespace Prisma {
     contacts<T extends Patient$contactsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$contactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientContactPayload<ExtArgs>, T, "findMany"> | Null>
     emergencyContacts<T extends Patient$emergencyContactsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$emergencyContactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmergencyContactPayload<ExtArgs>, T, "findMany"> | Null>
     documents<T extends Patient$documentsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientDocumentPayload<ExtArgs>, T, "findMany"> | Null>
+    socialHistory<T extends Patient$socialHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Patient$socialHistoryArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    socialHistoryRecords<T extends Patient$socialHistoryRecordsArgs<ExtArgs> = {}>(args?: Subset<T, Patient$socialHistoryRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -101965,6 +102188,9 @@ export namespace Prisma {
     readonly bloodGroup: FieldRef<"Patient", 'String'>
     readonly maritalStatus: FieldRef<"Patient", 'String'>
     readonly aadhaarNumber: FieldRef<"Patient", 'String'>
+    readonly aadhaarEncrypted: FieldRef<"Patient", 'String'>
+    readonly aadhaarIndex: FieldRef<"Patient", 'String'>
+    readonly aadhaarMasked: FieldRef<"Patient", 'String'>
     readonly abhaId: FieldRef<"Patient", 'String'>
     readonly abhaAddress: FieldRef<"Patient", 'String'>
     readonly abhaLinked: FieldRef<"Patient", 'Boolean'>
@@ -102403,6 +102629,41 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PatientDocumentScalarFieldEnum | PatientDocumentScalarFieldEnum[]
+  }
+
+  /**
+   * Patient.socialHistory
+   */
+  export type Patient$socialHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    where?: PatientSocialHistoryWhereInput
+  }
+
+  /**
+   * Patient.socialHistoryRecords
+   */
+  export type Patient$socialHistoryRecordsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    where?: SocialHistoryRecordWhereInput
+    orderBy?: SocialHistoryRecordOrderByWithRelationInput | SocialHistoryRecordOrderByWithRelationInput[]
+    cursor?: SocialHistoryRecordWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SocialHistoryRecordScalarFieldEnum | SocialHistoryRecordScalarFieldEnum[]
   }
 
   /**
@@ -105952,6 +106213,2184 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PatientDocumentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PatientSocialHistory
+   */
+
+  export type AggregatePatientSocialHistory = {
+    _count: PatientSocialHistoryCountAggregateOutputType | null
+    _min: PatientSocialHistoryMinAggregateOutputType | null
+    _max: PatientSocialHistoryMaxAggregateOutputType | null
+  }
+
+  export type PatientSocialHistoryMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PatientSocialHistoryMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PatientSocialHistoryCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    patientId: number
+    smokingStatus: number
+    alcoholUse: number
+    tobaccoUse: number
+    substanceUse: number
+    dietType: number
+    exerciseFrequency: number
+    sleepDuration: number
+    occupation: number
+    educationLevel: number
+    housingStatus: number
+    financialStability: number
+    socialNotes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PatientSocialHistoryMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PatientSocialHistoryMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PatientSocialHistoryCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PatientSocialHistoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PatientSocialHistory to aggregate.
+     */
+    where?: PatientSocialHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientSocialHistories to fetch.
+     */
+    orderBy?: PatientSocialHistoryOrderByWithRelationInput | PatientSocialHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PatientSocialHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientSocialHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientSocialHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PatientSocialHistories
+    **/
+    _count?: true | PatientSocialHistoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PatientSocialHistoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PatientSocialHistoryMaxAggregateInputType
+  }
+
+  export type GetPatientSocialHistoryAggregateType<T extends PatientSocialHistoryAggregateArgs> = {
+        [P in keyof T & keyof AggregatePatientSocialHistory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePatientSocialHistory[P]>
+      : GetScalarType<T[P], AggregatePatientSocialHistory[P]>
+  }
+
+
+
+
+  export type PatientSocialHistoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PatientSocialHistoryWhereInput
+    orderBy?: PatientSocialHistoryOrderByWithAggregationInput | PatientSocialHistoryOrderByWithAggregationInput[]
+    by: PatientSocialHistoryScalarFieldEnum[] | PatientSocialHistoryScalarFieldEnum
+    having?: PatientSocialHistoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PatientSocialHistoryCountAggregateInputType | true
+    _min?: PatientSocialHistoryMinAggregateInputType
+    _max?: PatientSocialHistoryMaxAggregateInputType
+  }
+
+  export type PatientSocialHistoryGroupByOutputType = {
+    id: string
+    tenantId: string
+    patientId: string
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PatientSocialHistoryCountAggregateOutputType | null
+    _min: PatientSocialHistoryMinAggregateOutputType | null
+    _max: PatientSocialHistoryMaxAggregateOutputType | null
+  }
+
+  type GetPatientSocialHistoryGroupByPayload<T extends PatientSocialHistoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PatientSocialHistoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PatientSocialHistoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PatientSocialHistoryGroupByOutputType[P]>
+            : GetScalarType<T[P], PatientSocialHistoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PatientSocialHistorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["patientSocialHistory"]>
+
+  export type PatientSocialHistorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["patientSocialHistory"]>
+
+  export type PatientSocialHistorySelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PatientSocialHistoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+  export type PatientSocialHistoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+
+  export type $PatientSocialHistoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PatientSocialHistory"
+    objects: {
+      patient: Prisma.$PatientPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      patientId: string
+      smokingStatus: string | null
+      alcoholUse: string | null
+      tobaccoUse: string | null
+      substanceUse: string | null
+      dietType: string | null
+      exerciseFrequency: string | null
+      sleepDuration: string | null
+      occupation: string | null
+      educationLevel: string | null
+      housingStatus: string | null
+      financialStability: string | null
+      socialNotes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["patientSocialHistory"]>
+    composites: {}
+  }
+
+  type PatientSocialHistoryGetPayload<S extends boolean | null | undefined | PatientSocialHistoryDefaultArgs> = $Result.GetResult<Prisma.$PatientSocialHistoryPayload, S>
+
+  type PatientSocialHistoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PatientSocialHistoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PatientSocialHistoryCountAggregateInputType | true
+    }
+
+  export interface PatientSocialHistoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PatientSocialHistory'], meta: { name: 'PatientSocialHistory' } }
+    /**
+     * Find zero or one PatientSocialHistory that matches the filter.
+     * @param {PatientSocialHistoryFindUniqueArgs} args - Arguments to find a PatientSocialHistory
+     * @example
+     * // Get one PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PatientSocialHistoryFindUniqueArgs>(args: SelectSubset<T, PatientSocialHistoryFindUniqueArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PatientSocialHistory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PatientSocialHistoryFindUniqueOrThrowArgs} args - Arguments to find a PatientSocialHistory
+     * @example
+     * // Get one PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PatientSocialHistoryFindUniqueOrThrowArgs>(args: SelectSubset<T, PatientSocialHistoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PatientSocialHistory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryFindFirstArgs} args - Arguments to find a PatientSocialHistory
+     * @example
+     * // Get one PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PatientSocialHistoryFindFirstArgs>(args?: SelectSubset<T, PatientSocialHistoryFindFirstArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PatientSocialHistory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryFindFirstOrThrowArgs} args - Arguments to find a PatientSocialHistory
+     * @example
+     * // Get one PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PatientSocialHistoryFindFirstOrThrowArgs>(args?: SelectSubset<T, PatientSocialHistoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PatientSocialHistories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PatientSocialHistories
+     * const patientSocialHistories = await prisma.patientSocialHistory.findMany()
+     * 
+     * // Get first 10 PatientSocialHistories
+     * const patientSocialHistories = await prisma.patientSocialHistory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const patientSocialHistoryWithIdOnly = await prisma.patientSocialHistory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PatientSocialHistoryFindManyArgs>(args?: SelectSubset<T, PatientSocialHistoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PatientSocialHistory.
+     * @param {PatientSocialHistoryCreateArgs} args - Arguments to create a PatientSocialHistory.
+     * @example
+     * // Create one PatientSocialHistory
+     * const PatientSocialHistory = await prisma.patientSocialHistory.create({
+     *   data: {
+     *     // ... data to create a PatientSocialHistory
+     *   }
+     * })
+     * 
+     */
+    create<T extends PatientSocialHistoryCreateArgs>(args: SelectSubset<T, PatientSocialHistoryCreateArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PatientSocialHistories.
+     * @param {PatientSocialHistoryCreateManyArgs} args - Arguments to create many PatientSocialHistories.
+     * @example
+     * // Create many PatientSocialHistories
+     * const patientSocialHistory = await prisma.patientSocialHistory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PatientSocialHistoryCreateManyArgs>(args?: SelectSubset<T, PatientSocialHistoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PatientSocialHistories and returns the data saved in the database.
+     * @param {PatientSocialHistoryCreateManyAndReturnArgs} args - Arguments to create many PatientSocialHistories.
+     * @example
+     * // Create many PatientSocialHistories
+     * const patientSocialHistory = await prisma.patientSocialHistory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PatientSocialHistories and only return the `id`
+     * const patientSocialHistoryWithIdOnly = await prisma.patientSocialHistory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PatientSocialHistoryCreateManyAndReturnArgs>(args?: SelectSubset<T, PatientSocialHistoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PatientSocialHistory.
+     * @param {PatientSocialHistoryDeleteArgs} args - Arguments to delete one PatientSocialHistory.
+     * @example
+     * // Delete one PatientSocialHistory
+     * const PatientSocialHistory = await prisma.patientSocialHistory.delete({
+     *   where: {
+     *     // ... filter to delete one PatientSocialHistory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PatientSocialHistoryDeleteArgs>(args: SelectSubset<T, PatientSocialHistoryDeleteArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PatientSocialHistory.
+     * @param {PatientSocialHistoryUpdateArgs} args - Arguments to update one PatientSocialHistory.
+     * @example
+     * // Update one PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PatientSocialHistoryUpdateArgs>(args: SelectSubset<T, PatientSocialHistoryUpdateArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PatientSocialHistories.
+     * @param {PatientSocialHistoryDeleteManyArgs} args - Arguments to filter PatientSocialHistories to delete.
+     * @example
+     * // Delete a few PatientSocialHistories
+     * const { count } = await prisma.patientSocialHistory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PatientSocialHistoryDeleteManyArgs>(args?: SelectSubset<T, PatientSocialHistoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PatientSocialHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PatientSocialHistories
+     * const patientSocialHistory = await prisma.patientSocialHistory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PatientSocialHistoryUpdateManyArgs>(args: SelectSubset<T, PatientSocialHistoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PatientSocialHistory.
+     * @param {PatientSocialHistoryUpsertArgs} args - Arguments to update or create a PatientSocialHistory.
+     * @example
+     * // Update or create a PatientSocialHistory
+     * const patientSocialHistory = await prisma.patientSocialHistory.upsert({
+     *   create: {
+     *     // ... data to create a PatientSocialHistory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PatientSocialHistory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PatientSocialHistoryUpsertArgs>(args: SelectSubset<T, PatientSocialHistoryUpsertArgs<ExtArgs>>): Prisma__PatientSocialHistoryClient<$Result.GetResult<Prisma.$PatientSocialHistoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PatientSocialHistories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryCountArgs} args - Arguments to filter PatientSocialHistories to count.
+     * @example
+     * // Count the number of PatientSocialHistories
+     * const count = await prisma.patientSocialHistory.count({
+     *   where: {
+     *     // ... the filter for the PatientSocialHistories we want to count
+     *   }
+     * })
+    **/
+    count<T extends PatientSocialHistoryCountArgs>(
+      args?: Subset<T, PatientSocialHistoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PatientSocialHistoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PatientSocialHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PatientSocialHistoryAggregateArgs>(args: Subset<T, PatientSocialHistoryAggregateArgs>): Prisma.PrismaPromise<GetPatientSocialHistoryAggregateType<T>>
+
+    /**
+     * Group by PatientSocialHistory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PatientSocialHistoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PatientSocialHistoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PatientSocialHistoryGroupByArgs['orderBy'] }
+        : { orderBy?: PatientSocialHistoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PatientSocialHistoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPatientSocialHistoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PatientSocialHistory model
+   */
+  readonly fields: PatientSocialHistoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PatientSocialHistory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PatientSocialHistoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PatientSocialHistory model
+   */ 
+  interface PatientSocialHistoryFieldRefs {
+    readonly id: FieldRef<"PatientSocialHistory", 'String'>
+    readonly tenantId: FieldRef<"PatientSocialHistory", 'String'>
+    readonly patientId: FieldRef<"PatientSocialHistory", 'String'>
+    readonly smokingStatus: FieldRef<"PatientSocialHistory", 'String'>
+    readonly alcoholUse: FieldRef<"PatientSocialHistory", 'String'>
+    readonly tobaccoUse: FieldRef<"PatientSocialHistory", 'String'>
+    readonly substanceUse: FieldRef<"PatientSocialHistory", 'String'>
+    readonly dietType: FieldRef<"PatientSocialHistory", 'String'>
+    readonly exerciseFrequency: FieldRef<"PatientSocialHistory", 'String'>
+    readonly sleepDuration: FieldRef<"PatientSocialHistory", 'String'>
+    readonly occupation: FieldRef<"PatientSocialHistory", 'String'>
+    readonly educationLevel: FieldRef<"PatientSocialHistory", 'String'>
+    readonly housingStatus: FieldRef<"PatientSocialHistory", 'String'>
+    readonly financialStability: FieldRef<"PatientSocialHistory", 'String'>
+    readonly socialNotes: FieldRef<"PatientSocialHistory", 'String'>
+    readonly createdAt: FieldRef<"PatientSocialHistory", 'DateTime'>
+    readonly updatedAt: FieldRef<"PatientSocialHistory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PatientSocialHistory findUnique
+   */
+  export type PatientSocialHistoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientSocialHistory to fetch.
+     */
+    where: PatientSocialHistoryWhereUniqueInput
+  }
+
+  /**
+   * PatientSocialHistory findUniqueOrThrow
+   */
+  export type PatientSocialHistoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientSocialHistory to fetch.
+     */
+    where: PatientSocialHistoryWhereUniqueInput
+  }
+
+  /**
+   * PatientSocialHistory findFirst
+   */
+  export type PatientSocialHistoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientSocialHistory to fetch.
+     */
+    where?: PatientSocialHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientSocialHistories to fetch.
+     */
+    orderBy?: PatientSocialHistoryOrderByWithRelationInput | PatientSocialHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PatientSocialHistories.
+     */
+    cursor?: PatientSocialHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientSocialHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientSocialHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PatientSocialHistories.
+     */
+    distinct?: PatientSocialHistoryScalarFieldEnum | PatientSocialHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PatientSocialHistory findFirstOrThrow
+   */
+  export type PatientSocialHistoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientSocialHistory to fetch.
+     */
+    where?: PatientSocialHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientSocialHistories to fetch.
+     */
+    orderBy?: PatientSocialHistoryOrderByWithRelationInput | PatientSocialHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PatientSocialHistories.
+     */
+    cursor?: PatientSocialHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientSocialHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientSocialHistories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PatientSocialHistories.
+     */
+    distinct?: PatientSocialHistoryScalarFieldEnum | PatientSocialHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PatientSocialHistory findMany
+   */
+  export type PatientSocialHistoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PatientSocialHistories to fetch.
+     */
+    where?: PatientSocialHistoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PatientSocialHistories to fetch.
+     */
+    orderBy?: PatientSocialHistoryOrderByWithRelationInput | PatientSocialHistoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PatientSocialHistories.
+     */
+    cursor?: PatientSocialHistoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PatientSocialHistories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PatientSocialHistories.
+     */
+    skip?: number
+    distinct?: PatientSocialHistoryScalarFieldEnum | PatientSocialHistoryScalarFieldEnum[]
+  }
+
+  /**
+   * PatientSocialHistory create
+   */
+  export type PatientSocialHistoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PatientSocialHistory.
+     */
+    data: XOR<PatientSocialHistoryCreateInput, PatientSocialHistoryUncheckedCreateInput>
+  }
+
+  /**
+   * PatientSocialHistory createMany
+   */
+  export type PatientSocialHistoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PatientSocialHistories.
+     */
+    data: PatientSocialHistoryCreateManyInput | PatientSocialHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PatientSocialHistory createManyAndReturn
+   */
+  export type PatientSocialHistoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PatientSocialHistories.
+     */
+    data: PatientSocialHistoryCreateManyInput | PatientSocialHistoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PatientSocialHistory update
+   */
+  export type PatientSocialHistoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PatientSocialHistory.
+     */
+    data: XOR<PatientSocialHistoryUpdateInput, PatientSocialHistoryUncheckedUpdateInput>
+    /**
+     * Choose, which PatientSocialHistory to update.
+     */
+    where: PatientSocialHistoryWhereUniqueInput
+  }
+
+  /**
+   * PatientSocialHistory updateMany
+   */
+  export type PatientSocialHistoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PatientSocialHistories.
+     */
+    data: XOR<PatientSocialHistoryUpdateManyMutationInput, PatientSocialHistoryUncheckedUpdateManyInput>
+    /**
+     * Filter which PatientSocialHistories to update
+     */
+    where?: PatientSocialHistoryWhereInput
+  }
+
+  /**
+   * PatientSocialHistory upsert
+   */
+  export type PatientSocialHistoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PatientSocialHistory to update in case it exists.
+     */
+    where: PatientSocialHistoryWhereUniqueInput
+    /**
+     * In case the PatientSocialHistory found by the `where` argument doesn't exist, create a new PatientSocialHistory with this data.
+     */
+    create: XOR<PatientSocialHistoryCreateInput, PatientSocialHistoryUncheckedCreateInput>
+    /**
+     * In case the PatientSocialHistory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PatientSocialHistoryUpdateInput, PatientSocialHistoryUncheckedUpdateInput>
+  }
+
+  /**
+   * PatientSocialHistory delete
+   */
+  export type PatientSocialHistoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+    /**
+     * Filter which PatientSocialHistory to delete.
+     */
+    where: PatientSocialHistoryWhereUniqueInput
+  }
+
+  /**
+   * PatientSocialHistory deleteMany
+   */
+  export type PatientSocialHistoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PatientSocialHistories to delete
+     */
+    where?: PatientSocialHistoryWhereInput
+  }
+
+  /**
+   * PatientSocialHistory without action
+   */
+  export type PatientSocialHistoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PatientSocialHistory
+     */
+    select?: PatientSocialHistorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PatientSocialHistoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SocialHistoryRecord
+   */
+
+  export type AggregateSocialHistoryRecord = {
+    _count: SocialHistoryRecordCountAggregateOutputType | null
+    _min: SocialHistoryRecordMinAggregateOutputType | null
+    _max: SocialHistoryRecordMaxAggregateOutputType | null
+  }
+
+  export type SocialHistoryRecordMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    recordedAt: Date | null
+    recordedBy: string | null
+    changeNote: string | null
+    createdAt: Date | null
+  }
+
+  export type SocialHistoryRecordMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    patientId: string | null
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    recordedAt: Date | null
+    recordedBy: string | null
+    changeNote: string | null
+    createdAt: Date | null
+  }
+
+  export type SocialHistoryRecordCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    patientId: number
+    smokingStatus: number
+    alcoholUse: number
+    tobaccoUse: number
+    substanceUse: number
+    dietType: number
+    exerciseFrequency: number
+    sleepDuration: number
+    occupation: number
+    educationLevel: number
+    housingStatus: number
+    financialStability: number
+    socialNotes: number
+    recordedAt: number
+    recordedBy: number
+    changeNote: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SocialHistoryRecordMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    recordedAt?: true
+    recordedBy?: true
+    changeNote?: true
+    createdAt?: true
+  }
+
+  export type SocialHistoryRecordMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    recordedAt?: true
+    recordedBy?: true
+    changeNote?: true
+    createdAt?: true
+  }
+
+  export type SocialHistoryRecordCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    patientId?: true
+    smokingStatus?: true
+    alcoholUse?: true
+    tobaccoUse?: true
+    substanceUse?: true
+    dietType?: true
+    exerciseFrequency?: true
+    sleepDuration?: true
+    occupation?: true
+    educationLevel?: true
+    housingStatus?: true
+    financialStability?: true
+    socialNotes?: true
+    recordedAt?: true
+    recordedBy?: true
+    changeNote?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SocialHistoryRecordAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SocialHistoryRecord to aggregate.
+     */
+    where?: SocialHistoryRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialHistoryRecords to fetch.
+     */
+    orderBy?: SocialHistoryRecordOrderByWithRelationInput | SocialHistoryRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SocialHistoryRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialHistoryRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialHistoryRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SocialHistoryRecords
+    **/
+    _count?: true | SocialHistoryRecordCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SocialHistoryRecordMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SocialHistoryRecordMaxAggregateInputType
+  }
+
+  export type GetSocialHistoryRecordAggregateType<T extends SocialHistoryRecordAggregateArgs> = {
+        [P in keyof T & keyof AggregateSocialHistoryRecord]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSocialHistoryRecord[P]>
+      : GetScalarType<T[P], AggregateSocialHistoryRecord[P]>
+  }
+
+
+
+
+  export type SocialHistoryRecordGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SocialHistoryRecordWhereInput
+    orderBy?: SocialHistoryRecordOrderByWithAggregationInput | SocialHistoryRecordOrderByWithAggregationInput[]
+    by: SocialHistoryRecordScalarFieldEnum[] | SocialHistoryRecordScalarFieldEnum
+    having?: SocialHistoryRecordScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SocialHistoryRecordCountAggregateInputType | true
+    _min?: SocialHistoryRecordMinAggregateInputType
+    _max?: SocialHistoryRecordMaxAggregateInputType
+  }
+
+  export type SocialHistoryRecordGroupByOutputType = {
+    id: string
+    tenantId: string
+    patientId: string
+    smokingStatus: string | null
+    alcoholUse: string | null
+    tobaccoUse: string | null
+    substanceUse: string | null
+    dietType: string | null
+    exerciseFrequency: string | null
+    sleepDuration: string | null
+    occupation: string | null
+    educationLevel: string | null
+    housingStatus: string | null
+    financialStability: string | null
+    socialNotes: string | null
+    recordedAt: Date
+    recordedBy: string
+    changeNote: string | null
+    createdAt: Date
+    _count: SocialHistoryRecordCountAggregateOutputType | null
+    _min: SocialHistoryRecordMinAggregateOutputType | null
+    _max: SocialHistoryRecordMaxAggregateOutputType | null
+  }
+
+  type GetSocialHistoryRecordGroupByPayload<T extends SocialHistoryRecordGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SocialHistoryRecordGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SocialHistoryRecordGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SocialHistoryRecordGroupByOutputType[P]>
+            : GetScalarType<T[P], SocialHistoryRecordGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SocialHistoryRecordSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    recordedAt?: boolean
+    recordedBy?: boolean
+    changeNote?: boolean
+    createdAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["socialHistoryRecord"]>
+
+  export type SocialHistoryRecordSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    recordedAt?: boolean
+    recordedBy?: boolean
+    changeNote?: boolean
+    createdAt?: boolean
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["socialHistoryRecord"]>
+
+  export type SocialHistoryRecordSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    patientId?: boolean
+    smokingStatus?: boolean
+    alcoholUse?: boolean
+    tobaccoUse?: boolean
+    substanceUse?: boolean
+    dietType?: boolean
+    exerciseFrequency?: boolean
+    sleepDuration?: boolean
+    occupation?: boolean
+    educationLevel?: boolean
+    housingStatus?: boolean
+    financialStability?: boolean
+    socialNotes?: boolean
+    recordedAt?: boolean
+    recordedBy?: boolean
+    changeNote?: boolean
+    createdAt?: boolean
+  }
+
+  export type SocialHistoryRecordInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+  export type SocialHistoryRecordIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    patient?: boolean | PatientDefaultArgs<ExtArgs>
+  }
+
+  export type $SocialHistoryRecordPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SocialHistoryRecord"
+    objects: {
+      patient: Prisma.$PatientPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      patientId: string
+      smokingStatus: string | null
+      alcoholUse: string | null
+      tobaccoUse: string | null
+      substanceUse: string | null
+      dietType: string | null
+      exerciseFrequency: string | null
+      sleepDuration: string | null
+      occupation: string | null
+      educationLevel: string | null
+      housingStatus: string | null
+      financialStability: string | null
+      socialNotes: string | null
+      recordedAt: Date
+      recordedBy: string
+      changeNote: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["socialHistoryRecord"]>
+    composites: {}
+  }
+
+  type SocialHistoryRecordGetPayload<S extends boolean | null | undefined | SocialHistoryRecordDefaultArgs> = $Result.GetResult<Prisma.$SocialHistoryRecordPayload, S>
+
+  type SocialHistoryRecordCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SocialHistoryRecordFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SocialHistoryRecordCountAggregateInputType | true
+    }
+
+  export interface SocialHistoryRecordDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SocialHistoryRecord'], meta: { name: 'SocialHistoryRecord' } }
+    /**
+     * Find zero or one SocialHistoryRecord that matches the filter.
+     * @param {SocialHistoryRecordFindUniqueArgs} args - Arguments to find a SocialHistoryRecord
+     * @example
+     * // Get one SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SocialHistoryRecordFindUniqueArgs>(args: SelectSubset<T, SocialHistoryRecordFindUniqueArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SocialHistoryRecord that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SocialHistoryRecordFindUniqueOrThrowArgs} args - Arguments to find a SocialHistoryRecord
+     * @example
+     * // Get one SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SocialHistoryRecordFindUniqueOrThrowArgs>(args: SelectSubset<T, SocialHistoryRecordFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SocialHistoryRecord that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordFindFirstArgs} args - Arguments to find a SocialHistoryRecord
+     * @example
+     * // Get one SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SocialHistoryRecordFindFirstArgs>(args?: SelectSubset<T, SocialHistoryRecordFindFirstArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SocialHistoryRecord that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordFindFirstOrThrowArgs} args - Arguments to find a SocialHistoryRecord
+     * @example
+     * // Get one SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SocialHistoryRecordFindFirstOrThrowArgs>(args?: SelectSubset<T, SocialHistoryRecordFindFirstOrThrowArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SocialHistoryRecords that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SocialHistoryRecords
+     * const socialHistoryRecords = await prisma.socialHistoryRecord.findMany()
+     * 
+     * // Get first 10 SocialHistoryRecords
+     * const socialHistoryRecords = await prisma.socialHistoryRecord.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const socialHistoryRecordWithIdOnly = await prisma.socialHistoryRecord.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SocialHistoryRecordFindManyArgs>(args?: SelectSubset<T, SocialHistoryRecordFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SocialHistoryRecord.
+     * @param {SocialHistoryRecordCreateArgs} args - Arguments to create a SocialHistoryRecord.
+     * @example
+     * // Create one SocialHistoryRecord
+     * const SocialHistoryRecord = await prisma.socialHistoryRecord.create({
+     *   data: {
+     *     // ... data to create a SocialHistoryRecord
+     *   }
+     * })
+     * 
+     */
+    create<T extends SocialHistoryRecordCreateArgs>(args: SelectSubset<T, SocialHistoryRecordCreateArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SocialHistoryRecords.
+     * @param {SocialHistoryRecordCreateManyArgs} args - Arguments to create many SocialHistoryRecords.
+     * @example
+     * // Create many SocialHistoryRecords
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SocialHistoryRecordCreateManyArgs>(args?: SelectSubset<T, SocialHistoryRecordCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SocialHistoryRecords and returns the data saved in the database.
+     * @param {SocialHistoryRecordCreateManyAndReturnArgs} args - Arguments to create many SocialHistoryRecords.
+     * @example
+     * // Create many SocialHistoryRecords
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SocialHistoryRecords and only return the `id`
+     * const socialHistoryRecordWithIdOnly = await prisma.socialHistoryRecord.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SocialHistoryRecordCreateManyAndReturnArgs>(args?: SelectSubset<T, SocialHistoryRecordCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SocialHistoryRecord.
+     * @param {SocialHistoryRecordDeleteArgs} args - Arguments to delete one SocialHistoryRecord.
+     * @example
+     * // Delete one SocialHistoryRecord
+     * const SocialHistoryRecord = await prisma.socialHistoryRecord.delete({
+     *   where: {
+     *     // ... filter to delete one SocialHistoryRecord
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SocialHistoryRecordDeleteArgs>(args: SelectSubset<T, SocialHistoryRecordDeleteArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SocialHistoryRecord.
+     * @param {SocialHistoryRecordUpdateArgs} args - Arguments to update one SocialHistoryRecord.
+     * @example
+     * // Update one SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SocialHistoryRecordUpdateArgs>(args: SelectSubset<T, SocialHistoryRecordUpdateArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SocialHistoryRecords.
+     * @param {SocialHistoryRecordDeleteManyArgs} args - Arguments to filter SocialHistoryRecords to delete.
+     * @example
+     * // Delete a few SocialHistoryRecords
+     * const { count } = await prisma.socialHistoryRecord.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SocialHistoryRecordDeleteManyArgs>(args?: SelectSubset<T, SocialHistoryRecordDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SocialHistoryRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SocialHistoryRecords
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SocialHistoryRecordUpdateManyArgs>(args: SelectSubset<T, SocialHistoryRecordUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SocialHistoryRecord.
+     * @param {SocialHistoryRecordUpsertArgs} args - Arguments to update or create a SocialHistoryRecord.
+     * @example
+     * // Update or create a SocialHistoryRecord
+     * const socialHistoryRecord = await prisma.socialHistoryRecord.upsert({
+     *   create: {
+     *     // ... data to create a SocialHistoryRecord
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SocialHistoryRecord we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SocialHistoryRecordUpsertArgs>(args: SelectSubset<T, SocialHistoryRecordUpsertArgs<ExtArgs>>): Prisma__SocialHistoryRecordClient<$Result.GetResult<Prisma.$SocialHistoryRecordPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SocialHistoryRecords.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordCountArgs} args - Arguments to filter SocialHistoryRecords to count.
+     * @example
+     * // Count the number of SocialHistoryRecords
+     * const count = await prisma.socialHistoryRecord.count({
+     *   where: {
+     *     // ... the filter for the SocialHistoryRecords we want to count
+     *   }
+     * })
+    **/
+    count<T extends SocialHistoryRecordCountArgs>(
+      args?: Subset<T, SocialHistoryRecordCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SocialHistoryRecordCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SocialHistoryRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SocialHistoryRecordAggregateArgs>(args: Subset<T, SocialHistoryRecordAggregateArgs>): Prisma.PrismaPromise<GetSocialHistoryRecordAggregateType<T>>
+
+    /**
+     * Group by SocialHistoryRecord.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SocialHistoryRecordGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SocialHistoryRecordGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SocialHistoryRecordGroupByArgs['orderBy'] }
+        : { orderBy?: SocialHistoryRecordGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SocialHistoryRecordGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSocialHistoryRecordGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SocialHistoryRecord model
+   */
+  readonly fields: SocialHistoryRecordFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SocialHistoryRecord.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SocialHistoryRecordClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    patient<T extends PatientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PatientDefaultArgs<ExtArgs>>): Prisma__PatientClient<$Result.GetResult<Prisma.$PatientPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SocialHistoryRecord model
+   */ 
+  interface SocialHistoryRecordFieldRefs {
+    readonly id: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly tenantId: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly patientId: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly smokingStatus: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly alcoholUse: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly tobaccoUse: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly substanceUse: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly dietType: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly exerciseFrequency: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly sleepDuration: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly occupation: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly educationLevel: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly housingStatus: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly financialStability: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly socialNotes: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly recordedAt: FieldRef<"SocialHistoryRecord", 'DateTime'>
+    readonly recordedBy: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly changeNote: FieldRef<"SocialHistoryRecord", 'String'>
+    readonly createdAt: FieldRef<"SocialHistoryRecord", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SocialHistoryRecord findUnique
+   */
+  export type SocialHistoryRecordFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialHistoryRecord to fetch.
+     */
+    where: SocialHistoryRecordWhereUniqueInput
+  }
+
+  /**
+   * SocialHistoryRecord findUniqueOrThrow
+   */
+  export type SocialHistoryRecordFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialHistoryRecord to fetch.
+     */
+    where: SocialHistoryRecordWhereUniqueInput
+  }
+
+  /**
+   * SocialHistoryRecord findFirst
+   */
+  export type SocialHistoryRecordFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialHistoryRecord to fetch.
+     */
+    where?: SocialHistoryRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialHistoryRecords to fetch.
+     */
+    orderBy?: SocialHistoryRecordOrderByWithRelationInput | SocialHistoryRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SocialHistoryRecords.
+     */
+    cursor?: SocialHistoryRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialHistoryRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialHistoryRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SocialHistoryRecords.
+     */
+    distinct?: SocialHistoryRecordScalarFieldEnum | SocialHistoryRecordScalarFieldEnum[]
+  }
+
+  /**
+   * SocialHistoryRecord findFirstOrThrow
+   */
+  export type SocialHistoryRecordFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialHistoryRecord to fetch.
+     */
+    where?: SocialHistoryRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialHistoryRecords to fetch.
+     */
+    orderBy?: SocialHistoryRecordOrderByWithRelationInput | SocialHistoryRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SocialHistoryRecords.
+     */
+    cursor?: SocialHistoryRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialHistoryRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialHistoryRecords.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SocialHistoryRecords.
+     */
+    distinct?: SocialHistoryRecordScalarFieldEnum | SocialHistoryRecordScalarFieldEnum[]
+  }
+
+  /**
+   * SocialHistoryRecord findMany
+   */
+  export type SocialHistoryRecordFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter, which SocialHistoryRecords to fetch.
+     */
+    where?: SocialHistoryRecordWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SocialHistoryRecords to fetch.
+     */
+    orderBy?: SocialHistoryRecordOrderByWithRelationInput | SocialHistoryRecordOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SocialHistoryRecords.
+     */
+    cursor?: SocialHistoryRecordWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SocialHistoryRecords from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SocialHistoryRecords.
+     */
+    skip?: number
+    distinct?: SocialHistoryRecordScalarFieldEnum | SocialHistoryRecordScalarFieldEnum[]
+  }
+
+  /**
+   * SocialHistoryRecord create
+   */
+  export type SocialHistoryRecordCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SocialHistoryRecord.
+     */
+    data: XOR<SocialHistoryRecordCreateInput, SocialHistoryRecordUncheckedCreateInput>
+  }
+
+  /**
+   * SocialHistoryRecord createMany
+   */
+  export type SocialHistoryRecordCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SocialHistoryRecords.
+     */
+    data: SocialHistoryRecordCreateManyInput | SocialHistoryRecordCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SocialHistoryRecord createManyAndReturn
+   */
+  export type SocialHistoryRecordCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SocialHistoryRecords.
+     */
+    data: SocialHistoryRecordCreateManyInput | SocialHistoryRecordCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SocialHistoryRecord update
+   */
+  export type SocialHistoryRecordUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SocialHistoryRecord.
+     */
+    data: XOR<SocialHistoryRecordUpdateInput, SocialHistoryRecordUncheckedUpdateInput>
+    /**
+     * Choose, which SocialHistoryRecord to update.
+     */
+    where: SocialHistoryRecordWhereUniqueInput
+  }
+
+  /**
+   * SocialHistoryRecord updateMany
+   */
+  export type SocialHistoryRecordUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SocialHistoryRecords.
+     */
+    data: XOR<SocialHistoryRecordUpdateManyMutationInput, SocialHistoryRecordUncheckedUpdateManyInput>
+    /**
+     * Filter which SocialHistoryRecords to update
+     */
+    where?: SocialHistoryRecordWhereInput
+  }
+
+  /**
+   * SocialHistoryRecord upsert
+   */
+  export type SocialHistoryRecordUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SocialHistoryRecord to update in case it exists.
+     */
+    where: SocialHistoryRecordWhereUniqueInput
+    /**
+     * In case the SocialHistoryRecord found by the `where` argument doesn't exist, create a new SocialHistoryRecord with this data.
+     */
+    create: XOR<SocialHistoryRecordCreateInput, SocialHistoryRecordUncheckedCreateInput>
+    /**
+     * In case the SocialHistoryRecord was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SocialHistoryRecordUpdateInput, SocialHistoryRecordUncheckedUpdateInput>
+  }
+
+  /**
+   * SocialHistoryRecord delete
+   */
+  export type SocialHistoryRecordDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
+    /**
+     * Filter which SocialHistoryRecord to delete.
+     */
+    where: SocialHistoryRecordWhereUniqueInput
+  }
+
+  /**
+   * SocialHistoryRecord deleteMany
+   */
+  export type SocialHistoryRecordDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SocialHistoryRecords to delete
+     */
+    where?: SocialHistoryRecordWhereInput
+  }
+
+  /**
+   * SocialHistoryRecord without action
+   */
+  export type SocialHistoryRecordDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SocialHistoryRecord
+     */
+    select?: SocialHistoryRecordSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SocialHistoryRecordInclude<ExtArgs> | null
   }
 
 
@@ -182051,6 +184490,9 @@ export namespace Prisma {
     bloodGroup: 'bloodGroup',
     maritalStatus: 'maritalStatus',
     aadhaarNumber: 'aadhaarNumber',
+    aadhaarEncrypted: 'aadhaarEncrypted',
+    aadhaarIndex: 'aadhaarIndex',
+    aadhaarMasked: 'aadhaarMasked',
     abhaId: 'abhaId',
     abhaAddress: 'abhaAddress',
     abhaLinked: 'abhaLinked',
@@ -182191,6 +184633,54 @@ export namespace Prisma {
   };
 
   export type PatientDocumentScalarFieldEnum = (typeof PatientDocumentScalarFieldEnum)[keyof typeof PatientDocumentScalarFieldEnum]
+
+
+  export const PatientSocialHistoryScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    patientId: 'patientId',
+    smokingStatus: 'smokingStatus',
+    alcoholUse: 'alcoholUse',
+    tobaccoUse: 'tobaccoUse',
+    substanceUse: 'substanceUse',
+    dietType: 'dietType',
+    exerciseFrequency: 'exerciseFrequency',
+    sleepDuration: 'sleepDuration',
+    occupation: 'occupation',
+    educationLevel: 'educationLevel',
+    housingStatus: 'housingStatus',
+    financialStability: 'financialStability',
+    socialNotes: 'socialNotes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PatientSocialHistoryScalarFieldEnum = (typeof PatientSocialHistoryScalarFieldEnum)[keyof typeof PatientSocialHistoryScalarFieldEnum]
+
+
+  export const SocialHistoryRecordScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    patientId: 'patientId',
+    smokingStatus: 'smokingStatus',
+    alcoholUse: 'alcoholUse',
+    tobaccoUse: 'tobaccoUse',
+    substanceUse: 'substanceUse',
+    dietType: 'dietType',
+    exerciseFrequency: 'exerciseFrequency',
+    sleepDuration: 'sleepDuration',
+    occupation: 'occupation',
+    educationLevel: 'educationLevel',
+    housingStatus: 'housingStatus',
+    financialStability: 'financialStability',
+    socialNotes: 'socialNotes',
+    recordedAt: 'recordedAt',
+    recordedBy: 'recordedBy',
+    changeNote: 'changeNote',
+    createdAt: 'createdAt'
+  };
+
+  export type SocialHistoryRecordScalarFieldEnum = (typeof SocialHistoryRecordScalarFieldEnum)[keyof typeof SocialHistoryRecordScalarFieldEnum]
 
 
   export const GSTConfigurationScalarFieldEnum: {
@@ -200396,6 +202886,9 @@ export namespace Prisma {
     bloodGroup?: StringNullableFilter<"Patient"> | string | null
     maritalStatus?: StringNullableFilter<"Patient"> | string | null
     aadhaarNumber?: StringNullableFilter<"Patient"> | string | null
+    aadhaarEncrypted?: StringNullableFilter<"Patient"> | string | null
+    aadhaarIndex?: StringNullableFilter<"Patient"> | string | null
+    aadhaarMasked?: StringNullableFilter<"Patient"> | string | null
     abhaId?: StringNullableFilter<"Patient"> | string | null
     abhaAddress?: StringNullableFilter<"Patient"> | string | null
     abhaLinked?: BoolFilter<"Patient"> | boolean
@@ -200448,6 +202941,8 @@ export namespace Prisma {
     contacts?: PatientContactListRelationFilter
     emergencyContacts?: EmergencyContactListRelationFilter
     documents?: PatientDocumentListRelationFilter
+    socialHistory?: XOR<PatientSocialHistoryNullableRelationFilter, PatientSocialHistoryWhereInput> | null
+    socialHistoryRecords?: SocialHistoryRecordListRelationFilter
   }
 
   export type PatientOrderByWithRelationInput = {
@@ -200465,6 +202960,9 @@ export namespace Prisma {
     bloodGroup?: SortOrderInput | SortOrder
     maritalStatus?: SortOrderInput | SortOrder
     aadhaarNumber?: SortOrderInput | SortOrder
+    aadhaarEncrypted?: SortOrderInput | SortOrder
+    aadhaarIndex?: SortOrderInput | SortOrder
+    aadhaarMasked?: SortOrderInput | SortOrder
     abhaId?: SortOrderInput | SortOrder
     abhaAddress?: SortOrderInput | SortOrder
     abhaLinked?: SortOrder
@@ -200517,6 +203015,8 @@ export namespace Prisma {
     contacts?: PatientContactOrderByRelationAggregateInput
     emergencyContacts?: EmergencyContactOrderByRelationAggregateInput
     documents?: PatientDocumentOrderByRelationAggregateInput
+    socialHistory?: PatientSocialHistoryOrderByWithRelationInput
+    socialHistoryRecords?: SocialHistoryRecordOrderByRelationAggregateInput
   }
 
   export type PatientWhereUniqueInput = Prisma.AtLeast<{
@@ -200540,6 +203040,9 @@ export namespace Prisma {
     gender?: EnumGenderFilter<"Patient"> | $Enums.Gender
     bloodGroup?: StringNullableFilter<"Patient"> | string | null
     maritalStatus?: StringNullableFilter<"Patient"> | string | null
+    aadhaarEncrypted?: StringNullableFilter<"Patient"> | string | null
+    aadhaarIndex?: StringNullableFilter<"Patient"> | string | null
+    aadhaarMasked?: StringNullableFilter<"Patient"> | string | null
     abhaAddress?: StringNullableFilter<"Patient"> | string | null
     abhaLinked?: BoolFilter<"Patient"> | boolean
     phone?: StringFilter<"Patient"> | string
@@ -200590,6 +203093,8 @@ export namespace Prisma {
     contacts?: PatientContactListRelationFilter
     emergencyContacts?: EmergencyContactListRelationFilter
     documents?: PatientDocumentListRelationFilter
+    socialHistory?: XOR<PatientSocialHistoryNullableRelationFilter, PatientSocialHistoryWhereInput> | null
+    socialHistoryRecords?: SocialHistoryRecordListRelationFilter
   }, "id" | "aadhaarNumber" | "abhaId" | "registrationNumber" | "tenantId_registrationNumber">
 
   export type PatientOrderByWithAggregationInput = {
@@ -200607,6 +203112,9 @@ export namespace Prisma {
     bloodGroup?: SortOrderInput | SortOrder
     maritalStatus?: SortOrderInput | SortOrder
     aadhaarNumber?: SortOrderInput | SortOrder
+    aadhaarEncrypted?: SortOrderInput | SortOrder
+    aadhaarIndex?: SortOrderInput | SortOrder
+    aadhaarMasked?: SortOrderInput | SortOrder
     abhaId?: SortOrderInput | SortOrder
     abhaAddress?: SortOrderInput | SortOrder
     abhaLinked?: SortOrder
@@ -200678,6 +203186,9 @@ export namespace Prisma {
     bloodGroup?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     maritalStatus?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     aadhaarNumber?: StringNullableWithAggregatesFilter<"Patient"> | string | null
+    aadhaarEncrypted?: StringNullableWithAggregatesFilter<"Patient"> | string | null
+    aadhaarIndex?: StringNullableWithAggregatesFilter<"Patient"> | string | null
+    aadhaarMasked?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     abhaId?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     abhaAddress?: StringNullableWithAggregatesFilter<"Patient"> | string | null
     abhaLinked?: BoolWithAggregatesFilter<"Patient"> | boolean
@@ -201175,6 +203686,246 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"PatientDocument"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PatientDocument"> | Date | string
     uploadedBy?: StringNullableWithAggregatesFilter<"PatientDocument"> | string | null
+  }
+
+  export type PatientSocialHistoryWhereInput = {
+    AND?: PatientSocialHistoryWhereInput | PatientSocialHistoryWhereInput[]
+    OR?: PatientSocialHistoryWhereInput[]
+    NOT?: PatientSocialHistoryWhereInput | PatientSocialHistoryWhereInput[]
+    id?: StringFilter<"PatientSocialHistory"> | string
+    tenantId?: StringFilter<"PatientSocialHistory"> | string
+    patientId?: StringFilter<"PatientSocialHistory"> | string
+    smokingStatus?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    alcoholUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    tobaccoUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    substanceUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    dietType?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    exerciseFrequency?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    sleepDuration?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    occupation?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    educationLevel?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    housingStatus?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    financialStability?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    socialNotes?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    createdAt?: DateTimeFilter<"PatientSocialHistory"> | Date | string
+    updatedAt?: DateTimeFilter<"PatientSocialHistory"> | Date | string
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }
+
+  export type PatientSocialHistoryOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrderInput | SortOrder
+    alcoholUse?: SortOrderInput | SortOrder
+    tobaccoUse?: SortOrderInput | SortOrder
+    substanceUse?: SortOrderInput | SortOrder
+    dietType?: SortOrderInput | SortOrder
+    exerciseFrequency?: SortOrderInput | SortOrder
+    sleepDuration?: SortOrderInput | SortOrder
+    occupation?: SortOrderInput | SortOrder
+    educationLevel?: SortOrderInput | SortOrder
+    housingStatus?: SortOrderInput | SortOrder
+    financialStability?: SortOrderInput | SortOrder
+    socialNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    patient?: PatientOrderByWithRelationInput
+  }
+
+  export type PatientSocialHistoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    patientId?: string
+    AND?: PatientSocialHistoryWhereInput | PatientSocialHistoryWhereInput[]
+    OR?: PatientSocialHistoryWhereInput[]
+    NOT?: PatientSocialHistoryWhereInput | PatientSocialHistoryWhereInput[]
+    tenantId?: StringFilter<"PatientSocialHistory"> | string
+    smokingStatus?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    alcoholUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    tobaccoUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    substanceUse?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    dietType?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    exerciseFrequency?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    sleepDuration?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    occupation?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    educationLevel?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    housingStatus?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    financialStability?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    socialNotes?: StringNullableFilter<"PatientSocialHistory"> | string | null
+    createdAt?: DateTimeFilter<"PatientSocialHistory"> | Date | string
+    updatedAt?: DateTimeFilter<"PatientSocialHistory"> | Date | string
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }, "id" | "patientId">
+
+  export type PatientSocialHistoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrderInput | SortOrder
+    alcoholUse?: SortOrderInput | SortOrder
+    tobaccoUse?: SortOrderInput | SortOrder
+    substanceUse?: SortOrderInput | SortOrder
+    dietType?: SortOrderInput | SortOrder
+    exerciseFrequency?: SortOrderInput | SortOrder
+    sleepDuration?: SortOrderInput | SortOrder
+    occupation?: SortOrderInput | SortOrder
+    educationLevel?: SortOrderInput | SortOrder
+    housingStatus?: SortOrderInput | SortOrder
+    financialStability?: SortOrderInput | SortOrder
+    socialNotes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PatientSocialHistoryCountOrderByAggregateInput
+    _max?: PatientSocialHistoryMaxOrderByAggregateInput
+    _min?: PatientSocialHistoryMinOrderByAggregateInput
+  }
+
+  export type PatientSocialHistoryScalarWhereWithAggregatesInput = {
+    AND?: PatientSocialHistoryScalarWhereWithAggregatesInput | PatientSocialHistoryScalarWhereWithAggregatesInput[]
+    OR?: PatientSocialHistoryScalarWhereWithAggregatesInput[]
+    NOT?: PatientSocialHistoryScalarWhereWithAggregatesInput | PatientSocialHistoryScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"PatientSocialHistory"> | string
+    tenantId?: StringWithAggregatesFilter<"PatientSocialHistory"> | string
+    patientId?: StringWithAggregatesFilter<"PatientSocialHistory"> | string
+    smokingStatus?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    alcoholUse?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    tobaccoUse?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    substanceUse?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    dietType?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    exerciseFrequency?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    sleepDuration?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    occupation?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    educationLevel?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    housingStatus?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    financialStability?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    socialNotes?: StringNullableWithAggregatesFilter<"PatientSocialHistory"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PatientSocialHistory"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PatientSocialHistory"> | Date | string
+  }
+
+  export type SocialHistoryRecordWhereInput = {
+    AND?: SocialHistoryRecordWhereInput | SocialHistoryRecordWhereInput[]
+    OR?: SocialHistoryRecordWhereInput[]
+    NOT?: SocialHistoryRecordWhereInput | SocialHistoryRecordWhereInput[]
+    id?: StringFilter<"SocialHistoryRecord"> | string
+    tenantId?: StringFilter<"SocialHistoryRecord"> | string
+    patientId?: StringFilter<"SocialHistoryRecord"> | string
+    smokingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    alcoholUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    tobaccoUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    substanceUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    dietType?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    exerciseFrequency?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    sleepDuration?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    occupation?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    educationLevel?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    housingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    financialStability?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    socialNotes?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    recordedAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+    recordedBy?: StringFilter<"SocialHistoryRecord"> | string
+    changeNote?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    createdAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }
+
+  export type SocialHistoryRecordOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrderInput | SortOrder
+    alcoholUse?: SortOrderInput | SortOrder
+    tobaccoUse?: SortOrderInput | SortOrder
+    substanceUse?: SortOrderInput | SortOrder
+    dietType?: SortOrderInput | SortOrder
+    exerciseFrequency?: SortOrderInput | SortOrder
+    sleepDuration?: SortOrderInput | SortOrder
+    occupation?: SortOrderInput | SortOrder
+    educationLevel?: SortOrderInput | SortOrder
+    housingStatus?: SortOrderInput | SortOrder
+    financialStability?: SortOrderInput | SortOrder
+    socialNotes?: SortOrderInput | SortOrder
+    recordedAt?: SortOrder
+    recordedBy?: SortOrder
+    changeNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    patient?: PatientOrderByWithRelationInput
+  }
+
+  export type SocialHistoryRecordWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SocialHistoryRecordWhereInput | SocialHistoryRecordWhereInput[]
+    OR?: SocialHistoryRecordWhereInput[]
+    NOT?: SocialHistoryRecordWhereInput | SocialHistoryRecordWhereInput[]
+    tenantId?: StringFilter<"SocialHistoryRecord"> | string
+    patientId?: StringFilter<"SocialHistoryRecord"> | string
+    smokingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    alcoholUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    tobaccoUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    substanceUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    dietType?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    exerciseFrequency?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    sleepDuration?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    occupation?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    educationLevel?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    housingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    financialStability?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    socialNotes?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    recordedAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+    recordedBy?: StringFilter<"SocialHistoryRecord"> | string
+    changeNote?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    createdAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+    patient?: XOR<PatientRelationFilter, PatientWhereInput>
+  }, "id">
+
+  export type SocialHistoryRecordOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrderInput | SortOrder
+    alcoholUse?: SortOrderInput | SortOrder
+    tobaccoUse?: SortOrderInput | SortOrder
+    substanceUse?: SortOrderInput | SortOrder
+    dietType?: SortOrderInput | SortOrder
+    exerciseFrequency?: SortOrderInput | SortOrder
+    sleepDuration?: SortOrderInput | SortOrder
+    occupation?: SortOrderInput | SortOrder
+    educationLevel?: SortOrderInput | SortOrder
+    housingStatus?: SortOrderInput | SortOrder
+    financialStability?: SortOrderInput | SortOrder
+    socialNotes?: SortOrderInput | SortOrder
+    recordedAt?: SortOrder
+    recordedBy?: SortOrder
+    changeNote?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: SocialHistoryRecordCountOrderByAggregateInput
+    _max?: SocialHistoryRecordMaxOrderByAggregateInput
+    _min?: SocialHistoryRecordMinOrderByAggregateInput
+  }
+
+  export type SocialHistoryRecordScalarWhereWithAggregatesInput = {
+    AND?: SocialHistoryRecordScalarWhereWithAggregatesInput | SocialHistoryRecordScalarWhereWithAggregatesInput[]
+    OR?: SocialHistoryRecordScalarWhereWithAggregatesInput[]
+    NOT?: SocialHistoryRecordScalarWhereWithAggregatesInput | SocialHistoryRecordScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SocialHistoryRecord"> | string
+    tenantId?: StringWithAggregatesFilter<"SocialHistoryRecord"> | string
+    patientId?: StringWithAggregatesFilter<"SocialHistoryRecord"> | string
+    smokingStatus?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    alcoholUse?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    tobaccoUse?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    substanceUse?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    dietType?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    exerciseFrequency?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    sleepDuration?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    occupation?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    educationLevel?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    housingStatus?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    financialStability?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    socialNotes?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    recordedAt?: DateTimeWithAggregatesFilter<"SocialHistoryRecord"> | Date | string
+    recordedBy?: StringWithAggregatesFilter<"SocialHistoryRecord"> | string
+    changeNote?: StringNullableWithAggregatesFilter<"SocialHistoryRecord"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SocialHistoryRecord"> | Date | string
   }
 
   export type GSTConfigurationWhereInput = {
@@ -232570,6 +235321,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -232621,6 +235375,8 @@ export namespace Prisma {
     contacts?: PatientContactCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateInput = {
@@ -232638,6 +235394,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -232689,6 +235448,8 @@ export namespace Prisma {
     contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUpdateInput = {
@@ -232706,6 +235467,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -232757,6 +235521,8 @@ export namespace Prisma {
     contacts?: PatientContactUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateInput = {
@@ -232774,6 +235540,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -232825,6 +235594,8 @@ export namespace Prisma {
     contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateManyInput = {
@@ -232842,6 +235613,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -232907,6 +235681,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -232971,6 +235748,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -233576,6 +236356,298 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploadedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type PatientSocialHistoryCreateInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    patient: PatientCreateNestedOneWithoutSocialHistoryInput
+  }
+
+  export type PatientSocialHistoryUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientSocialHistoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutSocialHistoryNestedInput
+  }
+
+  export type PatientSocialHistoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PatientSocialHistoryCreateManyInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientSocialHistoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PatientSocialHistoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordCreateInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
+    patient: PatientCreateNestedOneWithoutSocialHistoryRecordsInput
+  }
+
+  export type SocialHistoryRecordUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SocialHistoryRecordUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    patient?: PatientUpdateOneRequiredWithoutSocialHistoryRecordsNestedInput
+  }
+
+  export type SocialHistoryRecordUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordCreateManyInput = {
+    id?: string
+    tenantId: string
+    patientId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SocialHistoryRecordUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    patientId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GSTConfigurationCreateInput = {
@@ -258674,6 +261746,17 @@ export namespace Prisma {
     none?: PatientDocumentWhereInput
   }
 
+  export type PatientSocialHistoryNullableRelationFilter = {
+    is?: PatientSocialHistoryWhereInput | null
+    isNot?: PatientSocialHistoryWhereInput | null
+  }
+
+  export type SocialHistoryRecordListRelationFilter = {
+    every?: SocialHistoryRecordWhereInput
+    some?: SocialHistoryRecordWhereInput
+    none?: SocialHistoryRecordWhereInput
+  }
+
   export type PatientContactOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -258683,6 +261766,10 @@ export namespace Prisma {
   }
 
   export type PatientDocumentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SocialHistoryRecordOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -258706,6 +261793,9 @@ export namespace Prisma {
     bloodGroup?: SortOrder
     maritalStatus?: SortOrder
     aadhaarNumber?: SortOrder
+    aadhaarEncrypted?: SortOrder
+    aadhaarIndex?: SortOrder
+    aadhaarMasked?: SortOrder
     abhaId?: SortOrder
     abhaAddress?: SortOrder
     abhaLinked?: SortOrder
@@ -258771,6 +261861,9 @@ export namespace Prisma {
     bloodGroup?: SortOrder
     maritalStatus?: SortOrder
     aadhaarNumber?: SortOrder
+    aadhaarEncrypted?: SortOrder
+    aadhaarIndex?: SortOrder
+    aadhaarMasked?: SortOrder
     abhaId?: SortOrder
     abhaAddress?: SortOrder
     abhaLinked?: SortOrder
@@ -258836,6 +261929,9 @@ export namespace Prisma {
     bloodGroup?: SortOrder
     maritalStatus?: SortOrder
     aadhaarNumber?: SortOrder
+    aadhaarEncrypted?: SortOrder
+    aadhaarIndex?: SortOrder
+    aadhaarMasked?: SortOrder
     abhaId?: SortOrder
     abhaAddress?: SortOrder
     abhaLinked?: SortOrder
@@ -259153,6 +262249,132 @@ export namespace Prisma {
   export type PatientDocumentSumOrderByAggregateInput = {
     fileSize?: SortOrder
     ocrConfidence?: SortOrder
+  }
+
+  export type PatientSocialHistoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PatientSocialHistoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PatientSocialHistoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SocialHistoryRecordCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    recordedAt?: SortOrder
+    recordedBy?: SortOrder
+    changeNote?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SocialHistoryRecordMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    recordedAt?: SortOrder
+    recordedBy?: SortOrder
+    changeNote?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SocialHistoryRecordMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    patientId?: SortOrder
+    smokingStatus?: SortOrder
+    alcoholUse?: SortOrder
+    tobaccoUse?: SortOrder
+    substanceUse?: SortOrder
+    dietType?: SortOrder
+    exerciseFrequency?: SortOrder
+    sleepDuration?: SortOrder
+    occupation?: SortOrder
+    educationLevel?: SortOrder
+    housingStatus?: SortOrder
+    financialStability?: SortOrder
+    socialNotes?: SortOrder
+    recordedAt?: SortOrder
+    recordedBy?: SortOrder
+    changeNote?: SortOrder
+    createdAt?: SortOrder
   }
 
   export type GSTReportListRelationFilter = {
@@ -269506,6 +272728,19 @@ export namespace Prisma {
     connect?: PatientDocumentWhereUniqueInput | PatientDocumentWhereUniqueInput[]
   }
 
+  export type PatientSocialHistoryCreateNestedOneWithoutPatientInput = {
+    create?: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+    connectOrCreate?: PatientSocialHistoryCreateOrConnectWithoutPatientInput
+    connect?: PatientSocialHistoryWhereUniqueInput
+  }
+
+  export type SocialHistoryRecordCreateNestedManyWithoutPatientInput = {
+    create?: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput> | SocialHistoryRecordCreateWithoutPatientInput[] | SocialHistoryRecordUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: SocialHistoryRecordCreateOrConnectWithoutPatientInput | SocialHistoryRecordCreateOrConnectWithoutPatientInput[]
+    createMany?: SocialHistoryRecordCreateManyPatientInputEnvelope
+    connect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+  }
+
   export type PatientContactUncheckedCreateNestedManyWithoutPatientInput = {
     create?: XOR<PatientContactCreateWithoutPatientInput, PatientContactUncheckedCreateWithoutPatientInput> | PatientContactCreateWithoutPatientInput[] | PatientContactUncheckedCreateWithoutPatientInput[]
     connectOrCreate?: PatientContactCreateOrConnectWithoutPatientInput | PatientContactCreateOrConnectWithoutPatientInput[]
@@ -269525,6 +272760,19 @@ export namespace Prisma {
     connectOrCreate?: PatientDocumentCreateOrConnectWithoutPatientInput | PatientDocumentCreateOrConnectWithoutPatientInput[]
     createMany?: PatientDocumentCreateManyPatientInputEnvelope
     connect?: PatientDocumentWhereUniqueInput | PatientDocumentWhereUniqueInput[]
+  }
+
+  export type PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput = {
+    create?: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+    connectOrCreate?: PatientSocialHistoryCreateOrConnectWithoutPatientInput
+    connect?: PatientSocialHistoryWhereUniqueInput
+  }
+
+  export type SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput = {
+    create?: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput> | SocialHistoryRecordCreateWithoutPatientInput[] | SocialHistoryRecordUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: SocialHistoryRecordCreateOrConnectWithoutPatientInput | SocialHistoryRecordCreateOrConnectWithoutPatientInput[]
+    createMany?: SocialHistoryRecordCreateManyPatientInputEnvelope
+    connect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
   }
 
   export type EnumGenderFieldUpdateOperationsInput = {
@@ -269583,6 +272831,30 @@ export namespace Prisma {
     deleteMany?: PatientDocumentScalarWhereInput | PatientDocumentScalarWhereInput[]
   }
 
+  export type PatientSocialHistoryUpdateOneWithoutPatientNestedInput = {
+    create?: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+    connectOrCreate?: PatientSocialHistoryCreateOrConnectWithoutPatientInput
+    upsert?: PatientSocialHistoryUpsertWithoutPatientInput
+    disconnect?: PatientSocialHistoryWhereInput | boolean
+    delete?: PatientSocialHistoryWhereInput | boolean
+    connect?: PatientSocialHistoryWhereUniqueInput
+    update?: XOR<XOR<PatientSocialHistoryUpdateToOneWithWhereWithoutPatientInput, PatientSocialHistoryUpdateWithoutPatientInput>, PatientSocialHistoryUncheckedUpdateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordUpdateManyWithoutPatientNestedInput = {
+    create?: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput> | SocialHistoryRecordCreateWithoutPatientInput[] | SocialHistoryRecordUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: SocialHistoryRecordCreateOrConnectWithoutPatientInput | SocialHistoryRecordCreateOrConnectWithoutPatientInput[]
+    upsert?: SocialHistoryRecordUpsertWithWhereUniqueWithoutPatientInput | SocialHistoryRecordUpsertWithWhereUniqueWithoutPatientInput[]
+    createMany?: SocialHistoryRecordCreateManyPatientInputEnvelope
+    set?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    disconnect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    delete?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    connect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    update?: SocialHistoryRecordUpdateWithWhereUniqueWithoutPatientInput | SocialHistoryRecordUpdateWithWhereUniqueWithoutPatientInput[]
+    updateMany?: SocialHistoryRecordUpdateManyWithWhereWithoutPatientInput | SocialHistoryRecordUpdateManyWithWhereWithoutPatientInput[]
+    deleteMany?: SocialHistoryRecordScalarWhereInput | SocialHistoryRecordScalarWhereInput[]
+  }
+
   export type PatientContactUncheckedUpdateManyWithoutPatientNestedInput = {
     create?: XOR<PatientContactCreateWithoutPatientInput, PatientContactUncheckedCreateWithoutPatientInput> | PatientContactCreateWithoutPatientInput[] | PatientContactUncheckedCreateWithoutPatientInput[]
     connectOrCreate?: PatientContactCreateOrConnectWithoutPatientInput | PatientContactCreateOrConnectWithoutPatientInput[]
@@ -269625,6 +272897,30 @@ export namespace Prisma {
     deleteMany?: PatientDocumentScalarWhereInput | PatientDocumentScalarWhereInput[]
   }
 
+  export type PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput = {
+    create?: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+    connectOrCreate?: PatientSocialHistoryCreateOrConnectWithoutPatientInput
+    upsert?: PatientSocialHistoryUpsertWithoutPatientInput
+    disconnect?: PatientSocialHistoryWhereInput | boolean
+    delete?: PatientSocialHistoryWhereInput | boolean
+    connect?: PatientSocialHistoryWhereUniqueInput
+    update?: XOR<XOR<PatientSocialHistoryUpdateToOneWithWhereWithoutPatientInput, PatientSocialHistoryUpdateWithoutPatientInput>, PatientSocialHistoryUncheckedUpdateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput = {
+    create?: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput> | SocialHistoryRecordCreateWithoutPatientInput[] | SocialHistoryRecordUncheckedCreateWithoutPatientInput[]
+    connectOrCreate?: SocialHistoryRecordCreateOrConnectWithoutPatientInput | SocialHistoryRecordCreateOrConnectWithoutPatientInput[]
+    upsert?: SocialHistoryRecordUpsertWithWhereUniqueWithoutPatientInput | SocialHistoryRecordUpsertWithWhereUniqueWithoutPatientInput[]
+    createMany?: SocialHistoryRecordCreateManyPatientInputEnvelope
+    set?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    disconnect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    delete?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    connect?: SocialHistoryRecordWhereUniqueInput | SocialHistoryRecordWhereUniqueInput[]
+    update?: SocialHistoryRecordUpdateWithWhereUniqueWithoutPatientInput | SocialHistoryRecordUpdateWithWhereUniqueWithoutPatientInput[]
+    updateMany?: SocialHistoryRecordUpdateManyWithWhereWithoutPatientInput | SocialHistoryRecordUpdateManyWithWhereWithoutPatientInput[]
+    deleteMany?: SocialHistoryRecordScalarWhereInput | SocialHistoryRecordScalarWhereInput[]
+  }
+
   export type PatientCreateNestedOneWithoutContactsInput = {
     create?: XOR<PatientCreateWithoutContactsInput, PatientUncheckedCreateWithoutContactsInput>
     connectOrCreate?: PatientCreateOrConnectWithoutContactsInput
@@ -269665,6 +272961,34 @@ export namespace Prisma {
     upsert?: PatientUpsertWithoutDocumentsInput
     connect?: PatientWhereUniqueInput
     update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutDocumentsInput, PatientUpdateWithoutDocumentsInput>, PatientUncheckedUpdateWithoutDocumentsInput>
+  }
+
+  export type PatientCreateNestedOneWithoutSocialHistoryInput = {
+    create?: XOR<PatientCreateWithoutSocialHistoryInput, PatientUncheckedCreateWithoutSocialHistoryInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutSocialHistoryInput
+    connect?: PatientWhereUniqueInput
+  }
+
+  export type PatientUpdateOneRequiredWithoutSocialHistoryNestedInput = {
+    create?: XOR<PatientCreateWithoutSocialHistoryInput, PatientUncheckedCreateWithoutSocialHistoryInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutSocialHistoryInput
+    upsert?: PatientUpsertWithoutSocialHistoryInput
+    connect?: PatientWhereUniqueInput
+    update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutSocialHistoryInput, PatientUpdateWithoutSocialHistoryInput>, PatientUncheckedUpdateWithoutSocialHistoryInput>
+  }
+
+  export type PatientCreateNestedOneWithoutSocialHistoryRecordsInput = {
+    create?: XOR<PatientCreateWithoutSocialHistoryRecordsInput, PatientUncheckedCreateWithoutSocialHistoryRecordsInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutSocialHistoryRecordsInput
+    connect?: PatientWhereUniqueInput
+  }
+
+  export type PatientUpdateOneRequiredWithoutSocialHistoryRecordsNestedInput = {
+    create?: XOR<PatientCreateWithoutSocialHistoryRecordsInput, PatientUncheckedCreateWithoutSocialHistoryRecordsInput>
+    connectOrCreate?: PatientCreateOrConnectWithoutSocialHistoryRecordsInput
+    upsert?: PatientUpsertWithoutSocialHistoryRecordsInput
+    connect?: PatientWhereUniqueInput
+    update?: XOR<XOR<PatientUpdateToOneWithWhereWithoutSocialHistoryRecordsInput, PatientUpdateWithoutSocialHistoryRecordsInput>, PatientUncheckedUpdateWithoutSocialHistoryRecordsInput>
   }
 
   export type GSTConfigurationCreatereverseChargeCategoriesInput = {
@@ -290815,6 +294139,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -290865,6 +294192,8 @@ export namespace Prisma {
     contacts?: PatientContactCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutFamilyInput = {
@@ -290882,6 +294211,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -290932,6 +294264,8 @@ export namespace Prisma {
     contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutFamilyInput = {
@@ -290978,6 +294312,9 @@ export namespace Prisma {
     bloodGroup?: StringNullableFilter<"Patient"> | string | null
     maritalStatus?: StringNullableFilter<"Patient"> | string | null
     aadhaarNumber?: StringNullableFilter<"Patient"> | string | null
+    aadhaarEncrypted?: StringNullableFilter<"Patient"> | string | null
+    aadhaarIndex?: StringNullableFilter<"Patient"> | string | null
+    aadhaarMasked?: StringNullableFilter<"Patient"> | string | null
     abhaId?: StringNullableFilter<"Patient"> | string | null
     abhaAddress?: StringNullableFilter<"Patient"> | string | null
     abhaLinked?: BoolFilter<"Patient"> | boolean
@@ -291249,6 +294586,101 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PatientSocialHistoryCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientSocialHistoryUncheckedCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PatientSocialHistoryCreateOrConnectWithoutPatientInput = {
+    where: PatientSocialHistoryWhereUniqueInput
+    create: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SocialHistoryRecordUncheckedCreateWithoutPatientInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
+  }
+
+  export type SocialHistoryRecordCreateOrConnectWithoutPatientInput = {
+    where: SocialHistoryRecordWhereUniqueInput
+    create: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordCreateManyPatientInputEnvelope = {
+    data: SocialHistoryRecordCreateManyPatientInput | SocialHistoryRecordCreateManyPatientInput[]
+    skipDuplicates?: boolean
+  }
+
   export type FamilyUpsertWithoutPatientsInput = {
     update: XOR<FamilyUpdateWithoutPatientsInput, FamilyUncheckedUpdateWithoutPatientsInput>
     create: XOR<FamilyCreateWithoutPatientsInput, FamilyUncheckedCreateWithoutPatientsInput>
@@ -291429,6 +294861,96 @@ export namespace Prisma {
     uploadedBy?: StringNullableFilter<"PatientDocument"> | string | null
   }
 
+  export type PatientSocialHistoryUpsertWithoutPatientInput = {
+    update: XOR<PatientSocialHistoryUpdateWithoutPatientInput, PatientSocialHistoryUncheckedUpdateWithoutPatientInput>
+    create: XOR<PatientSocialHistoryCreateWithoutPatientInput, PatientSocialHistoryUncheckedCreateWithoutPatientInput>
+    where?: PatientSocialHistoryWhereInput
+  }
+
+  export type PatientSocialHistoryUpdateToOneWithWhereWithoutPatientInput = {
+    where?: PatientSocialHistoryWhereInput
+    data: XOR<PatientSocialHistoryUpdateWithoutPatientInput, PatientSocialHistoryUncheckedUpdateWithoutPatientInput>
+  }
+
+  export type PatientSocialHistoryUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PatientSocialHistoryUncheckedUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordUpsertWithWhereUniqueWithoutPatientInput = {
+    where: SocialHistoryRecordWhereUniqueInput
+    update: XOR<SocialHistoryRecordUpdateWithoutPatientInput, SocialHistoryRecordUncheckedUpdateWithoutPatientInput>
+    create: XOR<SocialHistoryRecordCreateWithoutPatientInput, SocialHistoryRecordUncheckedCreateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordUpdateWithWhereUniqueWithoutPatientInput = {
+    where: SocialHistoryRecordWhereUniqueInput
+    data: XOR<SocialHistoryRecordUpdateWithoutPatientInput, SocialHistoryRecordUncheckedUpdateWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordUpdateManyWithWhereWithoutPatientInput = {
+    where: SocialHistoryRecordScalarWhereInput
+    data: XOR<SocialHistoryRecordUpdateManyMutationInput, SocialHistoryRecordUncheckedUpdateManyWithoutPatientInput>
+  }
+
+  export type SocialHistoryRecordScalarWhereInput = {
+    AND?: SocialHistoryRecordScalarWhereInput | SocialHistoryRecordScalarWhereInput[]
+    OR?: SocialHistoryRecordScalarWhereInput[]
+    NOT?: SocialHistoryRecordScalarWhereInput | SocialHistoryRecordScalarWhereInput[]
+    id?: StringFilter<"SocialHistoryRecord"> | string
+    tenantId?: StringFilter<"SocialHistoryRecord"> | string
+    patientId?: StringFilter<"SocialHistoryRecord"> | string
+    smokingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    alcoholUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    tobaccoUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    substanceUse?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    dietType?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    exerciseFrequency?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    sleepDuration?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    occupation?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    educationLevel?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    housingStatus?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    financialStability?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    socialNotes?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    recordedAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+    recordedBy?: StringFilter<"SocialHistoryRecord"> | string
+    changeNote?: StringNullableFilter<"SocialHistoryRecord"> | string | null
+    createdAt?: DateTimeFilter<"SocialHistoryRecord"> | Date | string
+  }
+
   export type PatientCreateWithoutContactsInput = {
     id?: string
     tenantId: string
@@ -291444,6 +294966,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -291494,6 +295019,8 @@ export namespace Prisma {
     family?: FamilyCreateNestedOneWithoutPatientsInput
     emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutContactsInput = {
@@ -291511,6 +295038,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -291561,6 +295091,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutContactsInput = {
@@ -291594,6 +295126,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -291644,6 +295179,8 @@ export namespace Prisma {
     family?: FamilyUpdateOneWithoutPatientsNestedInput
     emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutContactsInput = {
@@ -291661,6 +295198,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -291711,6 +295251,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutEmergencyContactsInput = {
@@ -291728,6 +295270,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -291778,6 +295323,8 @@ export namespace Prisma {
     family?: FamilyCreateNestedOneWithoutPatientsInput
     contacts?: PatientContactCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutEmergencyContactsInput = {
@@ -291795,6 +295342,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -291845,6 +295395,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
     documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutEmergencyContactsInput = {
@@ -291878,6 +295430,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -291928,6 +295483,8 @@ export namespace Prisma {
     family?: FamilyUpdateOneWithoutPatientsNestedInput
     contacts?: PatientContactUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutEmergencyContactsInput = {
@@ -291945,6 +295502,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -291995,6 +295555,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientCreateWithoutDocumentsInput = {
@@ -292012,6 +295574,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -292062,6 +295627,8 @@ export namespace Prisma {
     family?: FamilyCreateNestedOneWithoutPatientsInput
     contacts?: PatientContactCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
   }
 
   export type PatientUncheckedCreateWithoutDocumentsInput = {
@@ -292079,6 +295646,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -292129,6 +295699,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
     emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
   }
 
   export type PatientCreateOrConnectWithoutDocumentsInput = {
@@ -292162,6 +295734,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -292212,6 +295787,8 @@ export namespace Prisma {
     family?: FamilyUpdateOneWithoutPatientsNestedInput
     contacts?: PatientContactUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutDocumentsInput = {
@@ -292229,6 +295806,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -292279,6 +295859,616 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  }
+
+  export type PatientCreateWithoutSocialHistoryInput = {
+    id?: string
+    tenantId: string
+    firstName: string
+    middleName?: string | null
+    lastName: string
+    firstNameLocal?: string | null
+    middleNameLocal?: string | null
+    lastNameLocal?: string | null
+    preferredName?: string | null
+    dateOfBirth: Date | string
+    gender: $Enums.Gender
+    bloodGroup?: string | null
+    maritalStatus?: string | null
+    aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    abhaLinked?: boolean
+    phone: string
+    alternatePhone?: string | null
+    email?: string | null
+    whatsappNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    relationToHead?: string | null
+    primaryLanguage?: string
+    secondaryLanguage?: string | null
+    preferredContactMethod?: string
+    allowWhatsApp?: boolean
+    allowSMS?: boolean
+    allowEmail?: boolean
+    allowAppNotifications?: boolean
+    allowMarketingComms?: boolean
+    doNotDisturb?: boolean
+    dndStartTime?: string | null
+    dndEndTime?: string | null
+    isWalkIn?: boolean
+    patientType?: string
+    allergies?: string | null
+    chronicConditions?: string | null
+    currentMedications?: string | null
+    hasInsurance?: boolean
+    insurancePolicyNumber?: string | null
+    insuranceProvider?: string | null
+    gstin?: string | null
+    hasGovernmentScheme?: boolean
+    governmentSchemeType?: $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: string | null
+    isCorporatePatient?: boolean
+    corporateId?: string | null
+    employeeId?: string | null
+    photoUrl?: string | null
+    status?: $Enums.RecordStatus
+    isDeceased?: boolean
+    deceasedDate?: Date | string | null
+    registrationNumber?: string | null
+    registrationDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    family?: FamilyCreateNestedOneWithoutPatientsInput
+    contacts?: PatientContactCreateNestedManyWithoutPatientInput
+    emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordCreateNestedManyWithoutPatientInput
+  }
+
+  export type PatientUncheckedCreateWithoutSocialHistoryInput = {
+    id?: string
+    tenantId: string
+    firstName: string
+    middleName?: string | null
+    lastName: string
+    firstNameLocal?: string | null
+    middleNameLocal?: string | null
+    lastNameLocal?: string | null
+    preferredName?: string | null
+    dateOfBirth: Date | string
+    gender: $Enums.Gender
+    bloodGroup?: string | null
+    maritalStatus?: string | null
+    aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    abhaLinked?: boolean
+    phone: string
+    alternatePhone?: string | null
+    email?: string | null
+    whatsappNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    familyId?: string | null
+    relationToHead?: string | null
+    primaryLanguage?: string
+    secondaryLanguage?: string | null
+    preferredContactMethod?: string
+    allowWhatsApp?: boolean
+    allowSMS?: boolean
+    allowEmail?: boolean
+    allowAppNotifications?: boolean
+    allowMarketingComms?: boolean
+    doNotDisturb?: boolean
+    dndStartTime?: string | null
+    dndEndTime?: string | null
+    isWalkIn?: boolean
+    patientType?: string
+    allergies?: string | null
+    chronicConditions?: string | null
+    currentMedications?: string | null
+    hasInsurance?: boolean
+    insurancePolicyNumber?: string | null
+    insuranceProvider?: string | null
+    gstin?: string | null
+    hasGovernmentScheme?: boolean
+    governmentSchemeType?: $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: string | null
+    isCorporatePatient?: boolean
+    corporateId?: string | null
+    employeeId?: string | null
+    photoUrl?: string | null
+    status?: $Enums.RecordStatus
+    isDeceased?: boolean
+    deceasedDate?: Date | string | null
+    registrationNumber?: string | null
+    registrationDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
+    emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedCreateNestedManyWithoutPatientInput
+  }
+
+  export type PatientCreateOrConnectWithoutSocialHistoryInput = {
+    where: PatientWhereUniqueInput
+    create: XOR<PatientCreateWithoutSocialHistoryInput, PatientUncheckedCreateWithoutSocialHistoryInput>
+  }
+
+  export type PatientUpsertWithoutSocialHistoryInput = {
+    update: XOR<PatientUpdateWithoutSocialHistoryInput, PatientUncheckedUpdateWithoutSocialHistoryInput>
+    create: XOR<PatientCreateWithoutSocialHistoryInput, PatientUncheckedCreateWithoutSocialHistoryInput>
+    where?: PatientWhereInput
+  }
+
+  export type PatientUpdateToOneWithWhereWithoutSocialHistoryInput = {
+    where?: PatientWhereInput
+    data: XOR<PatientUpdateWithoutSocialHistoryInput, PatientUncheckedUpdateWithoutSocialHistoryInput>
+  }
+
+  export type PatientUpdateWithoutSocialHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    middleNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    lastNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaLinked?: BoolFieldUpdateOperationsInput | boolean
+    phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    relationToHead?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryLanguage?: StringFieldUpdateOperationsInput | string
+    secondaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredContactMethod?: StringFieldUpdateOperationsInput | string
+    allowWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    allowSMS?: BoolFieldUpdateOperationsInput | boolean
+    allowEmail?: BoolFieldUpdateOperationsInput | boolean
+    allowAppNotifications?: BoolFieldUpdateOperationsInput | boolean
+    allowMarketingComms?: BoolFieldUpdateOperationsInput | boolean
+    doNotDisturb?: BoolFieldUpdateOperationsInput | boolean
+    dndStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    dndEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    patientType?: StringFieldUpdateOperationsInput | string
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    chronicConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
+    hasInsurance?: BoolFieldUpdateOperationsInput | boolean
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    hasGovernmentScheme?: BoolFieldUpdateOperationsInput | boolean
+    governmentSchemeType?: NullableEnumGovernmentSchemeTypeFieldUpdateOperationsInput | $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCorporatePatient?: BoolFieldUpdateOperationsInput | boolean
+    corporateId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+    isDeceased?: BoolFieldUpdateOperationsInput | boolean
+    deceasedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    family?: FamilyUpdateOneWithoutPatientsNestedInput
+    contacts?: PatientContactUpdateManyWithoutPatientNestedInput
+    emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
+  }
+
+  export type PatientUncheckedUpdateWithoutSocialHistoryInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    middleNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    lastNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaLinked?: BoolFieldUpdateOperationsInput | boolean
+    phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    familyId?: NullableStringFieldUpdateOperationsInput | string | null
+    relationToHead?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryLanguage?: StringFieldUpdateOperationsInput | string
+    secondaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredContactMethod?: StringFieldUpdateOperationsInput | string
+    allowWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    allowSMS?: BoolFieldUpdateOperationsInput | boolean
+    allowEmail?: BoolFieldUpdateOperationsInput | boolean
+    allowAppNotifications?: BoolFieldUpdateOperationsInput | boolean
+    allowMarketingComms?: BoolFieldUpdateOperationsInput | boolean
+    doNotDisturb?: BoolFieldUpdateOperationsInput | boolean
+    dndStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    dndEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    patientType?: StringFieldUpdateOperationsInput | string
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    chronicConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
+    hasInsurance?: BoolFieldUpdateOperationsInput | boolean
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    hasGovernmentScheme?: BoolFieldUpdateOperationsInput | boolean
+    governmentSchemeType?: NullableEnumGovernmentSchemeTypeFieldUpdateOperationsInput | $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCorporatePatient?: BoolFieldUpdateOperationsInput | boolean
+    corporateId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+    isDeceased?: BoolFieldUpdateOperationsInput | boolean
+    deceasedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
+    emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
+  }
+
+  export type PatientCreateWithoutSocialHistoryRecordsInput = {
+    id?: string
+    tenantId: string
+    firstName: string
+    middleName?: string | null
+    lastName: string
+    firstNameLocal?: string | null
+    middleNameLocal?: string | null
+    lastNameLocal?: string | null
+    preferredName?: string | null
+    dateOfBirth: Date | string
+    gender: $Enums.Gender
+    bloodGroup?: string | null
+    maritalStatus?: string | null
+    aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    abhaLinked?: boolean
+    phone: string
+    alternatePhone?: string | null
+    email?: string | null
+    whatsappNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    relationToHead?: string | null
+    primaryLanguage?: string
+    secondaryLanguage?: string | null
+    preferredContactMethod?: string
+    allowWhatsApp?: boolean
+    allowSMS?: boolean
+    allowEmail?: boolean
+    allowAppNotifications?: boolean
+    allowMarketingComms?: boolean
+    doNotDisturb?: boolean
+    dndStartTime?: string | null
+    dndEndTime?: string | null
+    isWalkIn?: boolean
+    patientType?: string
+    allergies?: string | null
+    chronicConditions?: string | null
+    currentMedications?: string | null
+    hasInsurance?: boolean
+    insurancePolicyNumber?: string | null
+    insuranceProvider?: string | null
+    gstin?: string | null
+    hasGovernmentScheme?: boolean
+    governmentSchemeType?: $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: string | null
+    isCorporatePatient?: boolean
+    corporateId?: string | null
+    employeeId?: string | null
+    photoUrl?: string | null
+    status?: $Enums.RecordStatus
+    isDeceased?: boolean
+    deceasedDate?: Date | string | null
+    registrationNumber?: string | null
+    registrationDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    family?: FamilyCreateNestedOneWithoutPatientsInput
+    contacts?: PatientContactCreateNestedManyWithoutPatientInput
+    emergencyContacts?: EmergencyContactCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryCreateNestedOneWithoutPatientInput
+  }
+
+  export type PatientUncheckedCreateWithoutSocialHistoryRecordsInput = {
+    id?: string
+    tenantId: string
+    firstName: string
+    middleName?: string | null
+    lastName: string
+    firstNameLocal?: string | null
+    middleNameLocal?: string | null
+    lastNameLocal?: string | null
+    preferredName?: string | null
+    dateOfBirth: Date | string
+    gender: $Enums.Gender
+    bloodGroup?: string | null
+    maritalStatus?: string | null
+    aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
+    abhaId?: string | null
+    abhaAddress?: string | null
+    abhaLinked?: boolean
+    phone: string
+    alternatePhone?: string | null
+    email?: string | null
+    whatsappNumber?: string | null
+    address: string
+    city: string
+    state: string
+    pincode: string
+    country?: string
+    familyId?: string | null
+    relationToHead?: string | null
+    primaryLanguage?: string
+    secondaryLanguage?: string | null
+    preferredContactMethod?: string
+    allowWhatsApp?: boolean
+    allowSMS?: boolean
+    allowEmail?: boolean
+    allowAppNotifications?: boolean
+    allowMarketingComms?: boolean
+    doNotDisturb?: boolean
+    dndStartTime?: string | null
+    dndEndTime?: string | null
+    isWalkIn?: boolean
+    patientType?: string
+    allergies?: string | null
+    chronicConditions?: string | null
+    currentMedications?: string | null
+    hasInsurance?: boolean
+    insurancePolicyNumber?: string | null
+    insuranceProvider?: string | null
+    gstin?: string | null
+    hasGovernmentScheme?: boolean
+    governmentSchemeType?: $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: string | null
+    isCorporatePatient?: boolean
+    corporateId?: string | null
+    employeeId?: string | null
+    photoUrl?: string | null
+    status?: $Enums.RecordStatus
+    isDeceased?: boolean
+    deceasedDate?: Date | string | null
+    registrationNumber?: string | null
+    registrationDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    contacts?: PatientContactUncheckedCreateNestedManyWithoutPatientInput
+    emergencyContacts?: EmergencyContactUncheckedCreateNestedManyWithoutPatientInput
+    documents?: PatientDocumentUncheckedCreateNestedManyWithoutPatientInput
+    socialHistory?: PatientSocialHistoryUncheckedCreateNestedOneWithoutPatientInput
+  }
+
+  export type PatientCreateOrConnectWithoutSocialHistoryRecordsInput = {
+    where: PatientWhereUniqueInput
+    create: XOR<PatientCreateWithoutSocialHistoryRecordsInput, PatientUncheckedCreateWithoutSocialHistoryRecordsInput>
+  }
+
+  export type PatientUpsertWithoutSocialHistoryRecordsInput = {
+    update: XOR<PatientUpdateWithoutSocialHistoryRecordsInput, PatientUncheckedUpdateWithoutSocialHistoryRecordsInput>
+    create: XOR<PatientCreateWithoutSocialHistoryRecordsInput, PatientUncheckedCreateWithoutSocialHistoryRecordsInput>
+    where?: PatientWhereInput
+  }
+
+  export type PatientUpdateToOneWithWhereWithoutSocialHistoryRecordsInput = {
+    where?: PatientWhereInput
+    data: XOR<PatientUpdateWithoutSocialHistoryRecordsInput, PatientUncheckedUpdateWithoutSocialHistoryRecordsInput>
+  }
+
+  export type PatientUpdateWithoutSocialHistoryRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    middleNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    lastNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaLinked?: BoolFieldUpdateOperationsInput | boolean
+    phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    relationToHead?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryLanguage?: StringFieldUpdateOperationsInput | string
+    secondaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredContactMethod?: StringFieldUpdateOperationsInput | string
+    allowWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    allowSMS?: BoolFieldUpdateOperationsInput | boolean
+    allowEmail?: BoolFieldUpdateOperationsInput | boolean
+    allowAppNotifications?: BoolFieldUpdateOperationsInput | boolean
+    allowMarketingComms?: BoolFieldUpdateOperationsInput | boolean
+    doNotDisturb?: BoolFieldUpdateOperationsInput | boolean
+    dndStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    dndEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    patientType?: StringFieldUpdateOperationsInput | string
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    chronicConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
+    hasInsurance?: BoolFieldUpdateOperationsInput | boolean
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    hasGovernmentScheme?: BoolFieldUpdateOperationsInput | boolean
+    governmentSchemeType?: NullableEnumGovernmentSchemeTypeFieldUpdateOperationsInput | $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCorporatePatient?: BoolFieldUpdateOperationsInput | boolean
+    corporateId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+    isDeceased?: BoolFieldUpdateOperationsInput | boolean
+    deceasedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    family?: FamilyUpdateOneWithoutPatientsNestedInput
+    contacts?: PatientContactUpdateManyWithoutPatientNestedInput
+    emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+  }
+
+  export type PatientUncheckedUpdateWithoutSocialHistoryRecordsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    firstNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    middleNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    lastNameLocal?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredName?: NullableStringFieldUpdateOperationsInput | string | null
+    dateOfBirth?: DateTimeFieldUpdateOperationsInput | Date | string
+    gender?: EnumGenderFieldUpdateOperationsInput | $Enums.Gender
+    bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaId?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    abhaLinked?: BoolFieldUpdateOperationsInput | boolean
+    phone?: StringFieldUpdateOperationsInput | string
+    alternatePhone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    whatsappNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: StringFieldUpdateOperationsInput | string
+    city?: StringFieldUpdateOperationsInput | string
+    state?: StringFieldUpdateOperationsInput | string
+    pincode?: StringFieldUpdateOperationsInput | string
+    country?: StringFieldUpdateOperationsInput | string
+    familyId?: NullableStringFieldUpdateOperationsInput | string | null
+    relationToHead?: NullableStringFieldUpdateOperationsInput | string | null
+    primaryLanguage?: StringFieldUpdateOperationsInput | string
+    secondaryLanguage?: NullableStringFieldUpdateOperationsInput | string | null
+    preferredContactMethod?: StringFieldUpdateOperationsInput | string
+    allowWhatsApp?: BoolFieldUpdateOperationsInput | boolean
+    allowSMS?: BoolFieldUpdateOperationsInput | boolean
+    allowEmail?: BoolFieldUpdateOperationsInput | boolean
+    allowAppNotifications?: BoolFieldUpdateOperationsInput | boolean
+    allowMarketingComms?: BoolFieldUpdateOperationsInput | boolean
+    doNotDisturb?: BoolFieldUpdateOperationsInput | boolean
+    dndStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    dndEndTime?: NullableStringFieldUpdateOperationsInput | string | null
+    isWalkIn?: BoolFieldUpdateOperationsInput | boolean
+    patientType?: StringFieldUpdateOperationsInput | string
+    allergies?: NullableStringFieldUpdateOperationsInput | string | null
+    chronicConditions?: NullableStringFieldUpdateOperationsInput | string | null
+    currentMedications?: NullableStringFieldUpdateOperationsInput | string | null
+    hasInsurance?: BoolFieldUpdateOperationsInput | boolean
+    insurancePolicyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    insuranceProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    gstin?: NullableStringFieldUpdateOperationsInput | string | null
+    hasGovernmentScheme?: BoolFieldUpdateOperationsInput | boolean
+    governmentSchemeType?: NullableEnumGovernmentSchemeTypeFieldUpdateOperationsInput | $Enums.GovernmentSchemeType | null
+    governmentSchemeId?: NullableStringFieldUpdateOperationsInput | string | null
+    isCorporatePatient?: BoolFieldUpdateOperationsInput | boolean
+    corporateId?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRecordStatusFieldUpdateOperationsInput | $Enums.RecordStatus
+    isDeceased?: BoolFieldUpdateOperationsInput | boolean
+    deceasedDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    registrationNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    registrationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
+    emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
+    documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
   }
 
   export type GSTReportCreateWithoutGstConfigurationInput = {
@@ -314819,6 +319009,9 @@ export namespace Prisma {
     bloodGroup?: string | null
     maritalStatus?: string | null
     aadhaarNumber?: string | null
+    aadhaarEncrypted?: string | null
+    aadhaarIndex?: string | null
+    aadhaarMasked?: string | null
     abhaId?: string | null
     abhaAddress?: string | null
     abhaLinked?: boolean
@@ -314883,6 +319076,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -314933,6 +319129,8 @@ export namespace Prisma {
     contacts?: PatientContactUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateWithoutFamilyInput = {
@@ -314950,6 +319148,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -315000,6 +319201,8 @@ export namespace Prisma {
     contacts?: PatientContactUncheckedUpdateManyWithoutPatientNestedInput
     emergencyContacts?: EmergencyContactUncheckedUpdateManyWithoutPatientNestedInput
     documents?: PatientDocumentUncheckedUpdateManyWithoutPatientNestedInput
+    socialHistory?: PatientSocialHistoryUncheckedUpdateOneWithoutPatientNestedInput
+    socialHistoryRecords?: SocialHistoryRecordUncheckedUpdateManyWithoutPatientNestedInput
   }
 
   export type PatientUncheckedUpdateManyWithoutFamilyInput = {
@@ -315017,6 +319220,9 @@ export namespace Prisma {
     bloodGroup?: NullableStringFieldUpdateOperationsInput | string | null
     maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
     aadhaarNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarEncrypted?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarIndex?: NullableStringFieldUpdateOperationsInput | string | null
+    aadhaarMasked?: NullableStringFieldUpdateOperationsInput | string | null
     abhaId?: NullableStringFieldUpdateOperationsInput | string | null
     abhaAddress?: NullableStringFieldUpdateOperationsInput | string | null
     abhaLinked?: BoolFieldUpdateOperationsInput | boolean
@@ -315141,6 +319347,27 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     uploadedBy?: string | null
+  }
+
+  export type SocialHistoryRecordCreateManyPatientInput = {
+    id?: string
+    tenantId: string
+    smokingStatus?: string | null
+    alcoholUse?: string | null
+    tobaccoUse?: string | null
+    substanceUse?: string | null
+    dietType?: string | null
+    exerciseFrequency?: string | null
+    sleepDuration?: string | null
+    occupation?: string | null
+    educationLevel?: string | null
+    housingStatus?: string | null
+    financialStability?: string | null
+    socialNotes?: string | null
+    recordedAt?: Date | string
+    recordedBy: string
+    changeNote?: string | null
+    createdAt?: Date | string
   }
 
   export type PatientContactUpdateWithoutPatientInput = {
@@ -315372,6 +319599,69 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     uploadedBy?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SocialHistoryRecordUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordUncheckedUpdateWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SocialHistoryRecordUncheckedUpdateManyWithoutPatientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    smokingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    alcoholUse?: NullableStringFieldUpdateOperationsInput | string | null
+    tobaccoUse?: NullableStringFieldUpdateOperationsInput | string | null
+    substanceUse?: NullableStringFieldUpdateOperationsInput | string | null
+    dietType?: NullableStringFieldUpdateOperationsInput | string | null
+    exerciseFrequency?: NullableStringFieldUpdateOperationsInput | string | null
+    sleepDuration?: NullableStringFieldUpdateOperationsInput | string | null
+    occupation?: NullableStringFieldUpdateOperationsInput | string | null
+    educationLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    housingStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    financialStability?: NullableStringFieldUpdateOperationsInput | string | null
+    socialNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    recordedBy?: StringFieldUpdateOperationsInput | string
+    changeNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type GSTReportCreateManyGstConfigurationInput = {
@@ -322769,6 +327059,14 @@ export namespace Prisma {
      * @deprecated Use PatientDocumentDefaultArgs instead
      */
     export type PatientDocumentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientDocumentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PatientSocialHistoryDefaultArgs instead
+     */
+    export type PatientSocialHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PatientSocialHistoryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SocialHistoryRecordDefaultArgs instead
+     */
+    export type SocialHistoryRecordArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SocialHistoryRecordDefaultArgs<ExtArgs>
     /**
      * @deprecated Use GSTConfigurationDefaultArgs instead
      */

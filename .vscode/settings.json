@@ -1,4 +1,9 @@
 {
     "typescript.autoClosingTags": false,
-    "html.autoClosingTags": false
+    "html.autoClosingTags": false,
+    "kiroAgent.trustedCommands": [
+        "wc *",
+        "Get-Content *",
+        "Get-ChildItem *"
+    ]
 }

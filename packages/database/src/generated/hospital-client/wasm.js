@@ -3010,6 +3010,9 @@ exports.Prisma.PatientScalarFieldEnum = {
   bloodGroup: 'bloodGroup',
   maritalStatus: 'maritalStatus',
   aadhaarNumber: 'aadhaarNumber',
+  aadhaarEncrypted: 'aadhaarEncrypted',
+  aadhaarIndex: 'aadhaarIndex',
+  aadhaarMasked: 'aadhaarMasked',
   abhaId: 'abhaId',
   abhaAddress: 'abhaAddress',
   abhaLinked: 'abhaLinked',
@@ -3138,6 +3141,48 @@ exports.Prisma.PatientDocumentScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   uploadedBy: 'uploadedBy'
+};
+
+exports.Prisma.PatientSocialHistoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  smokingStatus: 'smokingStatus',
+  alcoholUse: 'alcoholUse',
+  tobaccoUse: 'tobaccoUse',
+  substanceUse: 'substanceUse',
+  dietType: 'dietType',
+  exerciseFrequency: 'exerciseFrequency',
+  sleepDuration: 'sleepDuration',
+  occupation: 'occupation',
+  educationLevel: 'educationLevel',
+  housingStatus: 'housingStatus',
+  financialStability: 'financialStability',
+  socialNotes: 'socialNotes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SocialHistoryRecordScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  patientId: 'patientId',
+  smokingStatus: 'smokingStatus',
+  alcoholUse: 'alcoholUse',
+  tobaccoUse: 'tobaccoUse',
+  substanceUse: 'substanceUse',
+  dietType: 'dietType',
+  exerciseFrequency: 'exerciseFrequency',
+  sleepDuration: 'sleepDuration',
+  occupation: 'occupation',
+  educationLevel: 'educationLevel',
+  housingStatus: 'housingStatus',
+  financialStability: 'financialStability',
+  socialNotes: 'socialNotes',
+  recordedAt: 'recordedAt',
+  recordedBy: 'recordedBy',
+  changeNote: 'changeNote',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.GSTConfigurationScalarFieldEnum = {
@@ -5224,7 +5269,8 @@ exports.RecordStatus = exports.$Enums.RecordStatus = {
   ACTIVE: 'ACTIVE',
   INACTIVE: 'INACTIVE',
   ARCHIVED: 'ARCHIVED',
-  DELETED: 'DELETED'
+  DELETED: 'DELETED',
+  ANONYMIZED: 'ANONYMIZED'
 };
 
 exports.AppointmentStatus = exports.$Enums.AppointmentStatus = {
@@ -5498,6 +5544,8 @@ exports.Prisma.ModelName = {
   PatientContact: 'PatientContact',
   EmergencyContact: 'EmergencyContact',
   PatientDocument: 'PatientDocument',
+  PatientSocialHistory: 'PatientSocialHistory',
+  SocialHistoryRecord: 'SocialHistoryRecord',
   GSTConfiguration: 'GSTConfiguration',
   GSTReport: 'GSTReport',
   Payment: 'Payment',

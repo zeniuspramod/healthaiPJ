@@ -67,7 +67,14 @@ model Patient {
   maritalStatus String? // single, married, divorced, widowed
 
   // India-specific Identifiers
-  aadhaarNumber String? @unique // 12-digit Aadhaar number
+  aadhaarNumber String? @unique // 12-digit Aadhaar number (DEPRECATED: use encrypted fields below)
+
+  // Aadhaar Encryption Fields (UIDAI compliance)
+  // Plaintext Aadhaar is never stored; these fields replace aadhaarNumber for new records
+  aadhaarEncrypted String? @db.Text // AES-256 encrypted Aadhaar number
+  aadhaarIndex     String?          // Blind index for searching without decryption
+  aadhaarMasked    String?          // Masked display format: XXXX-XXXX-1234
+
   abhaId        String? @unique // Ayushman Bharat Health Account ID
   abhaAddress   String? // ABHA address (e.g., username@abdm)
   abhaLinked    Boolean @default(false)
@@ -148,16 +155,19 @@ model Patient {
   updatedAt DateTime @updatedAt
 
   // Relations
-  family            Family?            @relation(fields: [familyId], references: [id], onDelete: SetNull)
-  contacts          PatientContact[]
-  emergencyContacts EmergencyContact[]
-  documents         PatientDocument[]
+  family               Family?               @relation(fields: [familyId], references: [id], onDelete: SetNull)
+  contacts             PatientContact[]
+  emergencyContacts    EmergencyContact[]
+  documents            PatientDocument[]
+  socialHistory        PatientSocialHistory?
+  socialHistoryRecords SocialHistoryRecord[]
 
   @@unique([tenantId, registrationNumber])
   @@index([tenantId])
   @@index([tenantId, status])
   @@index([tenantId, patientType])
   @@index([aadhaarNumber])
+  @@index([aadhaarIndex])
   @@index([abhaId])
   @@index([phone])
   @@index([email])
@@ -333,4 +343,84 @@ model PatientDocument {
   @@index([isVerified])
   @@index([category])
   @@map("patient_documents")
+}
+
+// ============================================================================
+// PATIENT SOCIAL HISTORY MODEL (Current Snapshot)
+// ============================================================================
+
+model PatientSocialHistory {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String @unique
+
+  // Lifestyle Factors (structured enums)
+  smokingStatus     String? // never, former, current, unknown
+  alcoholUse        String? // never, occasional, moderate, heavy, unknown
+  tobaccoUse        String? // never, former, current, unknown
+  substanceUse      String? // none, former, current, unknown
+  dietType          String? // vegetarian, non_vegetarian, vegan, eggetarian, other
+  exerciseFrequency String? // sedentary, light, moderate, active, very_active
+  sleepDuration     String? // less_than_5h, 5_to_6h, 6_to_7h, 7_to_8h, more_than_8h
+
+  // Social Determinants
+  occupation         String? // Free text
+  educationLevel     String? // none, primary, secondary, graduate, postgraduate, other
+  housingStatus      String? // owned, rented, homeless, assisted_living, other
+  financialStability String? // stable, moderate, unstable, unknown
+
+  // Free text for additional notes
+  socialNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@map("patient_social_histories")
+}
+
+// ============================================================================
+// SOCIAL HISTORY RECORD MODEL (Historical Change Tracking)
+// ============================================================================
+
+model SocialHistoryRecord {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Snapshot of all fields at time of recording
+  smokingStatus      String?
+  alcoholUse         String?
+  tobaccoUse         String?
+  substanceUse       String?
+  dietType           String?
+  exerciseFrequency  String?
+  sleepDuration      String?
+  occupation         String?
+  educationLevel     String?
+  housingStatus      String?
+  financialStability String?
+  socialNotes        String? @db.Text
+
+  // Recording metadata
+  recordedAt DateTime @default(now())
+  recordedBy String // User ID who recorded this snapshot
+  changeNote String? // Optional note about what changed and why
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([recordedAt])
+  @@index([recordedBy])
+  @@map("social_history_records")
 }

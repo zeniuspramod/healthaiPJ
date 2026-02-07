@@ -259,6 +259,7 @@ enum RecordStatus {
   INACTIVE
   ARCHIVED
   DELETED
+  ANONYMIZED
 }
 
 enum Gender {

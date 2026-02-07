@@ -200,9 +200,8 @@ export function ModuleBar({
   );
 
   // Determine active module based on pathname (Requirement 2.2)
-  const activeModule = accessibleModules.find(
-    (m) => pathname === m.href || pathname?.startsWith(m.href + "/"),
-  );
+  const activeModuleId = getActiveModuleId(pathname);
+  const activeModule = accessibleModules.find((m) => m.id === activeModuleId);
 
   // Merge static badges with dynamic badges
   const getModuleBadge = (module: Module) => {
@@ -429,14 +428,31 @@ export function ModuleBar({
 }
 
 /**
- * Get the active module ID from a pathname
+ * Determines the active module ID from the current pathname
+ *
+ * Checks more specific paths first to avoid "/dashboard" matching
+ * all sub-module routes like "/dashboard/patients".
+ *
+ * @param pathname - Current route pathname
+ * @returns Module ID string matching a MODULES entry
+ *
+ * @example
+ * ```typescript
+ * getActiveModuleId('/dashboard/patients') // => 'patients'
+ * getActiveModuleId('/dashboard')          // => 'dashboard'
+ * ```
  */
 export function getActiveModuleId(pathname: string | null): string {
   if (!pathname) return "dashboard";
 
-  const module = MODULES.find(
-    (m) => pathname === m.href || pathname.startsWith(m.href + "/"),
-  );
+  // Check specific sub-paths before the generic "/dashboard" fallback
+  if (pathname.startsWith("/dashboard/patients")) return "patients";
+  if (pathname.startsWith("/dashboard/opd")) return "opd";
+  if (pathname.startsWith("/dashboard/ipd")) return "ipd";
+  if (pathname.startsWith("/dashboard/emergency")) return "emergency";
+  if (pathname.startsWith("/dashboard/billing")) return "billing";
+  if (pathname.startsWith("/dashboard/reports")) return "reports";
+  if (pathname.startsWith("/dashboard/settings")) return "settings";
 
-  return module?.id || "dashboard";
+  return "dashboard";
 }
