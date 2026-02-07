@@ -5855,6 +5855,113 @@ model IntegrationLog {
   @@map("integration_logs")
 }
 
+// OPD Reference Models
+// This file contains reference/lookup models for the OPD Management Module:
+// Icd10Code (ICD-10 diagnosis codes), ClinicalTemplate, and ProviderFavorite.
+// These models support the consultation workspace, prescription builder, and template engine.
+
+// ============================================================================
+// ICD-10 CODE MODEL
+// ============================================================================
+
+model Icd10Code {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // ICD-10 Code Information
+  code     String // Full ICD-10 code (e.g., "E11.9")
+  name     String // Diagnosis name (e.g., "Type 2 diabetes mellitus without complications")
+  category String? // Category code (e.g., "E11")
+  chapter  String? // Chapter name (e.g., "Endocrine, nutritional and metabolic diseases")
+  block    String? // Block range (e.g., "E10-E14")
+
+  // Usage Flags
+  isCommon Boolean @default(false) // Flag for commonly used codes in OPD
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([code])
+  @@index([name])
+  @@index([category])
+  @@index([isCommon])
+  @@map("icd10_codes")
+}
+
+// ============================================================================
+// CLINICAL TEMPLATE MODEL
+// ============================================================================
+
+model ClinicalTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  templateType String // complaint, examination, rx_template, investigation_panel
+  name         String // Display name (e.g., "Fever", "Cardiovascular Exam", "Diabetes Rx")
+  code         String? // Short code for quick lookup
+  category     String? // Grouping category (e.g., "General", "Cardiology")
+
+  // Template content stored as structured JSON
+  content Json // Structure varies by templateType:
+  // complaint: { subjective, objective, assessment, plan, commonDiagnoses[] }
+  // examination: { system, findings: { name, options[] }[] }
+  // rx_template: { diagnosisCode, medications: { name, dosage, frequency, route, duration }[] }
+  // investigation_panel: { category, tests: { name, code, type }[] }
+
+  providerId String? // null = system/tenant template, non-null = provider-specific
+  isSystem   Boolean @default(false) // System-provided default template
+  isActive   Boolean @default(true)
+  sortOrder  Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, templateType, code])
+  @@index([tenantId])
+  @@index([tenantId, templateType])
+  @@index([tenantId, providerId])
+  @@index([templateType])
+  @@index([isActive])
+  @@map("clinical_templates")
+}
+
+// ============================================================================
+// PROVIDER FAVORITE MODEL
+// ============================================================================
+
+model ProviderFavorite {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Provider and Favorite Type
+  providerId   String // ID of the doctor/provider who favorited the item
+  favoriteType String // diagnosis, medication, template
+
+  // Reference to the favorited item
+  referenceId   String? // ID of the favorited item (Icd10Code.id, Medication.id, ClinicalTemplate.id)
+  referenceName String // Cached display name for quick rendering
+  referenceCode String? // Cached code (ICD-10 code, drug code, template code)
+
+  // Usage tracking for frequency-based sorting
+  usageCount Int       @default(0) // Track usage for sorting by frequency
+  lastUsedAt DateTime? // Last time this favorite was used
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, providerId, favoriteType, referenceId])
+  @@index([tenantId, providerId])
+  @@index([tenantId, providerId, favoriteType])
+  @@index([usageCount])
+  @@map("provider_favorites")
+}
+
 // Patient and Family Management Models
 // This file contains Patient, Family, PatientContact, and EmergencyContact models
 // for the India Hospital Schema with India-specific features
@@ -8997,6 +9104,20 @@ model Shift {
 
   // Status
   isActive Boolean @default(true)
+
+  // OPD Scheduling Fields
+  // Optional fields for OPD-type shifts to support appointment scheduling.
+  // Non-OPD shifts (nursing, admin) leave these null.
+  // - consultationDuration: minutes per patient consultation (e.g., 15, 20, 30)
+  // - maxPatients: maximum patients allowed per shift slot
+  // - bufferTime: buffer minutes between consecutive patients (default 0)
+  // - breakStartTime: HH:MM break start within the shift window
+  // - breakEndTime: HH:MM break end within the shift window
+  consultationDuration Int?
+  maxPatients          Int?
+  bufferTime           Int?    @default(0)
+  breakStartTime       String?
+  breakEndTime         String?
 
   // Timestamps
   createdAt DateTime @default(now())

@@ -156,6 +156,20 @@ model Shift {
   // Status
   isActive     Boolean @default(true)
   
+  // OPD Scheduling Fields
+  // Optional fields for OPD-type shifts to support appointment scheduling.
+  // Non-OPD shifts (nursing, admin) leave these null.
+  // - consultationDuration: minutes per patient consultation (e.g., 15, 20, 30)
+  // - maxPatients: maximum patients allowed per shift slot
+  // - bufferTime: buffer minutes between consecutive patients (default 0)
+  // - breakStartTime: HH:MM break start within the shift window
+  // - breakEndTime: HH:MM break end within the shift window
+  consultationDuration Int?
+  maxPatients          Int?
+  bufferTime           Int?     @default(0)
+  breakStartTime       String?
+  breakEndTime         String?
+  
   // Timestamps
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

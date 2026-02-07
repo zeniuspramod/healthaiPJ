@@ -2979,6 +2979,50 @@ exports.Prisma.IntegrationLogScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.Icd10CodeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  category: 'category',
+  chapter: 'chapter',
+  block: 'block',
+  isCommon: 'isCommon',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ClinicalTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  templateType: 'templateType',
+  name: 'name',
+  code: 'code',
+  category: 'category',
+  content: 'content',
+  providerId: 'providerId',
+  isSystem: 'isSystem',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProviderFavoriteScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  providerId: 'providerId',
+  favoriteType: 'favoriteType',
+  referenceId: 'referenceId',
+  referenceName: 'referenceName',
+  referenceCode: 'referenceCode',
+  usageCount: 'usageCount',
+  lastUsedAt: 'lastUsedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.FamilyScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
@@ -4492,6 +4536,11 @@ exports.Prisma.ShiftScalarFieldEnum = {
   shiftType: 'shiftType',
   daysOfWeek: 'daysOfWeek',
   isActive: 'isActive',
+  consultationDuration: 'consultationDuration',
+  maxPatients: 'maxPatients',
+  bufferTime: 'bufferTime',
+  breakStartTime: 'breakStartTime',
+  breakEndTime: 'breakEndTime',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -5539,6 +5588,9 @@ exports.Prisma.ModelName = {
   InsuranceClaimDocument: 'InsuranceClaimDocument',
   Integration: 'Integration',
   IntegrationLog: 'IntegrationLog',
+  Icd10Code: 'Icd10Code',
+  ClinicalTemplate: 'ClinicalTemplate',
+  ProviderFavorite: 'ProviderFavorite',
   Family: 'Family',
   Patient: 'Patient',
   PatientContact: 'PatientContact',

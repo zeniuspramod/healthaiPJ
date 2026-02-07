@@ -4,6 +4,9 @@
     "kiroAgent.trustedCommands": [
         "wc *",
         "Get-Content *",
-        "Get-ChildItem *"
+        "Get-ChildItem *",
+        "(Get-Content *)",
+        "$content *",
+        "npx *"
     ]
 }

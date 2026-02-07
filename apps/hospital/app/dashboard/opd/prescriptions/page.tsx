@@ -2,39 +2,38 @@
  * OPD Prescriptions Page
  * Location: apps/hospital/app/dashboard/opd/prescriptions/page.tsx
  *
- * Placeholder for prescription management.
+ * Landing page for OPD prescriptions showing active consultations list
+ * with the ability to open the PrescriptionBuilder for any selected
+ * appointment. Server Component that delegates to a client content
+ * component for interactivity.
  *
  * @route /dashboard/opd/prescriptions
- * @access Requires authentication
+ * @access Requires authentication and appointment:read permission
+ *
+ * Requirements: 4.1
  */
 
-import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui";
-import { Pill } from "lucide-react";
+import { Suspense } from "react";
+import { PrescriptionsPageContent } from "./prescriptions-page-content";
 
 export const metadata = {
   title: "Prescriptions | OPD",
-  description: "Manage patient prescriptions",
+  description: "Create and manage patient prescriptions",
 };
 
 /**
- * Prescriptions page placeholder
+ * OPD prescriptions page — consultation list with prescription builder access
+ *
+ * @returns Server-rendered prescriptions page with client-side content
  */
-export default function OPDPrescriptionsPage() {
+export default function OPDPrescriptionsPage(): React.ReactNode {
   return (
     <div className="container py-6">
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Pill className="h-5 w-5 text-muted-foreground" />
-            <CardTitle>Prescriptions</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Prescription creation and management coming soon.
-          </p>
-        </CardContent>
-      </Card>
+      <Suspense
+        fallback={<div className="h-96 animate-pulse bg-muted rounded-lg" />}
+      >
+        <PrescriptionsPageContent />
+      </Suspense>
     </div>
   );
 }

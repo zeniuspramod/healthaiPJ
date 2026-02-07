@@ -2,15 +2,16 @@
  * OPD Queue Page
  * Location: apps/hospital/app/dashboard/opd/page.tsx
  *
- * Landing page for the OPD module showing today's queue overview.
- * Links to appointments, walk-ins, consultations, prescriptions, follow-ups.
+ * Landing page for the OPD module showing the real-time queue dashboard
+ * with status lanes, summary stats, and filters. The patient check-in
+ * form is accessible via a dialog triggered from the dashboard.
  *
  * @route /dashboard/opd
  * @access Requires authentication and opd:read permission
  */
 
 import { Suspense } from "react";
-import { AppointmentCheckInForm } from "@/components/appointments/check-in-form";
+import { QueuePageContent } from "./queue-page-content";
 
 export const metadata = {
   title: "Today's Queue | OPD",
@@ -18,17 +19,17 @@ export const metadata = {
 };
 
 /**
- * OPD landing page — shows today's queue with check-in form
+ * OPD landing page — real-time queue dashboard with check-in dialog
  *
- * @returns Server-rendered OPD queue page
+ * @returns Server-rendered OPD queue page with client-side dashboard
  */
 export default function OPDPage() {
   return (
-    <div className="container py-6 max-w-2xl">
+    <div className="container py-6">
       <Suspense
         fallback={<div className="h-96 animate-pulse bg-muted rounded-lg" />}
       >
-        <AppointmentCheckInForm />
+        <QueuePageContent />
       </Suspense>
     </div>
   );

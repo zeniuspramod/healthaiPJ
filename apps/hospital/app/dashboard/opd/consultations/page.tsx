@@ -2,39 +2,37 @@
  * OPD Consultations Page
  * Location: apps/hospital/app/dashboard/opd/consultations/page.tsx
  *
- * Placeholder for active consultation management.
+ * Landing page for OPD consultations showing active consultations list
+ * with the ability to open the full ConsultationWorkspace for any
+ * selected appointment. Server Component that delegates to a client
+ * content component for interactivity.
  *
  * @route /dashboard/opd/consultations
- * @access Requires authentication
+ * @access Requires authentication and appointment:read permission
  */
 
-import { Card, CardContent, CardHeader, CardTitle } from "@healthai/ui";
-import { Stethoscope } from "lucide-react";
+import { Suspense } from "react";
+import { ConsultationsPageContent } from "./consultations-page-content";
 
 export const metadata = {
   title: "Consultations | OPD",
-  description: "Manage active consultations",
+  description:
+    "Manage active OPD consultations and open consultation workspace",
 };
 
 /**
- * Consultations page placeholder
+ * OPD consultations page — active consultations list with workspace access
+ *
+ * @returns Server-rendered consultations page with client-side content
  */
-export default function OPDConsultationsPage() {
+export default function OPDConsultationsPage(): React.ReactNode {
   return (
     <div className="container py-6">
-      <Card>
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <Stethoscope className="h-5 w-5 text-muted-foreground" />
-            <CardTitle>Consultations</CardTitle>
-          </div>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Active consultation tracking and management coming soon.
-          </p>
-        </CardContent>
-      </Card>
+      <Suspense
+        fallback={<div className="h-96 animate-pulse bg-muted rounded-lg" />}
+      >
+        <ConsultationsPageContent />
+      </Suspense>
     </div>
   );
 }

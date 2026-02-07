@@ -309,6 +309,21 @@ export type Integration = $Result.DefaultSelection<Prisma.$IntegrationPayload>
  */
 export type IntegrationLog = $Result.DefaultSelection<Prisma.$IntegrationLogPayload>
 /**
+ * Model Icd10Code
+ * 
+ */
+export type Icd10Code = $Result.DefaultSelection<Prisma.$Icd10CodePayload>
+/**
+ * Model ClinicalTemplate
+ * 
+ */
+export type ClinicalTemplate = $Result.DefaultSelection<Prisma.$ClinicalTemplatePayload>
+/**
+ * Model ProviderFavorite
+ * 
+ */
+export type ProviderFavorite = $Result.DefaultSelection<Prisma.$ProviderFavoritePayload>
+/**
  * Model Family
  * 
  */
@@ -1798,6 +1813,36 @@ export class PrismaClient<
   get integrationLog(): Prisma.IntegrationLogDelegate<ExtArgs>;
 
   /**
+   * `prisma.icd10Code`: Exposes CRUD operations for the **Icd10Code** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Icd10Codes
+    * const icd10Codes = await prisma.icd10Code.findMany()
+    * ```
+    */
+  get icd10Code(): Prisma.Icd10CodeDelegate<ExtArgs>;
+
+  /**
+   * `prisma.clinicalTemplate`: Exposes CRUD operations for the **ClinicalTemplate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ClinicalTemplates
+    * const clinicalTemplates = await prisma.clinicalTemplate.findMany()
+    * ```
+    */
+  get clinicalTemplate(): Prisma.ClinicalTemplateDelegate<ExtArgs>;
+
+  /**
+   * `prisma.providerFavorite`: Exposes CRUD operations for the **ProviderFavorite** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ProviderFavorites
+    * const providerFavorites = await prisma.providerFavorite.findMany()
+    * ```
+    */
+  get providerFavorite(): Prisma.ProviderFavoriteDelegate<ExtArgs>;
+
+  /**
    * `prisma.family`: Exposes CRUD operations for the **Family** model.
     * Example usage:
     * ```ts
@@ -2906,6 +2951,9 @@ export namespace Prisma {
     InsuranceClaimDocument: 'InsuranceClaimDocument',
     Integration: 'Integration',
     IntegrationLog: 'IntegrationLog',
+    Icd10Code: 'Icd10Code',
+    ClinicalTemplate: 'ClinicalTemplate',
+    ProviderFavorite: 'ProviderFavorite',
     Family: 'Family',
     Patient: 'Patient',
     PatientContact: 'PatientContact',
@@ -2982,7 +3030,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "consentFormTemplate" | "patientConsent" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "patientSocialHistory" | "socialHistoryRecord" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
+      modelProps: "ambulance" | "ambulanceTrip" | "appointmentType" | "appointment" | "queueToken" | "consultationNote" | "telehealthSession" | "medicalRecord" | "vital" | "diagnosis" | "prescription" | "treatmentPlan" | "progressNote" | "message" | "whatsAppTemplate" | "sMSTemplate" | "emailTemplate" | "notification" | "notificationPreference" | "consentFormTemplate" | "patientConsent" | "consumable" | "consumableMovement" | "departmentConsumableStock" | "surgeryConsumable" | "asset" | "assetMaintenance" | "tenantConfig" | "user" | "session" | "role" | "permission" | "userRole" | "rolePermission" | "auditLog" | "corporateAccount" | "corporateEmployee" | "corporateInvoice" | "corporateInvoiceLineItem" | "corporateInvoicePayment" | "creditTransaction" | "governmentScheme" | "governmentClaim" | "schemeDocument" | "ward" | "bed" | "admission" | "attendantPass" | "dischargeSummary" | "wardTransfer" | "homeHospitalCare" | "homeVisit" | "tPAProvider" | "insurancePolicy" | "insuranceClaim" | "preAuthorization" | "insuranceClaimDocument" | "integration" | "integrationLog" | "icd10Code" | "clinicalTemplate" | "providerFavorite" | "family" | "patient" | "patientContact" | "emergencyContact" | "patientDocument" | "patientSocialHistory" | "socialHistoryRecord" | "gSTConfiguration" | "gSTReport" | "payment" | "advanceDeposit" | "paymentGateway" | "refund" | "medication" | "medicationBatch" | "drugInteraction" | "pharmacyOrder" | "pharmacyOrderItem" | "stockMovement" | "prescriptionItem" | "pharmacyReturn" | "pharmacyReturnItem" | "wardStock" | "wardStockIssue" | "wardStockReplenishment" | "serviceCategory" | "rateList" | "rateListItem" | "pricingRule" | "invoice" | "invoiceLineItem" | "invoicePayment" | "referringProvider" | "referringHospital" | "referral" | "commissionRule" | "commissionLedger" | "triage" | "triageVital" | "triageNote" | "department" | "staffMember" | "shift" | "staffShift" | "attendance" | "leave" | "payroll" | "operationTheater" | "surgery" | "surgerySchedule" | "surgeryTeam" | "surgeryConsumables" | "survey" | "surveyQuestion" | "surveyResponse" | "surveyAnswer" | "nPSScore" | "doctorRating" | "complaint" | "complaintActivity" | "userPreferences"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7113,6 +7161,216 @@ export namespace Prisma {
           count: {
             args: Prisma.IntegrationLogCountArgs<ExtArgs>
             result: $Utils.Optional<IntegrationLogCountAggregateOutputType> | number
+          }
+        }
+      }
+      Icd10Code: {
+        payload: Prisma.$Icd10CodePayload<ExtArgs>
+        fields: Prisma.Icd10CodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.Icd10CodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.Icd10CodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          findFirst: {
+            args: Prisma.Icd10CodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.Icd10CodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          findMany: {
+            args: Prisma.Icd10CodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>[]
+          }
+          create: {
+            args: Prisma.Icd10CodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          createMany: {
+            args: Prisma.Icd10CodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.Icd10CodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>[]
+          }
+          delete: {
+            args: Prisma.Icd10CodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          update: {
+            args: Prisma.Icd10CodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          deleteMany: {
+            args: Prisma.Icd10CodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.Icd10CodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.Icd10CodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$Icd10CodePayload>
+          }
+          aggregate: {
+            args: Prisma.Icd10CodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateIcd10Code>
+          }
+          groupBy: {
+            args: Prisma.Icd10CodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<Icd10CodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.Icd10CodeCountArgs<ExtArgs>
+            result: $Utils.Optional<Icd10CodeCountAggregateOutputType> | number
+          }
+        }
+      }
+      ClinicalTemplate: {
+        payload: Prisma.$ClinicalTemplatePayload<ExtArgs>
+        fields: Prisma.ClinicalTemplateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ClinicalTemplateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ClinicalTemplateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          findFirst: {
+            args: Prisma.ClinicalTemplateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ClinicalTemplateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          findMany: {
+            args: Prisma.ClinicalTemplateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>[]
+          }
+          create: {
+            args: Prisma.ClinicalTemplateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          createMany: {
+            args: Prisma.ClinicalTemplateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ClinicalTemplateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>[]
+          }
+          delete: {
+            args: Prisma.ClinicalTemplateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          update: {
+            args: Prisma.ClinicalTemplateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          deleteMany: {
+            args: Prisma.ClinicalTemplateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ClinicalTemplateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ClinicalTemplateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClinicalTemplatePayload>
+          }
+          aggregate: {
+            args: Prisma.ClinicalTemplateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateClinicalTemplate>
+          }
+          groupBy: {
+            args: Prisma.ClinicalTemplateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ClinicalTemplateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ClinicalTemplateCountArgs<ExtArgs>
+            result: $Utils.Optional<ClinicalTemplateCountAggregateOutputType> | number
+          }
+        }
+      }
+      ProviderFavorite: {
+        payload: Prisma.$ProviderFavoritePayload<ExtArgs>
+        fields: Prisma.ProviderFavoriteFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ProviderFavoriteFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ProviderFavoriteFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          findFirst: {
+            args: Prisma.ProviderFavoriteFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ProviderFavoriteFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          findMany: {
+            args: Prisma.ProviderFavoriteFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>[]
+          }
+          create: {
+            args: Prisma.ProviderFavoriteCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          createMany: {
+            args: Prisma.ProviderFavoriteCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ProviderFavoriteCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>[]
+          }
+          delete: {
+            args: Prisma.ProviderFavoriteDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          update: {
+            args: Prisma.ProviderFavoriteUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          deleteMany: {
+            args: Prisma.ProviderFavoriteDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ProviderFavoriteUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ProviderFavoriteUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ProviderFavoritePayload>
+          }
+          aggregate: {
+            args: Prisma.ProviderFavoriteAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateProviderFavorite>
+          }
+          groupBy: {
+            args: Prisma.ProviderFavoriteGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ProviderFavoriteGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ProviderFavoriteCountArgs<ExtArgs>
+            result: $Utils.Optional<ProviderFavoriteCountAggregateOutputType> | number
           }
         }
       }
@@ -99853,6 +100111,2944 @@ export namespace Prisma {
 
 
   /**
+   * Model Icd10Code
+   */
+
+  export type AggregateIcd10Code = {
+    _count: Icd10CodeCountAggregateOutputType | null
+    _min: Icd10CodeMinAggregateOutputType | null
+    _max: Icd10CodeMaxAggregateOutputType | null
+  }
+
+  export type Icd10CodeMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    code: string | null
+    name: string | null
+    category: string | null
+    chapter: string | null
+    block: string | null
+    isCommon: boolean | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type Icd10CodeMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    code: string | null
+    name: string | null
+    category: string | null
+    chapter: string | null
+    block: string | null
+    isCommon: boolean | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type Icd10CodeCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    code: number
+    name: number
+    category: number
+    chapter: number
+    block: number
+    isCommon: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type Icd10CodeMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    code?: true
+    name?: true
+    category?: true
+    chapter?: true
+    block?: true
+    isCommon?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type Icd10CodeMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    code?: true
+    name?: true
+    category?: true
+    chapter?: true
+    block?: true
+    isCommon?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type Icd10CodeCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    code?: true
+    name?: true
+    category?: true
+    chapter?: true
+    block?: true
+    isCommon?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type Icd10CodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Icd10Code to aggregate.
+     */
+    where?: Icd10CodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Icd10Codes to fetch.
+     */
+    orderBy?: Icd10CodeOrderByWithRelationInput | Icd10CodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: Icd10CodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Icd10Codes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Icd10Codes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Icd10Codes
+    **/
+    _count?: true | Icd10CodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: Icd10CodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: Icd10CodeMaxAggregateInputType
+  }
+
+  export type GetIcd10CodeAggregateType<T extends Icd10CodeAggregateArgs> = {
+        [P in keyof T & keyof AggregateIcd10Code]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateIcd10Code[P]>
+      : GetScalarType<T[P], AggregateIcd10Code[P]>
+  }
+
+
+
+
+  export type Icd10CodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: Icd10CodeWhereInput
+    orderBy?: Icd10CodeOrderByWithAggregationInput | Icd10CodeOrderByWithAggregationInput[]
+    by: Icd10CodeScalarFieldEnum[] | Icd10CodeScalarFieldEnum
+    having?: Icd10CodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: Icd10CodeCountAggregateInputType | true
+    _min?: Icd10CodeMinAggregateInputType
+    _max?: Icd10CodeMaxAggregateInputType
+  }
+
+  export type Icd10CodeGroupByOutputType = {
+    id: string
+    tenantId: string
+    code: string
+    name: string
+    category: string | null
+    chapter: string | null
+    block: string | null
+    isCommon: boolean
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: Icd10CodeCountAggregateOutputType | null
+    _min: Icd10CodeMinAggregateOutputType | null
+    _max: Icd10CodeMaxAggregateOutputType | null
+  }
+
+  type GetIcd10CodeGroupByPayload<T extends Icd10CodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<Icd10CodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof Icd10CodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], Icd10CodeGroupByOutputType[P]>
+            : GetScalarType<T[P], Icd10CodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type Icd10CodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    code?: boolean
+    name?: boolean
+    category?: boolean
+    chapter?: boolean
+    block?: boolean
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["icd10Code"]>
+
+  export type Icd10CodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    code?: boolean
+    name?: boolean
+    category?: boolean
+    chapter?: boolean
+    block?: boolean
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["icd10Code"]>
+
+  export type Icd10CodeSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    code?: boolean
+    name?: boolean
+    category?: boolean
+    chapter?: boolean
+    block?: boolean
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $Icd10CodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Icd10Code"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      code: string
+      name: string
+      category: string | null
+      chapter: string | null
+      block: string | null
+      isCommon: boolean
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["icd10Code"]>
+    composites: {}
+  }
+
+  type Icd10CodeGetPayload<S extends boolean | null | undefined | Icd10CodeDefaultArgs> = $Result.GetResult<Prisma.$Icd10CodePayload, S>
+
+  type Icd10CodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<Icd10CodeFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: Icd10CodeCountAggregateInputType | true
+    }
+
+  export interface Icd10CodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Icd10Code'], meta: { name: 'Icd10Code' } }
+    /**
+     * Find zero or one Icd10Code that matches the filter.
+     * @param {Icd10CodeFindUniqueArgs} args - Arguments to find a Icd10Code
+     * @example
+     * // Get one Icd10Code
+     * const icd10Code = await prisma.icd10Code.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends Icd10CodeFindUniqueArgs>(args: SelectSubset<T, Icd10CodeFindUniqueArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one Icd10Code that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {Icd10CodeFindUniqueOrThrowArgs} args - Arguments to find a Icd10Code
+     * @example
+     * // Get one Icd10Code
+     * const icd10Code = await prisma.icd10Code.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends Icd10CodeFindUniqueOrThrowArgs>(args: SelectSubset<T, Icd10CodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first Icd10Code that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeFindFirstArgs} args - Arguments to find a Icd10Code
+     * @example
+     * // Get one Icd10Code
+     * const icd10Code = await prisma.icd10Code.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends Icd10CodeFindFirstArgs>(args?: SelectSubset<T, Icd10CodeFindFirstArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first Icd10Code that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeFindFirstOrThrowArgs} args - Arguments to find a Icd10Code
+     * @example
+     * // Get one Icd10Code
+     * const icd10Code = await prisma.icd10Code.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends Icd10CodeFindFirstOrThrowArgs>(args?: SelectSubset<T, Icd10CodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more Icd10Codes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Icd10Codes
+     * const icd10Codes = await prisma.icd10Code.findMany()
+     * 
+     * // Get first 10 Icd10Codes
+     * const icd10Codes = await prisma.icd10Code.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const icd10CodeWithIdOnly = await prisma.icd10Code.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends Icd10CodeFindManyArgs>(args?: SelectSubset<T, Icd10CodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a Icd10Code.
+     * @param {Icd10CodeCreateArgs} args - Arguments to create a Icd10Code.
+     * @example
+     * // Create one Icd10Code
+     * const Icd10Code = await prisma.icd10Code.create({
+     *   data: {
+     *     // ... data to create a Icd10Code
+     *   }
+     * })
+     * 
+     */
+    create<T extends Icd10CodeCreateArgs>(args: SelectSubset<T, Icd10CodeCreateArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many Icd10Codes.
+     * @param {Icd10CodeCreateManyArgs} args - Arguments to create many Icd10Codes.
+     * @example
+     * // Create many Icd10Codes
+     * const icd10Code = await prisma.icd10Code.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends Icd10CodeCreateManyArgs>(args?: SelectSubset<T, Icd10CodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Icd10Codes and returns the data saved in the database.
+     * @param {Icd10CodeCreateManyAndReturnArgs} args - Arguments to create many Icd10Codes.
+     * @example
+     * // Create many Icd10Codes
+     * const icd10Code = await prisma.icd10Code.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Icd10Codes and only return the `id`
+     * const icd10CodeWithIdOnly = await prisma.icd10Code.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends Icd10CodeCreateManyAndReturnArgs>(args?: SelectSubset<T, Icd10CodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a Icd10Code.
+     * @param {Icd10CodeDeleteArgs} args - Arguments to delete one Icd10Code.
+     * @example
+     * // Delete one Icd10Code
+     * const Icd10Code = await prisma.icd10Code.delete({
+     *   where: {
+     *     // ... filter to delete one Icd10Code
+     *   }
+     * })
+     * 
+     */
+    delete<T extends Icd10CodeDeleteArgs>(args: SelectSubset<T, Icd10CodeDeleteArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one Icd10Code.
+     * @param {Icd10CodeUpdateArgs} args - Arguments to update one Icd10Code.
+     * @example
+     * // Update one Icd10Code
+     * const icd10Code = await prisma.icd10Code.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends Icd10CodeUpdateArgs>(args: SelectSubset<T, Icd10CodeUpdateArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more Icd10Codes.
+     * @param {Icd10CodeDeleteManyArgs} args - Arguments to filter Icd10Codes to delete.
+     * @example
+     * // Delete a few Icd10Codes
+     * const { count } = await prisma.icd10Code.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends Icd10CodeDeleteManyArgs>(args?: SelectSubset<T, Icd10CodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Icd10Codes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Icd10Codes
+     * const icd10Code = await prisma.icd10Code.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends Icd10CodeUpdateManyArgs>(args: SelectSubset<T, Icd10CodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one Icd10Code.
+     * @param {Icd10CodeUpsertArgs} args - Arguments to update or create a Icd10Code.
+     * @example
+     * // Update or create a Icd10Code
+     * const icd10Code = await prisma.icd10Code.upsert({
+     *   create: {
+     *     // ... data to create a Icd10Code
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Icd10Code we want to update
+     *   }
+     * })
+     */
+    upsert<T extends Icd10CodeUpsertArgs>(args: SelectSubset<T, Icd10CodeUpsertArgs<ExtArgs>>): Prisma__Icd10CodeClient<$Result.GetResult<Prisma.$Icd10CodePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of Icd10Codes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeCountArgs} args - Arguments to filter Icd10Codes to count.
+     * @example
+     * // Count the number of Icd10Codes
+     * const count = await prisma.icd10Code.count({
+     *   where: {
+     *     // ... the filter for the Icd10Codes we want to count
+     *   }
+     * })
+    **/
+    count<T extends Icd10CodeCountArgs>(
+      args?: Subset<T, Icd10CodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], Icd10CodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Icd10Code.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends Icd10CodeAggregateArgs>(args: Subset<T, Icd10CodeAggregateArgs>): Prisma.PrismaPromise<GetIcd10CodeAggregateType<T>>
+
+    /**
+     * Group by Icd10Code.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {Icd10CodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends Icd10CodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: Icd10CodeGroupByArgs['orderBy'] }
+        : { orderBy?: Icd10CodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, Icd10CodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetIcd10CodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Icd10Code model
+   */
+  readonly fields: Icd10CodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Icd10Code.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__Icd10CodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Icd10Code model
+   */ 
+  interface Icd10CodeFieldRefs {
+    readonly id: FieldRef<"Icd10Code", 'String'>
+    readonly tenantId: FieldRef<"Icd10Code", 'String'>
+    readonly code: FieldRef<"Icd10Code", 'String'>
+    readonly name: FieldRef<"Icd10Code", 'String'>
+    readonly category: FieldRef<"Icd10Code", 'String'>
+    readonly chapter: FieldRef<"Icd10Code", 'String'>
+    readonly block: FieldRef<"Icd10Code", 'String'>
+    readonly isCommon: FieldRef<"Icd10Code", 'Boolean'>
+    readonly isActive: FieldRef<"Icd10Code", 'Boolean'>
+    readonly createdAt: FieldRef<"Icd10Code", 'DateTime'>
+    readonly updatedAt: FieldRef<"Icd10Code", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Icd10Code findUnique
+   */
+  export type Icd10CodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter, which Icd10Code to fetch.
+     */
+    where: Icd10CodeWhereUniqueInput
+  }
+
+  /**
+   * Icd10Code findUniqueOrThrow
+   */
+  export type Icd10CodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter, which Icd10Code to fetch.
+     */
+    where: Icd10CodeWhereUniqueInput
+  }
+
+  /**
+   * Icd10Code findFirst
+   */
+  export type Icd10CodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter, which Icd10Code to fetch.
+     */
+    where?: Icd10CodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Icd10Codes to fetch.
+     */
+    orderBy?: Icd10CodeOrderByWithRelationInput | Icd10CodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Icd10Codes.
+     */
+    cursor?: Icd10CodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Icd10Codes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Icd10Codes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Icd10Codes.
+     */
+    distinct?: Icd10CodeScalarFieldEnum | Icd10CodeScalarFieldEnum[]
+  }
+
+  /**
+   * Icd10Code findFirstOrThrow
+   */
+  export type Icd10CodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter, which Icd10Code to fetch.
+     */
+    where?: Icd10CodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Icd10Codes to fetch.
+     */
+    orderBy?: Icd10CodeOrderByWithRelationInput | Icd10CodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Icd10Codes.
+     */
+    cursor?: Icd10CodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Icd10Codes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Icd10Codes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Icd10Codes.
+     */
+    distinct?: Icd10CodeScalarFieldEnum | Icd10CodeScalarFieldEnum[]
+  }
+
+  /**
+   * Icd10Code findMany
+   */
+  export type Icd10CodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter, which Icd10Codes to fetch.
+     */
+    where?: Icd10CodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Icd10Codes to fetch.
+     */
+    orderBy?: Icd10CodeOrderByWithRelationInput | Icd10CodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Icd10Codes.
+     */
+    cursor?: Icd10CodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Icd10Codes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Icd10Codes.
+     */
+    skip?: number
+    distinct?: Icd10CodeScalarFieldEnum | Icd10CodeScalarFieldEnum[]
+  }
+
+  /**
+   * Icd10Code create
+   */
+  export type Icd10CodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * The data needed to create a Icd10Code.
+     */
+    data: XOR<Icd10CodeCreateInput, Icd10CodeUncheckedCreateInput>
+  }
+
+  /**
+   * Icd10Code createMany
+   */
+  export type Icd10CodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Icd10Codes.
+     */
+    data: Icd10CodeCreateManyInput | Icd10CodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Icd10Code createManyAndReturn
+   */
+  export type Icd10CodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many Icd10Codes.
+     */
+    data: Icd10CodeCreateManyInput | Icd10CodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Icd10Code update
+   */
+  export type Icd10CodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * The data needed to update a Icd10Code.
+     */
+    data: XOR<Icd10CodeUpdateInput, Icd10CodeUncheckedUpdateInput>
+    /**
+     * Choose, which Icd10Code to update.
+     */
+    where: Icd10CodeWhereUniqueInput
+  }
+
+  /**
+   * Icd10Code updateMany
+   */
+  export type Icd10CodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Icd10Codes.
+     */
+    data: XOR<Icd10CodeUpdateManyMutationInput, Icd10CodeUncheckedUpdateManyInput>
+    /**
+     * Filter which Icd10Codes to update
+     */
+    where?: Icd10CodeWhereInput
+  }
+
+  /**
+   * Icd10Code upsert
+   */
+  export type Icd10CodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * The filter to search for the Icd10Code to update in case it exists.
+     */
+    where: Icd10CodeWhereUniqueInput
+    /**
+     * In case the Icd10Code found by the `where` argument doesn't exist, create a new Icd10Code with this data.
+     */
+    create: XOR<Icd10CodeCreateInput, Icd10CodeUncheckedCreateInput>
+    /**
+     * In case the Icd10Code was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<Icd10CodeUpdateInput, Icd10CodeUncheckedUpdateInput>
+  }
+
+  /**
+   * Icd10Code delete
+   */
+  export type Icd10CodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+    /**
+     * Filter which Icd10Code to delete.
+     */
+    where: Icd10CodeWhereUniqueInput
+  }
+
+  /**
+   * Icd10Code deleteMany
+   */
+  export type Icd10CodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Icd10Codes to delete
+     */
+    where?: Icd10CodeWhereInput
+  }
+
+  /**
+   * Icd10Code without action
+   */
+  export type Icd10CodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Icd10Code
+     */
+    select?: Icd10CodeSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ClinicalTemplate
+   */
+
+  export type AggregateClinicalTemplate = {
+    _count: ClinicalTemplateCountAggregateOutputType | null
+    _avg: ClinicalTemplateAvgAggregateOutputType | null
+    _sum: ClinicalTemplateSumAggregateOutputType | null
+    _min: ClinicalTemplateMinAggregateOutputType | null
+    _max: ClinicalTemplateMaxAggregateOutputType | null
+  }
+
+  export type ClinicalTemplateAvgAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type ClinicalTemplateSumAggregateOutputType = {
+    sortOrder: number | null
+  }
+
+  export type ClinicalTemplateMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    templateType: string | null
+    name: string | null
+    code: string | null
+    category: string | null
+    providerId: string | null
+    isSystem: boolean | null
+    isActive: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ClinicalTemplateMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    templateType: string | null
+    name: string | null
+    code: string | null
+    category: string | null
+    providerId: string | null
+    isSystem: boolean | null
+    isActive: boolean | null
+    sortOrder: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ClinicalTemplateCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    templateType: number
+    name: number
+    code: number
+    category: number
+    content: number
+    providerId: number
+    isSystem: number
+    isActive: number
+    sortOrder: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ClinicalTemplateAvgAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type ClinicalTemplateSumAggregateInputType = {
+    sortOrder?: true
+  }
+
+  export type ClinicalTemplateMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    templateType?: true
+    name?: true
+    code?: true
+    category?: true
+    providerId?: true
+    isSystem?: true
+    isActive?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ClinicalTemplateMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    templateType?: true
+    name?: true
+    code?: true
+    category?: true
+    providerId?: true
+    isSystem?: true
+    isActive?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ClinicalTemplateCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    templateType?: true
+    name?: true
+    code?: true
+    category?: true
+    content?: true
+    providerId?: true
+    isSystem?: true
+    isActive?: true
+    sortOrder?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ClinicalTemplateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClinicalTemplate to aggregate.
+     */
+    where?: ClinicalTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClinicalTemplates to fetch.
+     */
+    orderBy?: ClinicalTemplateOrderByWithRelationInput | ClinicalTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ClinicalTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClinicalTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClinicalTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ClinicalTemplates
+    **/
+    _count?: true | ClinicalTemplateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ClinicalTemplateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ClinicalTemplateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ClinicalTemplateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ClinicalTemplateMaxAggregateInputType
+  }
+
+  export type GetClinicalTemplateAggregateType<T extends ClinicalTemplateAggregateArgs> = {
+        [P in keyof T & keyof AggregateClinicalTemplate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateClinicalTemplate[P]>
+      : GetScalarType<T[P], AggregateClinicalTemplate[P]>
+  }
+
+
+
+
+  export type ClinicalTemplateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClinicalTemplateWhereInput
+    orderBy?: ClinicalTemplateOrderByWithAggregationInput | ClinicalTemplateOrderByWithAggregationInput[]
+    by: ClinicalTemplateScalarFieldEnum[] | ClinicalTemplateScalarFieldEnum
+    having?: ClinicalTemplateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ClinicalTemplateCountAggregateInputType | true
+    _avg?: ClinicalTemplateAvgAggregateInputType
+    _sum?: ClinicalTemplateSumAggregateInputType
+    _min?: ClinicalTemplateMinAggregateInputType
+    _max?: ClinicalTemplateMaxAggregateInputType
+  }
+
+  export type ClinicalTemplateGroupByOutputType = {
+    id: string
+    tenantId: string
+    templateType: string
+    name: string
+    code: string | null
+    category: string | null
+    content: JsonValue
+    providerId: string | null
+    isSystem: boolean
+    isActive: boolean
+    sortOrder: number
+    createdAt: Date
+    updatedAt: Date
+    _count: ClinicalTemplateCountAggregateOutputType | null
+    _avg: ClinicalTemplateAvgAggregateOutputType | null
+    _sum: ClinicalTemplateSumAggregateOutputType | null
+    _min: ClinicalTemplateMinAggregateOutputType | null
+    _max: ClinicalTemplateMaxAggregateOutputType | null
+  }
+
+  type GetClinicalTemplateGroupByPayload<T extends ClinicalTemplateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ClinicalTemplateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ClinicalTemplateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ClinicalTemplateGroupByOutputType[P]>
+            : GetScalarType<T[P], ClinicalTemplateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ClinicalTemplateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    templateType?: boolean
+    name?: boolean
+    code?: boolean
+    category?: boolean
+    content?: boolean
+    providerId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["clinicalTemplate"]>
+
+  export type ClinicalTemplateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    templateType?: boolean
+    name?: boolean
+    code?: boolean
+    category?: boolean
+    content?: boolean
+    providerId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["clinicalTemplate"]>
+
+  export type ClinicalTemplateSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    templateType?: boolean
+    name?: boolean
+    code?: boolean
+    category?: boolean
+    content?: boolean
+    providerId?: boolean
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $ClinicalTemplatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ClinicalTemplate"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      templateType: string
+      name: string
+      code: string | null
+      category: string | null
+      content: Prisma.JsonValue
+      providerId: string | null
+      isSystem: boolean
+      isActive: boolean
+      sortOrder: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["clinicalTemplate"]>
+    composites: {}
+  }
+
+  type ClinicalTemplateGetPayload<S extends boolean | null | undefined | ClinicalTemplateDefaultArgs> = $Result.GetResult<Prisma.$ClinicalTemplatePayload, S>
+
+  type ClinicalTemplateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ClinicalTemplateFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ClinicalTemplateCountAggregateInputType | true
+    }
+
+  export interface ClinicalTemplateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClinicalTemplate'], meta: { name: 'ClinicalTemplate' } }
+    /**
+     * Find zero or one ClinicalTemplate that matches the filter.
+     * @param {ClinicalTemplateFindUniqueArgs} args - Arguments to find a ClinicalTemplate
+     * @example
+     * // Get one ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ClinicalTemplateFindUniqueArgs>(args: SelectSubset<T, ClinicalTemplateFindUniqueArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ClinicalTemplate that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ClinicalTemplateFindUniqueOrThrowArgs} args - Arguments to find a ClinicalTemplate
+     * @example
+     * // Get one ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ClinicalTemplateFindUniqueOrThrowArgs>(args: SelectSubset<T, ClinicalTemplateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ClinicalTemplate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateFindFirstArgs} args - Arguments to find a ClinicalTemplate
+     * @example
+     * // Get one ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ClinicalTemplateFindFirstArgs>(args?: SelectSubset<T, ClinicalTemplateFindFirstArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ClinicalTemplate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateFindFirstOrThrowArgs} args - Arguments to find a ClinicalTemplate
+     * @example
+     * // Get one ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ClinicalTemplateFindFirstOrThrowArgs>(args?: SelectSubset<T, ClinicalTemplateFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ClinicalTemplates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ClinicalTemplates
+     * const clinicalTemplates = await prisma.clinicalTemplate.findMany()
+     * 
+     * // Get first 10 ClinicalTemplates
+     * const clinicalTemplates = await prisma.clinicalTemplate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const clinicalTemplateWithIdOnly = await prisma.clinicalTemplate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ClinicalTemplateFindManyArgs>(args?: SelectSubset<T, ClinicalTemplateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ClinicalTemplate.
+     * @param {ClinicalTemplateCreateArgs} args - Arguments to create a ClinicalTemplate.
+     * @example
+     * // Create one ClinicalTemplate
+     * const ClinicalTemplate = await prisma.clinicalTemplate.create({
+     *   data: {
+     *     // ... data to create a ClinicalTemplate
+     *   }
+     * })
+     * 
+     */
+    create<T extends ClinicalTemplateCreateArgs>(args: SelectSubset<T, ClinicalTemplateCreateArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ClinicalTemplates.
+     * @param {ClinicalTemplateCreateManyArgs} args - Arguments to create many ClinicalTemplates.
+     * @example
+     * // Create many ClinicalTemplates
+     * const clinicalTemplate = await prisma.clinicalTemplate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ClinicalTemplateCreateManyArgs>(args?: SelectSubset<T, ClinicalTemplateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ClinicalTemplates and returns the data saved in the database.
+     * @param {ClinicalTemplateCreateManyAndReturnArgs} args - Arguments to create many ClinicalTemplates.
+     * @example
+     * // Create many ClinicalTemplates
+     * const clinicalTemplate = await prisma.clinicalTemplate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ClinicalTemplates and only return the `id`
+     * const clinicalTemplateWithIdOnly = await prisma.clinicalTemplate.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ClinicalTemplateCreateManyAndReturnArgs>(args?: SelectSubset<T, ClinicalTemplateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ClinicalTemplate.
+     * @param {ClinicalTemplateDeleteArgs} args - Arguments to delete one ClinicalTemplate.
+     * @example
+     * // Delete one ClinicalTemplate
+     * const ClinicalTemplate = await prisma.clinicalTemplate.delete({
+     *   where: {
+     *     // ... filter to delete one ClinicalTemplate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ClinicalTemplateDeleteArgs>(args: SelectSubset<T, ClinicalTemplateDeleteArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ClinicalTemplate.
+     * @param {ClinicalTemplateUpdateArgs} args - Arguments to update one ClinicalTemplate.
+     * @example
+     * // Update one ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ClinicalTemplateUpdateArgs>(args: SelectSubset<T, ClinicalTemplateUpdateArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ClinicalTemplates.
+     * @param {ClinicalTemplateDeleteManyArgs} args - Arguments to filter ClinicalTemplates to delete.
+     * @example
+     * // Delete a few ClinicalTemplates
+     * const { count } = await prisma.clinicalTemplate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ClinicalTemplateDeleteManyArgs>(args?: SelectSubset<T, ClinicalTemplateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClinicalTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ClinicalTemplates
+     * const clinicalTemplate = await prisma.clinicalTemplate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ClinicalTemplateUpdateManyArgs>(args: SelectSubset<T, ClinicalTemplateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ClinicalTemplate.
+     * @param {ClinicalTemplateUpsertArgs} args - Arguments to update or create a ClinicalTemplate.
+     * @example
+     * // Update or create a ClinicalTemplate
+     * const clinicalTemplate = await prisma.clinicalTemplate.upsert({
+     *   create: {
+     *     // ... data to create a ClinicalTemplate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ClinicalTemplate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ClinicalTemplateUpsertArgs>(args: SelectSubset<T, ClinicalTemplateUpsertArgs<ExtArgs>>): Prisma__ClinicalTemplateClient<$Result.GetResult<Prisma.$ClinicalTemplatePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ClinicalTemplates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateCountArgs} args - Arguments to filter ClinicalTemplates to count.
+     * @example
+     * // Count the number of ClinicalTemplates
+     * const count = await prisma.clinicalTemplate.count({
+     *   where: {
+     *     // ... the filter for the ClinicalTemplates we want to count
+     *   }
+     * })
+    **/
+    count<T extends ClinicalTemplateCountArgs>(
+      args?: Subset<T, ClinicalTemplateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ClinicalTemplateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ClinicalTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ClinicalTemplateAggregateArgs>(args: Subset<T, ClinicalTemplateAggregateArgs>): Prisma.PrismaPromise<GetClinicalTemplateAggregateType<T>>
+
+    /**
+     * Group by ClinicalTemplate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClinicalTemplateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ClinicalTemplateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ClinicalTemplateGroupByArgs['orderBy'] }
+        : { orderBy?: ClinicalTemplateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ClinicalTemplateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetClinicalTemplateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ClinicalTemplate model
+   */
+  readonly fields: ClinicalTemplateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ClinicalTemplate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ClinicalTemplateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ClinicalTemplate model
+   */ 
+  interface ClinicalTemplateFieldRefs {
+    readonly id: FieldRef<"ClinicalTemplate", 'String'>
+    readonly tenantId: FieldRef<"ClinicalTemplate", 'String'>
+    readonly templateType: FieldRef<"ClinicalTemplate", 'String'>
+    readonly name: FieldRef<"ClinicalTemplate", 'String'>
+    readonly code: FieldRef<"ClinicalTemplate", 'String'>
+    readonly category: FieldRef<"ClinicalTemplate", 'String'>
+    readonly content: FieldRef<"ClinicalTemplate", 'Json'>
+    readonly providerId: FieldRef<"ClinicalTemplate", 'String'>
+    readonly isSystem: FieldRef<"ClinicalTemplate", 'Boolean'>
+    readonly isActive: FieldRef<"ClinicalTemplate", 'Boolean'>
+    readonly sortOrder: FieldRef<"ClinicalTemplate", 'Int'>
+    readonly createdAt: FieldRef<"ClinicalTemplate", 'DateTime'>
+    readonly updatedAt: FieldRef<"ClinicalTemplate", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ClinicalTemplate findUnique
+   */
+  export type ClinicalTemplateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which ClinicalTemplate to fetch.
+     */
+    where: ClinicalTemplateWhereUniqueInput
+  }
+
+  /**
+   * ClinicalTemplate findUniqueOrThrow
+   */
+  export type ClinicalTemplateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which ClinicalTemplate to fetch.
+     */
+    where: ClinicalTemplateWhereUniqueInput
+  }
+
+  /**
+   * ClinicalTemplate findFirst
+   */
+  export type ClinicalTemplateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which ClinicalTemplate to fetch.
+     */
+    where?: ClinicalTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClinicalTemplates to fetch.
+     */
+    orderBy?: ClinicalTemplateOrderByWithRelationInput | ClinicalTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClinicalTemplates.
+     */
+    cursor?: ClinicalTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClinicalTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClinicalTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClinicalTemplates.
+     */
+    distinct?: ClinicalTemplateScalarFieldEnum | ClinicalTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalTemplate findFirstOrThrow
+   */
+  export type ClinicalTemplateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which ClinicalTemplate to fetch.
+     */
+    where?: ClinicalTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClinicalTemplates to fetch.
+     */
+    orderBy?: ClinicalTemplateOrderByWithRelationInput | ClinicalTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClinicalTemplates.
+     */
+    cursor?: ClinicalTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClinicalTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClinicalTemplates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClinicalTemplates.
+     */
+    distinct?: ClinicalTemplateScalarFieldEnum | ClinicalTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalTemplate findMany
+   */
+  export type ClinicalTemplateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter, which ClinicalTemplates to fetch.
+     */
+    where?: ClinicalTemplateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClinicalTemplates to fetch.
+     */
+    orderBy?: ClinicalTemplateOrderByWithRelationInput | ClinicalTemplateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ClinicalTemplates.
+     */
+    cursor?: ClinicalTemplateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClinicalTemplates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClinicalTemplates.
+     */
+    skip?: number
+    distinct?: ClinicalTemplateScalarFieldEnum | ClinicalTemplateScalarFieldEnum[]
+  }
+
+  /**
+   * ClinicalTemplate create
+   */
+  export type ClinicalTemplateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to create a ClinicalTemplate.
+     */
+    data: XOR<ClinicalTemplateCreateInput, ClinicalTemplateUncheckedCreateInput>
+  }
+
+  /**
+   * ClinicalTemplate createMany
+   */
+  export type ClinicalTemplateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ClinicalTemplates.
+     */
+    data: ClinicalTemplateCreateManyInput | ClinicalTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClinicalTemplate createManyAndReturn
+   */
+  export type ClinicalTemplateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ClinicalTemplates.
+     */
+    data: ClinicalTemplateCreateManyInput | ClinicalTemplateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClinicalTemplate update
+   */
+  export type ClinicalTemplateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * The data needed to update a ClinicalTemplate.
+     */
+    data: XOR<ClinicalTemplateUpdateInput, ClinicalTemplateUncheckedUpdateInput>
+    /**
+     * Choose, which ClinicalTemplate to update.
+     */
+    where: ClinicalTemplateWhereUniqueInput
+  }
+
+  /**
+   * ClinicalTemplate updateMany
+   */
+  export type ClinicalTemplateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ClinicalTemplates.
+     */
+    data: XOR<ClinicalTemplateUpdateManyMutationInput, ClinicalTemplateUncheckedUpdateManyInput>
+    /**
+     * Filter which ClinicalTemplates to update
+     */
+    where?: ClinicalTemplateWhereInput
+  }
+
+  /**
+   * ClinicalTemplate upsert
+   */
+  export type ClinicalTemplateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * The filter to search for the ClinicalTemplate to update in case it exists.
+     */
+    where: ClinicalTemplateWhereUniqueInput
+    /**
+     * In case the ClinicalTemplate found by the `where` argument doesn't exist, create a new ClinicalTemplate with this data.
+     */
+    create: XOR<ClinicalTemplateCreateInput, ClinicalTemplateUncheckedCreateInput>
+    /**
+     * In case the ClinicalTemplate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ClinicalTemplateUpdateInput, ClinicalTemplateUncheckedUpdateInput>
+  }
+
+  /**
+   * ClinicalTemplate delete
+   */
+  export type ClinicalTemplateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+    /**
+     * Filter which ClinicalTemplate to delete.
+     */
+    where: ClinicalTemplateWhereUniqueInput
+  }
+
+  /**
+   * ClinicalTemplate deleteMany
+   */
+  export type ClinicalTemplateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClinicalTemplates to delete
+     */
+    where?: ClinicalTemplateWhereInput
+  }
+
+  /**
+   * ClinicalTemplate without action
+   */
+  export type ClinicalTemplateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClinicalTemplate
+     */
+    select?: ClinicalTemplateSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ProviderFavorite
+   */
+
+  export type AggregateProviderFavorite = {
+    _count: ProviderFavoriteCountAggregateOutputType | null
+    _avg: ProviderFavoriteAvgAggregateOutputType | null
+    _sum: ProviderFavoriteSumAggregateOutputType | null
+    _min: ProviderFavoriteMinAggregateOutputType | null
+    _max: ProviderFavoriteMaxAggregateOutputType | null
+  }
+
+  export type ProviderFavoriteAvgAggregateOutputType = {
+    usageCount: number | null
+  }
+
+  export type ProviderFavoriteSumAggregateOutputType = {
+    usageCount: number | null
+  }
+
+  export type ProviderFavoriteMinAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    providerId: string | null
+    favoriteType: string | null
+    referenceId: string | null
+    referenceName: string | null
+    referenceCode: string | null
+    usageCount: number | null
+    lastUsedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProviderFavoriteMaxAggregateOutputType = {
+    id: string | null
+    tenantId: string | null
+    providerId: string | null
+    favoriteType: string | null
+    referenceId: string | null
+    referenceName: string | null
+    referenceCode: string | null
+    usageCount: number | null
+    lastUsedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ProviderFavoriteCountAggregateOutputType = {
+    id: number
+    tenantId: number
+    providerId: number
+    favoriteType: number
+    referenceId: number
+    referenceName: number
+    referenceCode: number
+    usageCount: number
+    lastUsedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ProviderFavoriteAvgAggregateInputType = {
+    usageCount?: true
+  }
+
+  export type ProviderFavoriteSumAggregateInputType = {
+    usageCount?: true
+  }
+
+  export type ProviderFavoriteMinAggregateInputType = {
+    id?: true
+    tenantId?: true
+    providerId?: true
+    favoriteType?: true
+    referenceId?: true
+    referenceName?: true
+    referenceCode?: true
+    usageCount?: true
+    lastUsedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProviderFavoriteMaxAggregateInputType = {
+    id?: true
+    tenantId?: true
+    providerId?: true
+    favoriteType?: true
+    referenceId?: true
+    referenceName?: true
+    referenceCode?: true
+    usageCount?: true
+    lastUsedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ProviderFavoriteCountAggregateInputType = {
+    id?: true
+    tenantId?: true
+    providerId?: true
+    favoriteType?: true
+    referenceId?: true
+    referenceName?: true
+    referenceCode?: true
+    usageCount?: true
+    lastUsedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ProviderFavoriteAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProviderFavorite to aggregate.
+     */
+    where?: ProviderFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFavorites to fetch.
+     */
+    orderBy?: ProviderFavoriteOrderByWithRelationInput | ProviderFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ProviderFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ProviderFavorites
+    **/
+    _count?: true | ProviderFavoriteCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ProviderFavoriteAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ProviderFavoriteSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ProviderFavoriteMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ProviderFavoriteMaxAggregateInputType
+  }
+
+  export type GetProviderFavoriteAggregateType<T extends ProviderFavoriteAggregateArgs> = {
+        [P in keyof T & keyof AggregateProviderFavorite]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateProviderFavorite[P]>
+      : GetScalarType<T[P], AggregateProviderFavorite[P]>
+  }
+
+
+
+
+  export type ProviderFavoriteGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProviderFavoriteWhereInput
+    orderBy?: ProviderFavoriteOrderByWithAggregationInput | ProviderFavoriteOrderByWithAggregationInput[]
+    by: ProviderFavoriteScalarFieldEnum[] | ProviderFavoriteScalarFieldEnum
+    having?: ProviderFavoriteScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ProviderFavoriteCountAggregateInputType | true
+    _avg?: ProviderFavoriteAvgAggregateInputType
+    _sum?: ProviderFavoriteSumAggregateInputType
+    _min?: ProviderFavoriteMinAggregateInputType
+    _max?: ProviderFavoriteMaxAggregateInputType
+  }
+
+  export type ProviderFavoriteGroupByOutputType = {
+    id: string
+    tenantId: string
+    providerId: string
+    favoriteType: string
+    referenceId: string | null
+    referenceName: string
+    referenceCode: string | null
+    usageCount: number
+    lastUsedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ProviderFavoriteCountAggregateOutputType | null
+    _avg: ProviderFavoriteAvgAggregateOutputType | null
+    _sum: ProviderFavoriteSumAggregateOutputType | null
+    _min: ProviderFavoriteMinAggregateOutputType | null
+    _max: ProviderFavoriteMaxAggregateOutputType | null
+  }
+
+  type GetProviderFavoriteGroupByPayload<T extends ProviderFavoriteGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ProviderFavoriteGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ProviderFavoriteGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ProviderFavoriteGroupByOutputType[P]>
+            : GetScalarType<T[P], ProviderFavoriteGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ProviderFavoriteSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    providerId?: boolean
+    favoriteType?: boolean
+    referenceId?: boolean
+    referenceName?: boolean
+    referenceCode?: boolean
+    usageCount?: boolean
+    lastUsedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["providerFavorite"]>
+
+  export type ProviderFavoriteSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenantId?: boolean
+    providerId?: boolean
+    favoriteType?: boolean
+    referenceId?: boolean
+    referenceName?: boolean
+    referenceCode?: boolean
+    usageCount?: boolean
+    lastUsedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["providerFavorite"]>
+
+  export type ProviderFavoriteSelectScalar = {
+    id?: boolean
+    tenantId?: boolean
+    providerId?: boolean
+    favoriteType?: boolean
+    referenceId?: boolean
+    referenceName?: boolean
+    referenceCode?: boolean
+    usageCount?: boolean
+    lastUsedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+
+  export type $ProviderFavoritePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ProviderFavorite"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenantId: string
+      providerId: string
+      favoriteType: string
+      referenceId: string | null
+      referenceName: string
+      referenceCode: string | null
+      usageCount: number
+      lastUsedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["providerFavorite"]>
+    composites: {}
+  }
+
+  type ProviderFavoriteGetPayload<S extends boolean | null | undefined | ProviderFavoriteDefaultArgs> = $Result.GetResult<Prisma.$ProviderFavoritePayload, S>
+
+  type ProviderFavoriteCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ProviderFavoriteFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ProviderFavoriteCountAggregateInputType | true
+    }
+
+  export interface ProviderFavoriteDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ProviderFavorite'], meta: { name: 'ProviderFavorite' } }
+    /**
+     * Find zero or one ProviderFavorite that matches the filter.
+     * @param {ProviderFavoriteFindUniqueArgs} args - Arguments to find a ProviderFavorite
+     * @example
+     * // Get one ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ProviderFavoriteFindUniqueArgs>(args: SelectSubset<T, ProviderFavoriteFindUniqueArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ProviderFavorite that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ProviderFavoriteFindUniqueOrThrowArgs} args - Arguments to find a ProviderFavorite
+     * @example
+     * // Get one ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ProviderFavoriteFindUniqueOrThrowArgs>(args: SelectSubset<T, ProviderFavoriteFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ProviderFavorite that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteFindFirstArgs} args - Arguments to find a ProviderFavorite
+     * @example
+     * // Get one ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ProviderFavoriteFindFirstArgs>(args?: SelectSubset<T, ProviderFavoriteFindFirstArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ProviderFavorite that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteFindFirstOrThrowArgs} args - Arguments to find a ProviderFavorite
+     * @example
+     * // Get one ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ProviderFavoriteFindFirstOrThrowArgs>(args?: SelectSubset<T, ProviderFavoriteFindFirstOrThrowArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ProviderFavorites that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ProviderFavorites
+     * const providerFavorites = await prisma.providerFavorite.findMany()
+     * 
+     * // Get first 10 ProviderFavorites
+     * const providerFavorites = await prisma.providerFavorite.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const providerFavoriteWithIdOnly = await prisma.providerFavorite.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ProviderFavoriteFindManyArgs>(args?: SelectSubset<T, ProviderFavoriteFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ProviderFavorite.
+     * @param {ProviderFavoriteCreateArgs} args - Arguments to create a ProviderFavorite.
+     * @example
+     * // Create one ProviderFavorite
+     * const ProviderFavorite = await prisma.providerFavorite.create({
+     *   data: {
+     *     // ... data to create a ProviderFavorite
+     *   }
+     * })
+     * 
+     */
+    create<T extends ProviderFavoriteCreateArgs>(args: SelectSubset<T, ProviderFavoriteCreateArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ProviderFavorites.
+     * @param {ProviderFavoriteCreateManyArgs} args - Arguments to create many ProviderFavorites.
+     * @example
+     * // Create many ProviderFavorites
+     * const providerFavorite = await prisma.providerFavorite.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ProviderFavoriteCreateManyArgs>(args?: SelectSubset<T, ProviderFavoriteCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ProviderFavorites and returns the data saved in the database.
+     * @param {ProviderFavoriteCreateManyAndReturnArgs} args - Arguments to create many ProviderFavorites.
+     * @example
+     * // Create many ProviderFavorites
+     * const providerFavorite = await prisma.providerFavorite.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ProviderFavorites and only return the `id`
+     * const providerFavoriteWithIdOnly = await prisma.providerFavorite.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ProviderFavoriteCreateManyAndReturnArgs>(args?: SelectSubset<T, ProviderFavoriteCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ProviderFavorite.
+     * @param {ProviderFavoriteDeleteArgs} args - Arguments to delete one ProviderFavorite.
+     * @example
+     * // Delete one ProviderFavorite
+     * const ProviderFavorite = await prisma.providerFavorite.delete({
+     *   where: {
+     *     // ... filter to delete one ProviderFavorite
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ProviderFavoriteDeleteArgs>(args: SelectSubset<T, ProviderFavoriteDeleteArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ProviderFavorite.
+     * @param {ProviderFavoriteUpdateArgs} args - Arguments to update one ProviderFavorite.
+     * @example
+     * // Update one ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ProviderFavoriteUpdateArgs>(args: SelectSubset<T, ProviderFavoriteUpdateArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ProviderFavorites.
+     * @param {ProviderFavoriteDeleteManyArgs} args - Arguments to filter ProviderFavorites to delete.
+     * @example
+     * // Delete a few ProviderFavorites
+     * const { count } = await prisma.providerFavorite.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ProviderFavoriteDeleteManyArgs>(args?: SelectSubset<T, ProviderFavoriteDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ProviderFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ProviderFavorites
+     * const providerFavorite = await prisma.providerFavorite.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ProviderFavoriteUpdateManyArgs>(args: SelectSubset<T, ProviderFavoriteUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ProviderFavorite.
+     * @param {ProviderFavoriteUpsertArgs} args - Arguments to update or create a ProviderFavorite.
+     * @example
+     * // Update or create a ProviderFavorite
+     * const providerFavorite = await prisma.providerFavorite.upsert({
+     *   create: {
+     *     // ... data to create a ProviderFavorite
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ProviderFavorite we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ProviderFavoriteUpsertArgs>(args: SelectSubset<T, ProviderFavoriteUpsertArgs<ExtArgs>>): Prisma__ProviderFavoriteClient<$Result.GetResult<Prisma.$ProviderFavoritePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ProviderFavorites.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteCountArgs} args - Arguments to filter ProviderFavorites to count.
+     * @example
+     * // Count the number of ProviderFavorites
+     * const count = await prisma.providerFavorite.count({
+     *   where: {
+     *     // ... the filter for the ProviderFavorites we want to count
+     *   }
+     * })
+    **/
+    count<T extends ProviderFavoriteCountArgs>(
+      args?: Subset<T, ProviderFavoriteCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ProviderFavoriteCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ProviderFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ProviderFavoriteAggregateArgs>(args: Subset<T, ProviderFavoriteAggregateArgs>): Prisma.PrismaPromise<GetProviderFavoriteAggregateType<T>>
+
+    /**
+     * Group by ProviderFavorite.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ProviderFavoriteGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ProviderFavoriteGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ProviderFavoriteGroupByArgs['orderBy'] }
+        : { orderBy?: ProviderFavoriteGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ProviderFavoriteGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetProviderFavoriteGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ProviderFavorite model
+   */
+  readonly fields: ProviderFavoriteFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ProviderFavorite.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ProviderFavoriteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ProviderFavorite model
+   */ 
+  interface ProviderFavoriteFieldRefs {
+    readonly id: FieldRef<"ProviderFavorite", 'String'>
+    readonly tenantId: FieldRef<"ProviderFavorite", 'String'>
+    readonly providerId: FieldRef<"ProviderFavorite", 'String'>
+    readonly favoriteType: FieldRef<"ProviderFavorite", 'String'>
+    readonly referenceId: FieldRef<"ProviderFavorite", 'String'>
+    readonly referenceName: FieldRef<"ProviderFavorite", 'String'>
+    readonly referenceCode: FieldRef<"ProviderFavorite", 'String'>
+    readonly usageCount: FieldRef<"ProviderFavorite", 'Int'>
+    readonly lastUsedAt: FieldRef<"ProviderFavorite", 'DateTime'>
+    readonly createdAt: FieldRef<"ProviderFavorite", 'DateTime'>
+    readonly updatedAt: FieldRef<"ProviderFavorite", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ProviderFavorite findUnique
+   */
+  export type ProviderFavoriteFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter, which ProviderFavorite to fetch.
+     */
+    where: ProviderFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ProviderFavorite findUniqueOrThrow
+   */
+  export type ProviderFavoriteFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter, which ProviderFavorite to fetch.
+     */
+    where: ProviderFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ProviderFavorite findFirst
+   */
+  export type ProviderFavoriteFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter, which ProviderFavorite to fetch.
+     */
+    where?: ProviderFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFavorites to fetch.
+     */
+    orderBy?: ProviderFavoriteOrderByWithRelationInput | ProviderFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProviderFavorites.
+     */
+    cursor?: ProviderFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProviderFavorites.
+     */
+    distinct?: ProviderFavoriteScalarFieldEnum | ProviderFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFavorite findFirstOrThrow
+   */
+  export type ProviderFavoriteFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter, which ProviderFavorite to fetch.
+     */
+    where?: ProviderFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFavorites to fetch.
+     */
+    orderBy?: ProviderFavoriteOrderByWithRelationInput | ProviderFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ProviderFavorites.
+     */
+    cursor?: ProviderFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFavorites.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ProviderFavorites.
+     */
+    distinct?: ProviderFavoriteScalarFieldEnum | ProviderFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFavorite findMany
+   */
+  export type ProviderFavoriteFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter, which ProviderFavorites to fetch.
+     */
+    where?: ProviderFavoriteWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ProviderFavorites to fetch.
+     */
+    orderBy?: ProviderFavoriteOrderByWithRelationInput | ProviderFavoriteOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ProviderFavorites.
+     */
+    cursor?: ProviderFavoriteWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ProviderFavorites from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ProviderFavorites.
+     */
+    skip?: number
+    distinct?: ProviderFavoriteScalarFieldEnum | ProviderFavoriteScalarFieldEnum[]
+  }
+
+  /**
+   * ProviderFavorite create
+   */
+  export type ProviderFavoriteCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * The data needed to create a ProviderFavorite.
+     */
+    data: XOR<ProviderFavoriteCreateInput, ProviderFavoriteUncheckedCreateInput>
+  }
+
+  /**
+   * ProviderFavorite createMany
+   */
+  export type ProviderFavoriteCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ProviderFavorites.
+     */
+    data: ProviderFavoriteCreateManyInput | ProviderFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProviderFavorite createManyAndReturn
+   */
+  export type ProviderFavoriteCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ProviderFavorites.
+     */
+    data: ProviderFavoriteCreateManyInput | ProviderFavoriteCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ProviderFavorite update
+   */
+  export type ProviderFavoriteUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * The data needed to update a ProviderFavorite.
+     */
+    data: XOR<ProviderFavoriteUpdateInput, ProviderFavoriteUncheckedUpdateInput>
+    /**
+     * Choose, which ProviderFavorite to update.
+     */
+    where: ProviderFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ProviderFavorite updateMany
+   */
+  export type ProviderFavoriteUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ProviderFavorites.
+     */
+    data: XOR<ProviderFavoriteUpdateManyMutationInput, ProviderFavoriteUncheckedUpdateManyInput>
+    /**
+     * Filter which ProviderFavorites to update
+     */
+    where?: ProviderFavoriteWhereInput
+  }
+
+  /**
+   * ProviderFavorite upsert
+   */
+  export type ProviderFavoriteUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * The filter to search for the ProviderFavorite to update in case it exists.
+     */
+    where: ProviderFavoriteWhereUniqueInput
+    /**
+     * In case the ProviderFavorite found by the `where` argument doesn't exist, create a new ProviderFavorite with this data.
+     */
+    create: XOR<ProviderFavoriteCreateInput, ProviderFavoriteUncheckedCreateInput>
+    /**
+     * In case the ProviderFavorite was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ProviderFavoriteUpdateInput, ProviderFavoriteUncheckedUpdateInput>
+  }
+
+  /**
+   * ProviderFavorite delete
+   */
+  export type ProviderFavoriteDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+    /**
+     * Filter which ProviderFavorite to delete.
+     */
+    where: ProviderFavoriteWhereUniqueInput
+  }
+
+  /**
+   * ProviderFavorite deleteMany
+   */
+  export type ProviderFavoriteDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ProviderFavorites to delete
+     */
+    where?: ProviderFavoriteWhereInput
+  }
+
+  /**
+   * ProviderFavorite without action
+   */
+  export type ProviderFavoriteDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ProviderFavorite
+     */
+    select?: ProviderFavoriteSelect<ExtArgs> | null
+  }
+
+
+  /**
    * Model Family
    */
 
@@ -156175,10 +159371,16 @@ export namespace Prisma {
 
   export type ShiftAvgAggregateOutputType = {
     duration: number | null
+    consultationDuration: number | null
+    maxPatients: number | null
+    bufferTime: number | null
   }
 
   export type ShiftSumAggregateOutputType = {
     duration: number | null
+    consultationDuration: number | null
+    maxPatients: number | null
+    bufferTime: number | null
   }
 
   export type ShiftMinAggregateOutputType = {
@@ -156193,6 +159395,11 @@ export namespace Prisma {
     duration: number | null
     shiftType: string | null
     isActive: boolean | null
+    consultationDuration: number | null
+    maxPatients: number | null
+    bufferTime: number | null
+    breakStartTime: string | null
+    breakEndTime: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -156209,6 +159416,11 @@ export namespace Prisma {
     duration: number | null
     shiftType: string | null
     isActive: boolean | null
+    consultationDuration: number | null
+    maxPatients: number | null
+    bufferTime: number | null
+    breakStartTime: string | null
+    breakEndTime: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -156226,6 +159438,11 @@ export namespace Prisma {
     shiftType: number
     daysOfWeek: number
     isActive: number
+    consultationDuration: number
+    maxPatients: number
+    bufferTime: number
+    breakStartTime: number
+    breakEndTime: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -156234,10 +159451,16 @@ export namespace Prisma {
 
   export type ShiftAvgAggregateInputType = {
     duration?: true
+    consultationDuration?: true
+    maxPatients?: true
+    bufferTime?: true
   }
 
   export type ShiftSumAggregateInputType = {
     duration?: true
+    consultationDuration?: true
+    maxPatients?: true
+    bufferTime?: true
   }
 
   export type ShiftMinAggregateInputType = {
@@ -156252,6 +159475,11 @@ export namespace Prisma {
     duration?: true
     shiftType?: true
     isActive?: true
+    consultationDuration?: true
+    maxPatients?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -156268,6 +159496,11 @@ export namespace Prisma {
     duration?: true
     shiftType?: true
     isActive?: true
+    consultationDuration?: true
+    maxPatients?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -156285,6 +159518,11 @@ export namespace Prisma {
     shiftType?: true
     daysOfWeek?: true
     isActive?: true
+    consultationDuration?: true
+    maxPatients?: true
+    bufferTime?: true
+    breakStartTime?: true
+    breakEndTime?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -156389,6 +159627,11 @@ export namespace Prisma {
     shiftType: string
     daysOfWeek: string[]
     isActive: boolean
+    consultationDuration: number | null
+    maxPatients: number | null
+    bufferTime: number | null
+    breakStartTime: string | null
+    breakEndTime: string | null
     createdAt: Date
     updatedAt: Date
     _count: ShiftCountAggregateOutputType | null
@@ -156425,6 +159668,11 @@ export namespace Prisma {
     shiftType?: boolean
     daysOfWeek?: boolean
     isActive?: boolean
+    consultationDuration?: boolean
+    maxPatients?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     department?: boolean | Shift$departmentArgs<ExtArgs>
@@ -156445,6 +159693,11 @@ export namespace Prisma {
     shiftType?: boolean
     daysOfWeek?: boolean
     isActive?: boolean
+    consultationDuration?: boolean
+    maxPatients?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     department?: boolean | Shift$departmentArgs<ExtArgs>
@@ -156463,6 +159716,11 @@ export namespace Prisma {
     shiftType?: boolean
     daysOfWeek?: boolean
     isActive?: boolean
+    consultationDuration?: boolean
+    maxPatients?: boolean
+    bufferTime?: boolean
+    breakStartTime?: boolean
+    breakEndTime?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -156495,6 +159753,11 @@ export namespace Prisma {
       shiftType: string
       daysOfWeek: string[]
       isActive: boolean
+      consultationDuration: number | null
+      maxPatients: number | null
+      bufferTime: number | null
+      breakStartTime: string | null
+      breakEndTime: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["shift"]>
@@ -156904,6 +160167,11 @@ export namespace Prisma {
     readonly shiftType: FieldRef<"Shift", 'String'>
     readonly daysOfWeek: FieldRef<"Shift", 'String[]'>
     readonly isActive: FieldRef<"Shift", 'Boolean'>
+    readonly consultationDuration: FieldRef<"Shift", 'Int'>
+    readonly maxPatients: FieldRef<"Shift", 'Int'>
+    readonly bufferTime: FieldRef<"Shift", 'Int'>
+    readonly breakStartTime: FieldRef<"Shift", 'String'>
+    readonly breakEndTime: FieldRef<"Shift", 'String'>
     readonly createdAt: FieldRef<"Shift", 'DateTime'>
     readonly updatedAt: FieldRef<"Shift", 'DateTime'>
   }
@@ -184456,6 +187724,59 @@ export namespace Prisma {
   export type IntegrationLogScalarFieldEnum = (typeof IntegrationLogScalarFieldEnum)[keyof typeof IntegrationLogScalarFieldEnum]
 
 
+  export const Icd10CodeScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    code: 'code',
+    name: 'name',
+    category: 'category',
+    chapter: 'chapter',
+    block: 'block',
+    isCommon: 'isCommon',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type Icd10CodeScalarFieldEnum = (typeof Icd10CodeScalarFieldEnum)[keyof typeof Icd10CodeScalarFieldEnum]
+
+
+  export const ClinicalTemplateScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    templateType: 'templateType',
+    name: 'name',
+    code: 'code',
+    category: 'category',
+    content: 'content',
+    providerId: 'providerId',
+    isSystem: 'isSystem',
+    isActive: 'isActive',
+    sortOrder: 'sortOrder',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ClinicalTemplateScalarFieldEnum = (typeof ClinicalTemplateScalarFieldEnum)[keyof typeof ClinicalTemplateScalarFieldEnum]
+
+
+  export const ProviderFavoriteScalarFieldEnum: {
+    id: 'id',
+    tenantId: 'tenantId',
+    providerId: 'providerId',
+    favoriteType: 'favoriteType',
+    referenceId: 'referenceId',
+    referenceName: 'referenceName',
+    referenceCode: 'referenceCode',
+    usageCount: 'usageCount',
+    lastUsedAt: 'lastUsedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ProviderFavoriteScalarFieldEnum = (typeof ProviderFavoriteScalarFieldEnum)[keyof typeof ProviderFavoriteScalarFieldEnum]
+
+
   export const FamilyScalarFieldEnum: {
     id: 'id',
     tenantId: 'tenantId',
@@ -186095,6 +189416,11 @@ export namespace Prisma {
     shiftType: 'shiftType',
     daysOfWeek: 'daysOfWeek',
     isActive: 'isActive',
+    consultationDuration: 'consultationDuration',
+    maxPatients: 'maxPatients',
+    bufferTime: 'bufferTime',
+    breakStartTime: 'breakStartTime',
+    breakEndTime: 'breakEndTime',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -202772,6 +206098,269 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"IntegrationLog"> | Date | string
   }
 
+  export type Icd10CodeWhereInput = {
+    AND?: Icd10CodeWhereInput | Icd10CodeWhereInput[]
+    OR?: Icd10CodeWhereInput[]
+    NOT?: Icd10CodeWhereInput | Icd10CodeWhereInput[]
+    id?: StringFilter<"Icd10Code"> | string
+    tenantId?: StringFilter<"Icd10Code"> | string
+    code?: StringFilter<"Icd10Code"> | string
+    name?: StringFilter<"Icd10Code"> | string
+    category?: StringNullableFilter<"Icd10Code"> | string | null
+    chapter?: StringNullableFilter<"Icd10Code"> | string | null
+    block?: StringNullableFilter<"Icd10Code"> | string | null
+    isCommon?: BoolFilter<"Icd10Code"> | boolean
+    isActive?: BoolFilter<"Icd10Code"> | boolean
+    createdAt?: DateTimeFilter<"Icd10Code"> | Date | string
+    updatedAt?: DateTimeFilter<"Icd10Code"> | Date | string
+  }
+
+  export type Icd10CodeOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    category?: SortOrderInput | SortOrder
+    chapter?: SortOrderInput | SortOrder
+    block?: SortOrderInput | SortOrder
+    isCommon?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type Icd10CodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_code?: Icd10CodeTenantIdCodeCompoundUniqueInput
+    AND?: Icd10CodeWhereInput | Icd10CodeWhereInput[]
+    OR?: Icd10CodeWhereInput[]
+    NOT?: Icd10CodeWhereInput | Icd10CodeWhereInput[]
+    tenantId?: StringFilter<"Icd10Code"> | string
+    code?: StringFilter<"Icd10Code"> | string
+    name?: StringFilter<"Icd10Code"> | string
+    category?: StringNullableFilter<"Icd10Code"> | string | null
+    chapter?: StringNullableFilter<"Icd10Code"> | string | null
+    block?: StringNullableFilter<"Icd10Code"> | string | null
+    isCommon?: BoolFilter<"Icd10Code"> | boolean
+    isActive?: BoolFilter<"Icd10Code"> | boolean
+    createdAt?: DateTimeFilter<"Icd10Code"> | Date | string
+    updatedAt?: DateTimeFilter<"Icd10Code"> | Date | string
+  }, "id" | "tenantId_code">
+
+  export type Icd10CodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    category?: SortOrderInput | SortOrder
+    chapter?: SortOrderInput | SortOrder
+    block?: SortOrderInput | SortOrder
+    isCommon?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: Icd10CodeCountOrderByAggregateInput
+    _max?: Icd10CodeMaxOrderByAggregateInput
+    _min?: Icd10CodeMinOrderByAggregateInput
+  }
+
+  export type Icd10CodeScalarWhereWithAggregatesInput = {
+    AND?: Icd10CodeScalarWhereWithAggregatesInput | Icd10CodeScalarWhereWithAggregatesInput[]
+    OR?: Icd10CodeScalarWhereWithAggregatesInput[]
+    NOT?: Icd10CodeScalarWhereWithAggregatesInput | Icd10CodeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Icd10Code"> | string
+    tenantId?: StringWithAggregatesFilter<"Icd10Code"> | string
+    code?: StringWithAggregatesFilter<"Icd10Code"> | string
+    name?: StringWithAggregatesFilter<"Icd10Code"> | string
+    category?: StringNullableWithAggregatesFilter<"Icd10Code"> | string | null
+    chapter?: StringNullableWithAggregatesFilter<"Icd10Code"> | string | null
+    block?: StringNullableWithAggregatesFilter<"Icd10Code"> | string | null
+    isCommon?: BoolWithAggregatesFilter<"Icd10Code"> | boolean
+    isActive?: BoolWithAggregatesFilter<"Icd10Code"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Icd10Code"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Icd10Code"> | Date | string
+  }
+
+  export type ClinicalTemplateWhereInput = {
+    AND?: ClinicalTemplateWhereInput | ClinicalTemplateWhereInput[]
+    OR?: ClinicalTemplateWhereInput[]
+    NOT?: ClinicalTemplateWhereInput | ClinicalTemplateWhereInput[]
+    id?: StringFilter<"ClinicalTemplate"> | string
+    tenantId?: StringFilter<"ClinicalTemplate"> | string
+    templateType?: StringFilter<"ClinicalTemplate"> | string
+    name?: StringFilter<"ClinicalTemplate"> | string
+    code?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    category?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    content?: JsonFilter<"ClinicalTemplate">
+    providerId?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    isSystem?: BoolFilter<"ClinicalTemplate"> | boolean
+    isActive?: BoolFilter<"ClinicalTemplate"> | boolean
+    sortOrder?: IntFilter<"ClinicalTemplate"> | number
+    createdAt?: DateTimeFilter<"ClinicalTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"ClinicalTemplate"> | Date | string
+  }
+
+  export type ClinicalTemplateOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    templateType?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    content?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ClinicalTemplateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_templateType_code?: ClinicalTemplateTenantIdTemplateTypeCodeCompoundUniqueInput
+    AND?: ClinicalTemplateWhereInput | ClinicalTemplateWhereInput[]
+    OR?: ClinicalTemplateWhereInput[]
+    NOT?: ClinicalTemplateWhereInput | ClinicalTemplateWhereInput[]
+    tenantId?: StringFilter<"ClinicalTemplate"> | string
+    templateType?: StringFilter<"ClinicalTemplate"> | string
+    name?: StringFilter<"ClinicalTemplate"> | string
+    code?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    category?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    content?: JsonFilter<"ClinicalTemplate">
+    providerId?: StringNullableFilter<"ClinicalTemplate"> | string | null
+    isSystem?: BoolFilter<"ClinicalTemplate"> | boolean
+    isActive?: BoolFilter<"ClinicalTemplate"> | boolean
+    sortOrder?: IntFilter<"ClinicalTemplate"> | number
+    createdAt?: DateTimeFilter<"ClinicalTemplate"> | Date | string
+    updatedAt?: DateTimeFilter<"ClinicalTemplate"> | Date | string
+  }, "id" | "tenantId_templateType_code">
+
+  export type ClinicalTemplateOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    templateType?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    category?: SortOrderInput | SortOrder
+    content?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ClinicalTemplateCountOrderByAggregateInput
+    _avg?: ClinicalTemplateAvgOrderByAggregateInput
+    _max?: ClinicalTemplateMaxOrderByAggregateInput
+    _min?: ClinicalTemplateMinOrderByAggregateInput
+    _sum?: ClinicalTemplateSumOrderByAggregateInput
+  }
+
+  export type ClinicalTemplateScalarWhereWithAggregatesInput = {
+    AND?: ClinicalTemplateScalarWhereWithAggregatesInput | ClinicalTemplateScalarWhereWithAggregatesInput[]
+    OR?: ClinicalTemplateScalarWhereWithAggregatesInput[]
+    NOT?: ClinicalTemplateScalarWhereWithAggregatesInput | ClinicalTemplateScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ClinicalTemplate"> | string
+    tenantId?: StringWithAggregatesFilter<"ClinicalTemplate"> | string
+    templateType?: StringWithAggregatesFilter<"ClinicalTemplate"> | string
+    name?: StringWithAggregatesFilter<"ClinicalTemplate"> | string
+    code?: StringNullableWithAggregatesFilter<"ClinicalTemplate"> | string | null
+    category?: StringNullableWithAggregatesFilter<"ClinicalTemplate"> | string | null
+    content?: JsonWithAggregatesFilter<"ClinicalTemplate">
+    providerId?: StringNullableWithAggregatesFilter<"ClinicalTemplate"> | string | null
+    isSystem?: BoolWithAggregatesFilter<"ClinicalTemplate"> | boolean
+    isActive?: BoolWithAggregatesFilter<"ClinicalTemplate"> | boolean
+    sortOrder?: IntWithAggregatesFilter<"ClinicalTemplate"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ClinicalTemplate"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ClinicalTemplate"> | Date | string
+  }
+
+  export type ProviderFavoriteWhereInput = {
+    AND?: ProviderFavoriteWhereInput | ProviderFavoriteWhereInput[]
+    OR?: ProviderFavoriteWhereInput[]
+    NOT?: ProviderFavoriteWhereInput | ProviderFavoriteWhereInput[]
+    id?: StringFilter<"ProviderFavorite"> | string
+    tenantId?: StringFilter<"ProviderFavorite"> | string
+    providerId?: StringFilter<"ProviderFavorite"> | string
+    favoriteType?: StringFilter<"ProviderFavorite"> | string
+    referenceId?: StringNullableFilter<"ProviderFavorite"> | string | null
+    referenceName?: StringFilter<"ProviderFavorite"> | string
+    referenceCode?: StringNullableFilter<"ProviderFavorite"> | string | null
+    usageCount?: IntFilter<"ProviderFavorite"> | number
+    lastUsedAt?: DateTimeNullableFilter<"ProviderFavorite"> | Date | string | null
+    createdAt?: DateTimeFilter<"ProviderFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"ProviderFavorite"> | Date | string
+  }
+
+  export type ProviderFavoriteOrderByWithRelationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    providerId?: SortOrder
+    favoriteType?: SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    referenceName?: SortOrder
+    referenceCode?: SortOrderInput | SortOrder
+    usageCount?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProviderFavoriteWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenantId_providerId_favoriteType_referenceId?: ProviderFavoriteTenantIdProviderIdFavoriteTypeReferenceIdCompoundUniqueInput
+    AND?: ProviderFavoriteWhereInput | ProviderFavoriteWhereInput[]
+    OR?: ProviderFavoriteWhereInput[]
+    NOT?: ProviderFavoriteWhereInput | ProviderFavoriteWhereInput[]
+    tenantId?: StringFilter<"ProviderFavorite"> | string
+    providerId?: StringFilter<"ProviderFavorite"> | string
+    favoriteType?: StringFilter<"ProviderFavorite"> | string
+    referenceId?: StringNullableFilter<"ProviderFavorite"> | string | null
+    referenceName?: StringFilter<"ProviderFavorite"> | string
+    referenceCode?: StringNullableFilter<"ProviderFavorite"> | string | null
+    usageCount?: IntFilter<"ProviderFavorite"> | number
+    lastUsedAt?: DateTimeNullableFilter<"ProviderFavorite"> | Date | string | null
+    createdAt?: DateTimeFilter<"ProviderFavorite"> | Date | string
+    updatedAt?: DateTimeFilter<"ProviderFavorite"> | Date | string
+  }, "id" | "tenantId_providerId_favoriteType_referenceId">
+
+  export type ProviderFavoriteOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    providerId?: SortOrder
+    favoriteType?: SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    referenceName?: SortOrder
+    referenceCode?: SortOrderInput | SortOrder
+    usageCount?: SortOrder
+    lastUsedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ProviderFavoriteCountOrderByAggregateInput
+    _avg?: ProviderFavoriteAvgOrderByAggregateInput
+    _max?: ProviderFavoriteMaxOrderByAggregateInput
+    _min?: ProviderFavoriteMinOrderByAggregateInput
+    _sum?: ProviderFavoriteSumOrderByAggregateInput
+  }
+
+  export type ProviderFavoriteScalarWhereWithAggregatesInput = {
+    AND?: ProviderFavoriteScalarWhereWithAggregatesInput | ProviderFavoriteScalarWhereWithAggregatesInput[]
+    OR?: ProviderFavoriteScalarWhereWithAggregatesInput[]
+    NOT?: ProviderFavoriteScalarWhereWithAggregatesInput | ProviderFavoriteScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ProviderFavorite"> | string
+    tenantId?: StringWithAggregatesFilter<"ProviderFavorite"> | string
+    providerId?: StringWithAggregatesFilter<"ProviderFavorite"> | string
+    favoriteType?: StringWithAggregatesFilter<"ProviderFavorite"> | string
+    referenceId?: StringNullableWithAggregatesFilter<"ProviderFavorite"> | string | null
+    referenceName?: StringWithAggregatesFilter<"ProviderFavorite"> | string
+    referenceCode?: StringNullableWithAggregatesFilter<"ProviderFavorite"> | string | null
+    usageCount?: IntWithAggregatesFilter<"ProviderFavorite"> | number
+    lastUsedAt?: DateTimeNullableWithAggregatesFilter<"ProviderFavorite"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ProviderFavorite"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ProviderFavorite"> | Date | string
+  }
+
   export type FamilyWhereInput = {
     AND?: FamilyWhereInput | FamilyWhereInput[]
     OR?: FamilyWhereInput[]
@@ -211164,6 +214753,11 @@ export namespace Prisma {
     shiftType?: StringFilter<"Shift"> | string
     daysOfWeek?: StringNullableListFilter<"Shift">
     isActive?: BoolFilter<"Shift"> | boolean
+    consultationDuration?: IntNullableFilter<"Shift"> | number | null
+    maxPatients?: IntNullableFilter<"Shift"> | number | null
+    bufferTime?: IntNullableFilter<"Shift"> | number | null
+    breakStartTime?: StringNullableFilter<"Shift"> | string | null
+    breakEndTime?: StringNullableFilter<"Shift"> | string | null
     createdAt?: DateTimeFilter<"Shift"> | Date | string
     updatedAt?: DateTimeFilter<"Shift"> | Date | string
     department?: XOR<DepartmentNullableRelationFilter, DepartmentWhereInput> | null
@@ -211183,6 +214777,11 @@ export namespace Prisma {
     shiftType?: SortOrder
     daysOfWeek?: SortOrder
     isActive?: SortOrder
+    consultationDuration?: SortOrderInput | SortOrder
+    maxPatients?: SortOrderInput | SortOrder
+    bufferTime?: SortOrderInput | SortOrder
+    breakStartTime?: SortOrderInput | SortOrder
+    breakEndTime?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     department?: DepartmentOrderByWithRelationInput
@@ -211206,6 +214805,11 @@ export namespace Prisma {
     shiftType?: StringFilter<"Shift"> | string
     daysOfWeek?: StringNullableListFilter<"Shift">
     isActive?: BoolFilter<"Shift"> | boolean
+    consultationDuration?: IntNullableFilter<"Shift"> | number | null
+    maxPatients?: IntNullableFilter<"Shift"> | number | null
+    bufferTime?: IntNullableFilter<"Shift"> | number | null
+    breakStartTime?: StringNullableFilter<"Shift"> | string | null
+    breakEndTime?: StringNullableFilter<"Shift"> | string | null
     createdAt?: DateTimeFilter<"Shift"> | Date | string
     updatedAt?: DateTimeFilter<"Shift"> | Date | string
     department?: XOR<DepartmentNullableRelationFilter, DepartmentWhereInput> | null
@@ -211225,6 +214829,11 @@ export namespace Prisma {
     shiftType?: SortOrder
     daysOfWeek?: SortOrder
     isActive?: SortOrder
+    consultationDuration?: SortOrderInput | SortOrder
+    maxPatients?: SortOrderInput | SortOrder
+    bufferTime?: SortOrderInput | SortOrder
+    breakStartTime?: SortOrderInput | SortOrder
+    breakEndTime?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ShiftCountOrderByAggregateInput
@@ -211250,6 +214859,11 @@ export namespace Prisma {
     shiftType?: StringWithAggregatesFilter<"Shift"> | string
     daysOfWeek?: StringNullableListFilter<"Shift">
     isActive?: BoolWithAggregatesFilter<"Shift"> | boolean
+    consultationDuration?: IntNullableWithAggregatesFilter<"Shift"> | number | null
+    maxPatients?: IntNullableWithAggregatesFilter<"Shift"> | number | null
+    bufferTime?: IntNullableWithAggregatesFilter<"Shift"> | number | null
+    breakStartTime?: StringNullableWithAggregatesFilter<"Shift"> | string | null
+    breakEndTime?: StringNullableWithAggregatesFilter<"Shift"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Shift"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Shift"> | Date | string
   }
@@ -235190,6 +238804,314 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type Icd10CodeCreateInput = {
+    id?: string
+    tenantId: string
+    code: string
+    name: string
+    category?: string | null
+    chapter?: string | null
+    block?: string | null
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type Icd10CodeUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    code: string
+    name: string
+    category?: string | null
+    chapter?: string | null
+    block?: string | null
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type Icd10CodeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    chapter?: NullableStringFieldUpdateOperationsInput | string | null
+    block?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommon?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type Icd10CodeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    chapter?: NullableStringFieldUpdateOperationsInput | string | null
+    block?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommon?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type Icd10CodeCreateManyInput = {
+    id?: string
+    tenantId: string
+    code: string
+    name: string
+    category?: string | null
+    chapter?: string | null
+    block?: string | null
+    isCommon?: boolean
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type Icd10CodeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    chapter?: NullableStringFieldUpdateOperationsInput | string | null
+    block?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommon?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type Icd10CodeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    chapter?: NullableStringFieldUpdateOperationsInput | string | null
+    block?: NullableStringFieldUpdateOperationsInput | string | null
+    isCommon?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalTemplateCreateInput = {
+    id?: string
+    tenantId: string
+    templateType: string
+    name: string
+    code?: string | null
+    category?: string | null
+    content: JsonNullValueInput | InputJsonValue
+    providerId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ClinicalTemplateUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    templateType: string
+    name: string
+    code?: string | null
+    category?: string | null
+    content: JsonNullValueInput | InputJsonValue
+    providerId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ClinicalTemplateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    templateType?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: JsonNullValueInput | InputJsonValue
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalTemplateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    templateType?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: JsonNullValueInput | InputJsonValue
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalTemplateCreateManyInput = {
+    id?: string
+    tenantId: string
+    templateType: string
+    name: string
+    code?: string | null
+    category?: string | null
+    content: JsonNullValueInput | InputJsonValue
+    providerId?: string | null
+    isSystem?: boolean
+    isActive?: boolean
+    sortOrder?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ClinicalTemplateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    templateType?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: JsonNullValueInput | InputJsonValue
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClinicalTemplateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    templateType?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    content?: JsonNullValueInput | InputJsonValue
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    isSystem?: BoolFieldUpdateOperationsInput | boolean
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    sortOrder?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFavoriteCreateInput = {
+    id?: string
+    tenantId: string
+    providerId: string
+    favoriteType: string
+    referenceId?: string | null
+    referenceName: string
+    referenceCode?: string | null
+    usageCount?: number
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProviderFavoriteUncheckedCreateInput = {
+    id?: string
+    tenantId: string
+    providerId: string
+    favoriteType: string
+    referenceId?: string | null
+    referenceName: string
+    referenceCode?: string | null
+    usageCount?: number
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProviderFavoriteUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    favoriteType?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceName?: StringFieldUpdateOperationsInput | string
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    usageCount?: IntFieldUpdateOperationsInput | number
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFavoriteUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    favoriteType?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceName?: StringFieldUpdateOperationsInput | string
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    usageCount?: IntFieldUpdateOperationsInput | number
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFavoriteCreateManyInput = {
+    id?: string
+    tenantId: string
+    providerId: string
+    favoriteType: string
+    referenceId?: string | null
+    referenceName: string
+    referenceCode?: string | null
+    usageCount?: number
+    lastUsedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ProviderFavoriteUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    favoriteType?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceName?: StringFieldUpdateOperationsInput | string
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    usageCount?: IntFieldUpdateOperationsInput | number
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProviderFavoriteUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenantId?: StringFieldUpdateOperationsInput | string
+    providerId?: StringFieldUpdateOperationsInput | string
+    favoriteType?: StringFieldUpdateOperationsInput | string
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceName?: StringFieldUpdateOperationsInput | string
+    referenceCode?: NullableStringFieldUpdateOperationsInput | string | null
+    usageCount?: IntFieldUpdateOperationsInput | number
+    lastUsedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type FamilyCreateInput = {
     id?: string
     tenantId: string
@@ -245858,6 +249780,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     department?: DepartmentCreateNestedOneWithoutShiftsInput
@@ -245877,6 +249804,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     staffShifts?: StaffShiftUncheckedCreateNestedManyWithoutShiftInput
@@ -245894,6 +249826,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     department?: DepartmentUpdateOneWithoutShiftsNestedInput
@@ -245913,6 +249850,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     staffShifts?: StaffShiftUncheckedUpdateManyWithoutShiftNestedInput
@@ -245931,6 +249873,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -245947,6 +249894,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -245964,6 +249916,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -261653,6 +265610,170 @@ export namespace Prisma {
     retries?: SortOrder
   }
 
+  export type Icd10CodeTenantIdCodeCompoundUniqueInput = {
+    tenantId: string
+    code: string
+  }
+
+  export type Icd10CodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    chapter?: SortOrder
+    block?: SortOrder
+    isCommon?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type Icd10CodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    chapter?: SortOrder
+    block?: SortOrder
+    isCommon?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type Icd10CodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    code?: SortOrder
+    name?: SortOrder
+    category?: SortOrder
+    chapter?: SortOrder
+    block?: SortOrder
+    isCommon?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ClinicalTemplateTenantIdTemplateTypeCodeCompoundUniqueInput = {
+    tenantId: string
+    templateType: string
+    code: string
+  }
+
+  export type ClinicalTemplateCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    templateType?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    category?: SortOrder
+    content?: SortOrder
+    providerId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ClinicalTemplateAvgOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type ClinicalTemplateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    templateType?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    category?: SortOrder
+    providerId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ClinicalTemplateMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    templateType?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    category?: SortOrder
+    providerId?: SortOrder
+    isSystem?: SortOrder
+    isActive?: SortOrder
+    sortOrder?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ClinicalTemplateSumOrderByAggregateInput = {
+    sortOrder?: SortOrder
+  }
+
+  export type ProviderFavoriteTenantIdProviderIdFavoriteTypeReferenceIdCompoundUniqueInput = {
+    tenantId: string
+    providerId: string
+    favoriteType: string
+    referenceId: string
+  }
+
+  export type ProviderFavoriteCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    providerId?: SortOrder
+    favoriteType?: SortOrder
+    referenceId?: SortOrder
+    referenceName?: SortOrder
+    referenceCode?: SortOrder
+    usageCount?: SortOrder
+    lastUsedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProviderFavoriteAvgOrderByAggregateInput = {
+    usageCount?: SortOrder
+  }
+
+  export type ProviderFavoriteMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    providerId?: SortOrder
+    favoriteType?: SortOrder
+    referenceId?: SortOrder
+    referenceName?: SortOrder
+    referenceCode?: SortOrder
+    usageCount?: SortOrder
+    lastUsedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProviderFavoriteMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenantId?: SortOrder
+    providerId?: SortOrder
+    favoriteType?: SortOrder
+    referenceId?: SortOrder
+    referenceName?: SortOrder
+    referenceCode?: SortOrder
+    usageCount?: SortOrder
+    lastUsedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ProviderFavoriteSumOrderByAggregateInput = {
+    usageCount?: SortOrder
+  }
+
   export type PatientListRelationFilter = {
     every?: PatientWhereInput
     some?: PatientWhereInput
@@ -267448,12 +271569,20 @@ export namespace Prisma {
     shiftType?: SortOrder
     daysOfWeek?: SortOrder
     isActive?: SortOrder
+    consultationDuration?: SortOrder
+    maxPatients?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ShiftAvgOrderByAggregateInput = {
     duration?: SortOrder
+    consultationDuration?: SortOrder
+    maxPatients?: SortOrder
+    bufferTime?: SortOrder
   }
 
   export type ShiftMaxOrderByAggregateInput = {
@@ -267468,6 +271597,11 @@ export namespace Prisma {
     duration?: SortOrder
     shiftType?: SortOrder
     isActive?: SortOrder
+    consultationDuration?: SortOrder
+    maxPatients?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -267484,12 +271618,20 @@ export namespace Prisma {
     duration?: SortOrder
     shiftType?: SortOrder
     isActive?: SortOrder
+    consultationDuration?: SortOrder
+    maxPatients?: SortOrder
+    bufferTime?: SortOrder
+    breakStartTime?: SortOrder
+    breakEndTime?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type ShiftSumOrderByAggregateInput = {
     duration?: SortOrder
+    consultationDuration?: SortOrder
+    maxPatients?: SortOrder
+    bufferTime?: SortOrder
   }
 
   export type StaffMemberRelationFilter = {
@@ -306796,6 +310938,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     staffShifts?: StaffShiftCreateNestedManyWithoutShiftInput
@@ -306813,6 +310960,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     staffShifts?: StaffShiftUncheckedCreateNestedManyWithoutShiftInput
@@ -306917,6 +311069,11 @@ export namespace Prisma {
     shiftType?: StringFilter<"Shift"> | string
     daysOfWeek?: StringNullableListFilter<"Shift">
     isActive?: BoolFilter<"Shift"> | boolean
+    consultationDuration?: IntNullableFilter<"Shift"> | number | null
+    maxPatients?: IntNullableFilter<"Shift"> | number | null
+    bufferTime?: IntNullableFilter<"Shift"> | number | null
+    breakStartTime?: StringNullableFilter<"Shift"> | string | null
+    breakEndTime?: StringNullableFilter<"Shift"> | string | null
     createdAt?: DateTimeFilter<"Shift"> | Date | string
     updatedAt?: DateTimeFilter<"Shift"> | Date | string
   }
@@ -308253,6 +312410,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     department?: DepartmentCreateNestedOneWithoutShiftsInput
@@ -308271,6 +312433,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -308400,6 +312567,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     department?: DepartmentUpdateOneWithoutShiftsNestedInput
@@ -308418,6 +312590,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -324039,6 +328216,11 @@ export namespace Prisma {
     shiftType?: string
     daysOfWeek?: ShiftCreatedaysOfWeekInput | string[]
     isActive?: boolean
+    consultationDuration?: number | null
+    maxPatients?: number | null
+    bufferTime?: number | null
+    breakStartTime?: string | null
+    breakEndTime?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -324178,6 +328360,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     staffShifts?: StaffShiftUpdateManyWithoutShiftNestedInput
@@ -324195,6 +328382,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     staffShifts?: StaffShiftUncheckedUpdateManyWithoutShiftNestedInput
@@ -324212,6 +328404,11 @@ export namespace Prisma {
     shiftType?: StringFieldUpdateOperationsInput | string
     daysOfWeek?: ShiftUpdatedaysOfWeekInput | string[]
     isActive?: BoolFieldUpdateOperationsInput | boolean
+    consultationDuration?: NullableIntFieldUpdateOperationsInput | number | null
+    maxPatients?: NullableIntFieldUpdateOperationsInput | number | null
+    bufferTime?: NullableIntFieldUpdateOperationsInput | number | null
+    breakStartTime?: NullableStringFieldUpdateOperationsInput | string | null
+    breakEndTime?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -327039,6 +331236,18 @@ export namespace Prisma {
      * @deprecated Use IntegrationLogDefaultArgs instead
      */
     export type IntegrationLogArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = IntegrationLogDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use Icd10CodeDefaultArgs instead
+     */
+    export type Icd10CodeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = Icd10CodeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ClinicalTemplateDefaultArgs instead
+     */
+    export type ClinicalTemplateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ClinicalTemplateDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use ProviderFavoriteDefaultArgs instead
+     */
+    export type ProviderFavoriteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = ProviderFavoriteDefaultArgs<ExtArgs>
     /**
      * @deprecated Use FamilyDefaultArgs instead
      */
