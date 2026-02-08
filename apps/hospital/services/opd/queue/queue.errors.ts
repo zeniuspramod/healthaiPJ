@@ -28,6 +28,7 @@ export const OpdQueueErrorCodes = {
 
   // Not Found (404)
   NF_TOKEN_NOT_FOUND: "HOSP_OPD_QUEUE_NF_TOKEN_NOT_FOUND",
+  NF_PATIENT_NOT_FOUND: "HOSP_OPD_QUEUE_NF_PATIENT_NOT_FOUND",
 
   // Conflict (409)
   CONF_ALREADY_CALLED: "HOSP_OPD_QUEUE_CONF_ALREADY_CALLED",
@@ -35,6 +36,8 @@ export const OpdQueueErrorCodes = {
   // Business (422)
   BIZ_INVALID_TRANSITION: "HOSP_OPD_QUEUE_BIZ_INVALID_TRANSITION",
   BIZ_NO_WAITING_TOKENS: "HOSP_OPD_QUEUE_BIZ_NO_WAITING_TOKENS",
+  BIZ_WALKIN_REGISTRATION_FAILED:
+    "HOSP_OPD_QUEUE_BIZ_WALKIN_REGISTRATION_FAILED",
 
   // Authorization (403)
   AUTH_PERMISSION_DENIED: "HOSP_OPD_QUEUE_AUTH_PERMISSION_DENIED",
@@ -53,12 +56,15 @@ export type OpdQueueErrorCode =
 export const OpdQueueErrorMessages: Record<OpdQueueErrorCode, string> = {
   [OpdQueueErrorCodes.VAL_INVALID_INPUT]: "Invalid queue input provided",
   [OpdQueueErrorCodes.NF_TOKEN_NOT_FOUND]: "Queue token not found",
+  [OpdQueueErrorCodes.NF_PATIENT_NOT_FOUND]: "Patient not found",
   [OpdQueueErrorCodes.CONF_ALREADY_CALLED]:
     "Queue token has already been called",
   [OpdQueueErrorCodes.BIZ_INVALID_TRANSITION]:
     "Invalid queue token status transition",
   [OpdQueueErrorCodes.BIZ_NO_WAITING_TOKENS]:
     "No waiting tokens available for this provider",
+  [OpdQueueErrorCodes.BIZ_WALKIN_REGISTRATION_FAILED]:
+    "Walk-in registration failed",
   [OpdQueueErrorCodes.AUTH_PERMISSION_DENIED]:
     "Permission denied for queue operation",
   [OpdQueueErrorCodes.SYS_DATABASE_ERROR]: "Queue database operation failed",
@@ -213,6 +219,44 @@ export function queueDatabaseError(operation?: string): OpdQueueError {
     OpdQueueErrorCodes.SYS_DATABASE_ERROR,
     "Queue database operation failed",
     operation ? { operation } : undefined,
+  );
+}
+
+/**
+ * Creates a walk-in registration failed error
+ *
+ * @param reason - Optional reason for the failure (no PII)
+ * @returns OpdQueueError with BIZ_WALKIN_REGISTRATION_FAILED code
+ *
+ * @example
+ * ```typescript
+ * throw walkInRegistrationFailedError('Provider not available')
+ * ```
+ */
+export function walkInRegistrationFailedError(reason?: string): OpdQueueError {
+  return new OpdQueueError(
+    OpdQueueErrorCodes.BIZ_WALKIN_REGISTRATION_FAILED,
+    "Walk-in registration failed",
+    reason ? { reason } : undefined,
+  );
+}
+
+/**
+ * Creates a patient-not-found error
+ *
+ * @param patientId - Patient ID that was not found (safe — not PII)
+ * @returns OpdQueueError with NF_PATIENT_NOT_FOUND code
+ *
+ * @example
+ * ```typescript
+ * throw patientNotFoundError('pat_123')
+ * ```
+ */
+export function patientNotFoundError(patientId?: string): OpdQueueError {
+  return new OpdQueueError(
+    OpdQueueErrorCodes.NF_PATIENT_NOT_FOUND,
+    "Patient not found",
+    patientId ? { patientId } : undefined,
   );
 }
 

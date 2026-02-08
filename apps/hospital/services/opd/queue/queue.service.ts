@@ -26,8 +26,17 @@ import {
   tokenNotFoundError,
   invalidTransitionError,
   noWaitingTokensError,
+  patientNotFoundError,
+  walkInRegistrationFailedError,
 } from "./queue.errors";
 import { QueueRepository } from "./queue.repository";
+import type { RegisterWalkIn } from "./walkin.contract";
+import {
+  determineWalkInPriority,
+  generateWalkInToken,
+  buildWalkInAppointmentData,
+  buildWalkInTokenData,
+} from "./queue.walkin-helpers";
 
 // =============================================================================
 // CONSTANTS
@@ -181,6 +190,58 @@ function validateTransition(currentStatus: string, targetStatus: string): void {
   if (!allowed || !allowed.includes(targetStatus)) {
     throw invalidTransitionError(currentStatus, targetStatus);
   }
+}
+
+/** Raw QueueToken record shape returned from Prisma create */
+interface RawQueueTokenRecord {
+  id: string;
+  tokenNumber: string;
+  displayToken: string;
+  patientId: string;
+  patientName: string | null;
+  providerId: string | null;
+  providerName: string | null;
+  departmentId: string | null;
+  queueType: string;
+  status: string;
+  priority: string;
+  isEmergency: boolean;
+  isPriority: boolean;
+  counterNumber: string | null;
+  estimatedWaitTime: number | null;
+  issueTime: Date;
+  calledAt: Date | null;
+  completedAt: Date | null;
+}
+
+/**
+ * Maps a raw Prisma QueueToken record to the contract QueueTokenResponse shape
+ *
+ * @param record - Raw Prisma QueueToken record from create/update
+ * @returns Mapped QueueTokenResponse with computed defaults
+ */
+function mapTokenToResponse(record: RawQueueTokenRecord): QueueTokenResponse {
+  return {
+    id: record.id,
+    tokenNumber: record.tokenNumber,
+    displayToken: record.displayToken,
+    patientId: record.patientId,
+    patientName: record.patientName,
+    providerId: record.providerId,
+    providerName: record.providerName,
+    departmentId: record.departmentId,
+    queueType: record.queueType,
+    status: record.status,
+    priority: record.priority,
+    isEmergency: record.isEmergency,
+    isPriority: record.isPriority,
+    counterNumber: record.counterNumber,
+    estimatedWaitMinutes: record.estimatedWaitTime,
+    isDelayed: false,
+    issueTime: record.issueTime,
+    calledAt: record.calledAt,
+    completedAt: record.completedAt,
+  };
 }
 
 // =============================================================================
@@ -382,9 +443,197 @@ export class QueueService {
     }
   }
 
+  /**
+   * Registers a walk-in patient by creating an Appointment and QueueToken atomically
+   *
+   * Creates an Appointment with bookingSource="walk_in" and status=CHECKED_IN,
+   * generates a QueueToken with priority based on patient criteria, and links
+   * them via queueTokenId. Uses a database transaction for atomicity.
+   *
+   * Priority logic (Requirements 6.2, 6.3):
+   * - Emergency complaint → priority "emergency"
+   * - Senior citizen / pregnant / disabled → priority "urgent", isPriority=true
+   * - Otherwise → priority "normal"
+   *
+   * @param tenantId - Tenant identifier for isolation
+   * @param data - Walk-in registration data with patient criteria flags
+   * @returns Created QueueToken mapped to QueueTokenResponse
+   * @throws {OpdQueueError} NF_PATIENT_NOT_FOUND if patient does not exist
+   * @throws {OpdQueueError} BIZ_WALKIN_REGISTRATION_FAILED on transaction failure
+   *
+   * @example
+   * ```typescript
+   * const token = await QueueService.registerWalkIn('t1', {
+   *   patientId: 'pat_123',
+   *   providerId: 'doc_456',
+   *   consultationType: 'opd',
+   *   isEmergency: false,
+   *   isSeniorCitizen: true,
+   * })
+   * ```
+   */
+  static async registerWalkIn(
+    tenantId: string,
+    data: RegisterWalkIn,
+  ): Promise<QueueTokenResponse> {
+    try {
+      const { db } = await getHospitalTenantContext(tenantId);
+
+      const patient = await db.patient.findFirst({
+        where: { id: data.patientId, tenantId },
+        select: { id: true, firstName: true, lastName: true },
+      });
+      if (!patient) throw patientNotFoundError(data.patientId);
+
+      const priority = determineWalkInPriority(data);
+      const patientName = [patient.firstName, patient.lastName]
+        .filter(Boolean)
+        .join(" ");
+
+      const providerName = await this.resolveProviderName(
+        db,
+        tenantId,
+        data.providerId,
+      );
+
+      return this.executeWalkInTransaction(
+        db,
+        tenantId,
+        data,
+        priority,
+        patientName,
+        providerName,
+      );
+    } catch (error) {
+      if (error instanceof Error && error.name === "OpdQueueError") throw error;
+      throw walkInRegistrationFailedError("Transaction failed");
+    }
+  }
+
   // ===========================================================================
   // PRIVATE HELPERS
   // ===========================================================================
+
+  /**
+   * Resolves a provider's display name from the StaffMember table
+   *
+   * @param db - Prisma client instance
+   * @param tenantId - Tenant identifier for isolation
+   * @param providerId - Provider ID to look up
+   * @returns Provider display name or null if not found
+   */
+  private static async resolveProviderName(
+    db: { staffMember: { findFirst: Function } },
+    tenantId: string,
+    providerId: string,
+  ): Promise<string | null> {
+    const provider = await db.staffMember.findFirst({
+      where: { id: providerId, tenantId },
+      select: { firstName: true, lastName: true },
+    });
+    if (!provider) return null;
+    return [provider.firstName, provider.lastName].filter(Boolean).join(" ");
+  }
+
+  /**
+   * Executes the walk-in registration transaction (Appointment + QueueToken creation)
+   *
+   * @param db - Prisma client instance
+   * @param tenantId - Tenant identifier for isolation
+   * @param data - Walk-in registration data
+   * @param priority - Resolved priority from patient criteria
+   * @param patientName - Patient display name
+   * @param providerName - Provider display name (nullable)
+   * @returns Created QueueToken mapped to QueueTokenResponse
+   */
+  private static async executeWalkInTransaction(
+    db: { $transaction: Function },
+    tenantId: string,
+    data: RegisterWalkIn,
+    priority: { priority: string; isEmergency: boolean; isPriority: boolean },
+    patientName: string,
+    providerName: string | null,
+  ): Promise<QueueTokenResponse> {
+    const now = new Date();
+    const queueDate = new Date(now);
+    queueDate.setUTCHours(0, 0, 0, 0);
+
+    const result = await (db.$transaction as Function)(
+      async (
+        tx: Record<
+          string,
+          { create: Function; update: Function; count: Function }
+        >,
+      ) => {
+        const sequence = await this.getNextWalkInSequence(
+          tx,
+          tenantId,
+          queueDate,
+          priority.isEmergency,
+        );
+
+        const token = generateWalkInToken(priority.isEmergency, sequence);
+
+        const appointment = await tx.appointment.create({
+          data: buildWalkInAppointmentData(tenantId, data, now),
+        });
+
+        const queueToken = await tx.queueToken.create({
+          data: buildWalkInTokenData(
+            tenantId,
+            data,
+            token,
+            priority,
+            appointment.id,
+            sequence,
+            queueDate,
+            now,
+            patientName,
+            providerName,
+          ),
+        });
+
+        await tx.appointment.update({
+          where: { id: appointment.id },
+          data: { queueTokenId: queueToken.id, tokenNumber: token.tokenNumber },
+        });
+
+        return queueToken;
+      },
+    );
+
+    return mapTokenToResponse(result);
+  }
+
+  /**
+   * Gets the next token sequence number within a transaction
+   *
+   * @param tx - Prisma transaction client
+   * @param tenantId - Tenant identifier for isolation
+   * @param queueDate - Start of today (midnight UTC)
+   * @param isEmergency - Whether to query emergency or OPD queue type
+   * @returns Next sequence number for the queue type
+   */
+  private static async getNextWalkInSequence(
+    tx: Record<string, { count: Function }>,
+    tenantId: string,
+    queueDate: Date,
+    isEmergency: boolean,
+  ): Promise<number> {
+    const queueType = isEmergency ? "emergency" : "opd";
+    const endOfDay = new Date(queueDate);
+    endOfDay.setUTCHours(23, 59, 59, 999);
+
+    const count = await tx.queueToken.count({
+      where: {
+        tenantId,
+        queueType,
+        queueDate: { gte: queueDate, lte: endOfDay },
+      },
+    });
+
+    return count + 1;
+  }
 
   /**
    * Resolves average consultation duration for the filtered provider or globally

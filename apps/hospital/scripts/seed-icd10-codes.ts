@@ -118,7 +118,7 @@ function logSeedSummary(data: Icd10SeedEntry[]): void {
   console.log(`${LOG_PREFIX}    Common codes (isCommon=true): ${commonCount}`);
   console.log(`${LOG_PREFIX}    Chapters covered: ${chapterCounts.size}`);
 
-  for (const [chapter, count] of chapterCounts) {
+  for (const [chapter, count] of Array.from(chapterCounts.entries())) {
     console.log(`${LOG_PREFIX}    - ${chapter}: ${count} codes`);
   }
 }

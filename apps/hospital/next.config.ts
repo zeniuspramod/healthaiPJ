@@ -41,11 +41,6 @@ const nextConfig: NextConfig = {
     "@healthai/proxy",
   ],
 
-  // Enable instrumentation hook for database initialization
-  experimental: {
-    instrumentationHook: true,
-  },
-
   async headers() {
     return securityHeaders;
   },

@@ -357,3 +357,20 @@ export {
 // DO NOT export StaffProvisioningService here!
 // Import it directly in API routes:
 // import { StaffProvisioningService } from '@/services/staff-provisioning/staff-provisioning.service'
+
+// OPD Management domain (namespaced re-exports — client-safe only)
+// Each OPD sub-domain is exported as a namespace to avoid naming collisions.
+// Repositories and services must be imported directly in API routes:
+// import { QueueService } from '@/services/opd/queue/queue.service'
+// import { AnalyticsService } from '@/services/opd/analytics/analytics.service'
+export {
+  OpdQueue,
+  OpdVitals,
+  OpdConsultation,
+  OpdPrescription,
+  OpdScheduling,
+  OpdOrders,
+  OpdFollowUp,
+  OpdReferral,
+  OpdAnalytics,
+} from "./opd";

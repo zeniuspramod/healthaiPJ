@@ -4,7 +4,7 @@
  *
  * Custom hooks for OPD queue data fetching and mutations with SWR.
  * Provides real-time queue polling (5s interval), call-next mutation,
- * and token status update mutation.
+ * token status update mutation, and walk-in registration.
  *
  * @module useOpdQueue
  */
@@ -17,6 +17,7 @@ import type {
   CallNextRequest,
   UpdateTokenStatus,
   QueryQueue,
+  RegisterWalkIn,
 } from "@/services/opd/queue";
 
 // =============================================================================
@@ -212,6 +213,47 @@ export function useUpdateTokenStatus(
     (url: string, { arg }: { arg: UpdateTokenStatus }) =>
       mutationFetcher<QueueTokenResponse, UpdateTokenStatus>(url, {
         arg: { method: "PUT", body: arg },
+      }),
+  );
+}
+
+// =============================================================================
+// WALK-IN REGISTRATION
+// =============================================================================
+
+/** Walk-in registration API endpoint */
+const WALKIN_API_URL = "/api/v1/opd/queue/walkin";
+
+/**
+ * Registers a walk-in patient via POST mutation
+ *
+ * Creates an Appointment (bookingSource="walk_in", status=CHECKED_IN)
+ * and a QueueToken with triage-based priority. Returns the created
+ * token with position and priority information.
+ *
+ * @returns SWR mutation hook for walk-in registration
+ *
+ * @example
+ * ```typescript
+ * const { trigger, isMutating } = useRegisterWalkIn()
+ * const token = await trigger({
+ *   patientId: 'pat_123',
+ *   providerId: 'doc_456',
+ *   consultationType: 'opd',
+ *   isEmergency: false,
+ *   isSeniorCitizen: true,
+ * })
+ * console.log(token.displayToken, token.priority)
+ * ```
+ */
+export function useRegisterWalkIn(): ReturnType<
+  typeof useSWRMutation<QueueTokenResponse, Error, string, RegisterWalkIn>
+> {
+  return useSWRMutation(
+    WALKIN_API_URL,
+    (url: string, { arg }: { arg: RegisterWalkIn }) =>
+      mutationFetcher<QueueTokenResponse, RegisterWalkIn>(url, {
+        arg: { method: "POST", body: arg },
       }),
   );
 }

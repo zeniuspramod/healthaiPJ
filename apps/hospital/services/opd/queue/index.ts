@@ -9,6 +9,7 @@
 
 // Contract (client-safe)
 export * from "./queue.contract";
+export * from "./walkin.contract";
 
 // Errors (client-safe)
 export * from "./queue.errors";
