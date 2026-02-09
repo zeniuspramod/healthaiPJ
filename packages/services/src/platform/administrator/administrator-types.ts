@@ -8,6 +8,7 @@ import {
   ApplicationTypes,
   DiagnosticTypes,
   DentalTypes,
+  HospitalTypes,
 } from "@healthai/database";
 
 /**
@@ -16,7 +17,8 @@ import {
 export type Administrator =
   | ApplicationTypes.User
   | DiagnosticTypes.User
-  | DentalTypes.User;
+  | DentalTypes.User
+  | HospitalTypes.User;
 
 // Service input types
 export interface CreateAdminData {

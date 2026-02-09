@@ -1,0 +1,1038 @@
+// Inpatient (IPD) Management Models
+// This file contains Ward, Bed, Admission, AttendantPass, and DischargeSummary models
+// for the India Hospital Schema with India-specific features
+
+// ============================================================================
+// WARD MODEL
+// ============================================================================
+
+model Ward {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Ward Information
+  wardName   String // e.g., "General Ward A", "ICU", "Private Ward 1"
+  wardCode   String // Unique code for the ward (e.g., "GW-A", "ICU-1")
+  wardNumber String? // Optional ward number
+
+  // Ward Type
+  wardType     String       @default("general") // general, icu, nicu, picu, emergency, isolation, maternity, pediatric, surgical, medical
+  roomCategory RoomCategory @default(GENERAL) // GENERAL, SEMI_PRIVATE, PRIVATE, DELUXE, SUPER_DELUXE, ICU, NICU, PICU
+
+  // Location
+  floor    String? // Floor number or name
+  building String? // Building name or number
+  wing     String? // Wing or section (e.g., "East Wing", "North Block")
+
+  // Capacity
+  totalBeds     Int @default(0) // Total number of beds in the ward
+  occupiedBeds  Int @default(0) // Currently occupied beds
+  availableBeds Int @default(0) // Available beds (calculated: totalBeds - occupiedBeds)
+
+  // Ward Features
+  hasOxygen       Boolean @default(false) // Oxygen supply available
+  hasVentilator   Boolean @default(false) // Ventilator available
+  hasMonitoring   Boolean @default(false) // Patient monitoring equipment
+  hasAC           Boolean @default(false) // Air conditioning
+  hasTV           Boolean @default(false) // TV available
+  hasWifi         Boolean @default(false) // WiFi available
+  hasAttachedBath Boolean @default(false) // Attached bathroom
+
+  // Staffing
+  nurseStationId String? // Reference to nurse station
+  headNurseId    String? // Staff member ID of head nurse
+
+  // Pricing
+  basePricePerDay Float? // Base price per day for this ward category
+
+  // Government Scheme Support (India-specific)
+  isGovernmentSchemeWard Boolean @default(false) // Designated for government scheme patients
+  allowedSchemes         String? // Comma-separated list of allowed schemes (cghs, echs, esic, pmjay, state_scheme)
+  schemeSpecificRules    Json? // JSON object with scheme-specific rules and restrictions
+
+  // Patient Type Restrictions
+  allowedPatientTypes String? // Comma-separated list (general, insurance, corporate, government, vip)
+  isVIPWard           Boolean @default(false) // VIP ward
+  isCorporateWard     Boolean @default(false) // Corporate-only ward
+
+  // Status
+  status    RecordStatus @default(ACTIVE)
+  isActive  Boolean      @default(true)
+  isBlocked Boolean      @default(false) // Temporarily blocked (maintenance, cleaning, etc.)
+
+  // Notes
+  description String? @db.Text
+  notes       String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  beds          Bed[]
+  transfersFrom WardTransfer[] @relation("TransferFromWard")
+  transfersTo   WardTransfer[] @relation("TransferToWard")
+
+  @@unique([tenantId, wardCode])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, wardType])
+  @@index([tenantId, roomCategory])
+  @@index([tenantId, isActive])
+  @@index([wardCode])
+  @@map("wards")
+}
+
+// ============================================================================
+// BED MODEL
+// ============================================================================
+
+model Bed {
+  id       String @id @default(cuid())
+  tenantId String
+  wardId   String
+
+  // Bed Information
+  bedNumber String // Bed number within the ward (e.g., "1", "A1", "101")
+  bedCode   String // Unique code for the bed (e.g., "GW-A-01", "ICU-1-B5")
+  bedName   String? // Optional display name
+
+  // Bed Type
+  bedType      String       @default("standard") // standard, icu, nicu, picu, isolation, oxygen, ventilator
+  roomCategory RoomCategory @default(GENERAL) // GENERAL, SEMI_PRIVATE, PRIVATE, DELUXE, SUPER_DELUXE, ICU, NICU, PICU
+
+  // Bed Features
+  hasOxygen       Boolean @default(false) // Oxygen supply available
+  hasVentilator   Boolean @default(false) // Ventilator available
+  hasMonitoring   Boolean @default(false) // Patient monitoring equipment
+  hasAC           Boolean @default(false) // Air conditioning
+  hasTV           Boolean @default(false) // TV available
+  hasAttachedBath Boolean @default(false) // Attached bathroom
+  hasAttendantBed Boolean @default(false) // Attendant bed available
+
+  // Location Details
+  roomNumber String? // Room number if applicable
+  floor      String? // Floor number or name
+  building   String? // Building name or number
+  wing       String? // Wing or section
+
+  // Occupancy
+  isOccupied       Boolean   @default(false)
+  currentPatientId String? // Current patient occupying the bed
+  occupiedSince    DateTime? // When the bed was occupied
+  occupiedBy       String? // Admission ID
+
+  // Pricing
+  basePricePerDay Float? // Base price per day for this bed
+
+  // Status
+  status          RecordStatus @default(ACTIVE)
+  isActive        Boolean      @default(true)
+  isBlocked       Boolean      @default(false) // Temporarily blocked (maintenance, cleaning, etc.)
+  blockReason     String? // Reason for blocking
+  blockedFrom     DateTime? // Block start date
+  blockedUntil    DateTime? // Block end date
+  isUnderCleaning Boolean      @default(false) // Currently being cleaned
+  isUnderRepair   Boolean      @default(false) // Currently under repair
+
+  // Maintenance
+  lastCleanedAt     DateTime?
+  lastMaintenanceAt DateTime?
+  nextMaintenanceAt DateTime?
+
+  // Notes
+  description String? @db.Text
+  notes       String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  ward       Ward        @relation(fields: [wardId], references: [id], onDelete: Cascade)
+  admissions Admission[]
+
+  @@unique([tenantId, bedCode])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, wardId])
+  @@index([tenantId, isOccupied])
+  @@index([tenantId, isActive])
+  @@index([tenantId, roomCategory])
+  @@index([wardId])
+  @@index([bedCode])
+  @@index([currentPatientId])
+  @@map("beds")
+}
+
+// ============================================================================
+// ADMISSION MODEL
+// ============================================================================
+
+model Admission {
+  id        String  @id @default(cuid())
+  tenantId  String
+  patientId String
+  bedId     String?
+  wardId    String?
+
+  // Admission Information
+  admissionNumber String   @unique // Unique admission number (e.g., "IPD-2026-00123")
+  admissionDate   DateTime @default(now())
+  admissionTime   String? // Time of admission (HH:MM format)
+
+  // Admission Type
+  admissionType String @default("planned") // planned, emergency, transfer, readmission
+  admissionMode String @default("walk_in") // walk_in, ambulance, referral, transfer
+
+  // Care Location (India-specific: Home Hospital support)
+  careLocation   String  @default("in_hospital") // in_hospital, home_hospital, hybrid
+  isHomeHospital Boolean @default(false) // True if this is a home hospital admission
+
+  // Admission Details
+  chiefComplaint       String  @db.Text // Primary reason for admission
+  provisionalDiagnosis String? @db.Text // Initial diagnosis
+  admittingDoctorId    String // Doctor who admitted the patient
+  consultingDoctorId   String? // Primary consulting doctor
+
+  // Department
+  departmentId   String? // Department handling the admission
+  departmentName String? // Department name (denormalized for quick access)
+
+  // Room Category and Pricing
+  roomCategory    RoomCategory? // GENERAL, SEMI_PRIVATE, PRIVATE, DELUXE, SUPER_DELUXE, ICU, NICU, PICU (null for home hospital)
+  basePricePerDay Float? // Base price per day for the room category (or home hospital package)
+
+  // Admission Status
+  status AdmissionStatus @default(ADMITTED) // ADMITTED, DISCHARGED, TRANSFERRED, ABSCONDED, DECEASED
+
+  // Discharge Information
+  dischargeDate     DateTime?
+  dischargeTime     String? // Time of discharge (HH:MM format)
+  dischargeType     String? // normal, against_medical_advice, absconded, death, transfer, lama (left against medical advice)
+  dischargeDoctorId String? // Doctor who discharged the patient
+  finalDiagnosis    String?   @db.Text // Final diagnosis at discharge
+  dischargeNotes    String?   @db.Text // Discharge notes and instructions
+
+  // Length of Stay
+  lengthOfStay Int? // Number of days (calculated: dischargeDate - admissionDate)
+
+  // Transfer Information
+  transferredFrom String? // Previous hospital/ward if transferred
+  transferredTo   String? // Next hospital/ward if transferred
+  transferReason  String?   @db.Text
+  transferDate    DateTime?
+  transferCount   Int       @default(0) // Number of times transferred during this admission
+
+  // Insurance and Payment
+  paymentMode        String  @default("self") // self, insurance, corporate, government_scheme, tpa
+  insurancePolicyId  String? // Reference to insurance policy
+  tpaProviderId      String? // Reference to TPA provider
+  corporateId        String? // Reference to corporate account
+  governmentSchemeId String? // Reference to government scheme
+
+  // Pre-authorization (for insurance/TPA)
+  preAuthRequired Boolean   @default(false)
+  preAuthNumber   String?
+  preAuthAmount   Float?
+  preAuthDate     DateTime?
+  preAuthExpiry   DateTime?
+
+  // Estimated Costs
+  estimatedCost Float? // Estimated total cost
+  advanceAmount Float? // Advance amount paid
+  totalBilled   Float  @default(0) // Total amount billed
+  totalPaid     Float  @default(0) // Total amount paid
+  balanceAmount Float  @default(0) // Balance amount (totalBilled - totalPaid)
+
+  // Medical Information
+  allergies          String? @db.Text // Patient allergies at admission
+  chronicConditions  String? @db.Text // Chronic conditions
+  currentMedications String? @db.Text // Current medications
+
+  // Attendant Information
+  allowAttendant      Boolean @default(true) // Allow attendant
+  maxAttendants       Int     @default(1) // Maximum number of attendants allowed
+  currentAttendants   Int     @default(0) // Current number of attendants
+  attendantPassIssued Boolean @default(false) // Attendant pass issued
+
+  // Special Requirements
+  requiresIsolation  Boolean @default(false) // Isolation required
+  isolationReason    String? // Reason for isolation
+  requiresOxygen     Boolean @default(false) // Oxygen required
+  requiresVentilator Boolean @default(false) // Ventilator required
+  requiresMonitoring Boolean @default(false) // Continuous monitoring required
+  isDNR              Boolean @default(false) // Do Not Resuscitate order
+  isHighRisk         Boolean @default(false) // High-risk patient
+
+  // Consent
+  consentObtained Boolean   @default(false)
+  consentDate     DateTime?
+  consentBy       String? // Person who gave consent (patient/guardian)
+
+  // Notes and Instructions
+  admissionNotes      String? @db.Text
+  specialInstructions String? @db.Text
+  dietInstructions    String? @db.Text
+  nursingInstructions String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the admission
+  updatedBy String? // User ID who last updated the admission
+
+  // Relations
+  bed              Bed?              @relation(fields: [bedId], references: [id], onDelete: SetNull)
+  attendantPasses  AttendantPass[]
+  dischargeSummary DischargeSummary?
+  wardTransfers    WardTransfer[] // Track all ward transfers during admission
+  homeHospitalCare HomeHospitalCare? // Home hospital details if applicable
+
+  @@unique([tenantId, admissionNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, patientId])
+  @@index([tenantId, admissionDate])
+  @@index([tenantId, dischargeDate])
+  @@index([patientId])
+  @@index([bedId])
+  @@index([wardId])
+  @@index([admissionNumber])
+  @@index([admittingDoctorId])
+  @@index([status])
+  @@index([admissionDate])
+  @@map("admissions")
+}
+
+// ============================================================================
+// ATTENDANT PASS MODEL
+// ============================================================================
+
+model AttendantPass {
+  id          String @id @default(cuid())
+  tenantId    String
+  admissionId String
+  patientId   String
+
+  // Pass Information
+  passNumber String   @unique // Unique pass number (e.g., "ATT-2026-00123")
+  issueDate  DateTime @default(now())
+  validFrom  DateTime @default(now())
+  validUntil DateTime // Pass expiry date
+
+  // Attendant Information
+  attendantName         String
+  attendantRelationship String // father, mother, spouse, child, sibling, friend, caretaker, other
+  attendantAge          Int?
+  attendantGender       Gender?
+
+  // Contact Information
+  attendantPhone          String
+  attendantAlternatePhone String?
+  attendantEmail          String?
+  attendantWhatsapp       String?
+
+  // Identification
+  attendantIdType   String? // aadhaar, pan, driving_license, passport, voter_id, other
+  attendantIdNumber String?
+
+  // Address
+  attendantAddress String?
+  attendantCity    String?
+  attendantState   String?
+  attendantPincode String?
+
+  // Photo
+  attendantPhotoUrl String? // URL to attendant photo (required for security)
+
+  // Pass Details
+  passType     String  @default("general") // general, special, 24x7, restricted
+  accessLevel  String  @default("ward") // ward, floor, building, hospital
+  allowedAreas String? // Comma-separated list of allowed areas
+  restrictions String? @db.Text // Any restrictions on the pass
+
+  // Timing
+  allowedFrom String? // Allowed time from (HH:MM format)
+  allowedTo   String? // Allowed time to (HH:MM format)
+  is24x7      Boolean @default(false) // 24x7 access allowed
+
+  // Status
+  status AttendantPassStatus @default(ACTIVE) // ACTIVE, EXPIRED, REVOKED, SUSPENDED
+
+  // Revocation
+  revokedAt     DateTime?
+  revokedBy     String? // User ID who revoked the pass
+  revokedReason String?   @db.Text
+
+  // Suspension
+  suspendedAt     DateTime?
+  suspendedBy     String? // User ID who suspended the pass
+  suspendedReason String?   @db.Text
+  suspendedUntil  DateTime?
+
+  // Security
+  qrCode       String? // QR code for quick scanning
+  barcode      String? // Barcode for scanning
+  securityNote String? @db.Text // Security notes or alerts
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified the attendant
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // Check-in/Check-out Tracking
+  lastCheckIn  DateTime?
+  lastCheckOut DateTime?
+  checkInCount Int       @default(0) // Total number of check-ins
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  issuedBy  String? // User ID who issued the pass
+
+  // Relations
+  admission Admission @relation(fields: [admissionId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, passNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, admissionId])
+  @@index([tenantId, patientId])
+  @@index([admissionId])
+  @@index([patientId])
+  @@index([passNumber])
+  @@index([status])
+  @@index([validFrom, validUntil])
+  @@index([attendantPhone])
+  @@map("attendant_passes")
+}
+
+// ============================================================================
+// DISCHARGE SUMMARY MODEL
+// ============================================================================
+
+model DischargeSummary {
+  id          String @id @default(cuid())
+  tenantId    String
+  admissionId String @unique
+  patientId   String
+
+  // Summary Information
+  summaryNumber String   @unique // Unique summary number (e.g., "DS-2026-00123")
+  summaryDate   DateTime @default(now())
+  preparedBy    String // Doctor ID who prepared the summary
+
+  // Admission Details
+  admissionDate   DateTime
+  dischargeDate   DateTime
+  lengthOfStay    Int // Number of days
+  admissionReason String       @db.Text
+  roomCategory    RoomCategory
+
+  // Diagnosis
+  provisionalDiagnosis String  @db.Text // Initial diagnosis
+  finalDiagnosis       String  @db.Text // Final diagnosis at discharge
+  icdCodes             String? // ICD-10 codes (comma-separated)
+  comorbidities        String? @db.Text // Other conditions
+
+  // Clinical Summary
+  historyOfPresentIllness String  @db.Text // History of present illness
+  pastMedicalHistory      String? @db.Text // Past medical history
+  familyHistory           String? @db.Text // Family history
+  personalHistory         String? @db.Text // Personal history (smoking, alcohol, etc.)
+
+  // Examination Findings
+  physicalExamination String? @db.Text // Physical examination findings
+  systemicExamination String? @db.Text // Systemic examination findings
+
+  // Investigations
+  laboratoryInvestigations String? @db.Text // Lab test results
+  radiologyInvestigations  String? @db.Text // Radiology findings (X-ray, CT, MRI, etc.)
+  otherInvestigations      String? @db.Text // Other investigations
+
+  // Treatment Given
+  treatmentGiven      String  @db.Text // Treatment provided during admission
+  proceduresPerformed String? @db.Text // Surgical/medical procedures performed
+  medicationsGiven    String? @db.Text // Medications administered
+
+  // Discharge Details
+  dischargeType        String  @default("normal") // normal, against_medical_advice, absconded, death, transfer, lama
+  conditionAtDischarge String  @db.Text // Patient's condition at discharge
+  dischargeAdvice      String  @db.Text // Discharge advice and instructions
+  dietAdvice           String? @db.Text // Diet instructions
+  activityRestrictions String? @db.Text // Activity restrictions
+
+  // Discharge Medications
+  dischargeMedications String? @db.Text // Medications to continue at home
+
+  // Follow-up
+  followUpRequired Boolean   @default(true)
+  followUpDate     DateTime?
+  followUpWith     String? // Doctor name or department
+  followUpNotes    String?   @db.Text
+
+  // Referrals
+  referralRequired Boolean @default(false)
+  referredTo       String? // Hospital/doctor name
+  referralReason   String? @db.Text
+
+  // Multi-lingual Support (India-specific)
+  primaryLanguage   String    @default("en") // en, hi, ta, te, bn, mr, gu, kn, ml, pa, etc.
+  translatedSummary String?   @db.Text // Summary in patient's preferred language
+  translationDate   DateTime?
+  translatedBy      String? // User ID who translated
+
+  // Additional Translations
+  translations Json? // JSON object with translations in multiple languages
+  // Example: { "hi": "...", "ta": "...", "te": "..." }
+
+  // Documents
+  attachments Json? // Array of document URLs (reports, images, etc.)
+
+  // Billing Summary
+  totalBilled   Float @default(0)
+  totalPaid     Float @default(0)
+  balanceAmount Float @default(0)
+
+  // Signatures
+  doctorSignature  String? // Digital signature or URL to signature image
+  patientSignature String? // Patient/guardian signature
+  witnessSignature String? // Witness signature
+  witnessName      String?
+  witnessRelation  String?
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // Senior doctor ID who verified
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // Status
+  status    RecordStatus @default(ACTIVE)
+  isDraft   Boolean      @default(true) // Draft until finalized
+  isShared  Boolean      @default(false) // Shared with patient
+  sharedAt  DateTime?
+  sharedVia String? // email, whatsapp, app, printed
+
+  // Notes
+  additionalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  admission Admission @relation(fields: [admissionId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, summaryNumber])
+  @@index([tenantId])
+  @@index([tenantId, admissionId])
+  @@index([tenantId, patientId])
+  @@index([admissionId])
+  @@index([patientId])
+  @@index([summaryNumber])
+  @@index([summaryDate])
+  @@index([preparedBy])
+  @@map("discharge_summaries")
+}
+
+// ============================================================================
+// WARD TRANSFER MODEL
+// ============================================================================
+
+model WardTransfer {
+  id          String @id @default(cuid())
+  tenantId    String
+  admissionId String
+  patientId   String
+
+  // Transfer Information
+  transferNumber String   @unique // Unique transfer number (e.g., "WT-2026-00123")
+  transferDate   DateTime @default(now())
+  transferTime   String? // Time of transfer (HH:MM format)
+
+  // From Ward/Bed
+  fromWardId       String
+  fromBedId        String?
+  fromWardName     String? // Denormalized for quick access
+  fromBedNumber    String? // Denormalized for quick access
+  fromRoomCategory RoomCategory
+
+  // To Ward/Bed
+  toWardId       String
+  toBedId        String?
+  toWardName     String? // Denormalized for quick access
+  toBedNumber    String? // Denormalized for quick access
+  toRoomCategory RoomCategory
+
+  // Transfer Details
+  transferType   String @default("internal") // internal (ward-to-ward), upgrade, downgrade, emergency, isolation
+  transferReason String @db.Text // Reason for transfer
+  urgency        String @default("routine") // routine, urgent, emergency
+
+  // Medical Justification
+  medicalReason       String? @db.Text // Medical reason for transfer
+  clinicalIndication  String? @db.Text // Clinical indication
+  requiresSpecialCare Boolean @default(false) // Requires special care in new ward
+
+  // Approval
+  requestedBy     String // Staff member ID who requested the transfer
+  approvedBy      String? // Staff member ID who approved the transfer
+  approvedAt      DateTime?
+  rejectedBy      String? // Staff member ID who rejected the transfer
+  rejectedAt      DateTime?
+  rejectionReason String?   @db.Text
+
+  // Transfer Status
+  status String @default("pending") // pending, approved, rejected, in_progress, completed, cancelled
+
+  // Execution
+  executedBy  String? // Staff member ID who executed the transfer
+  executedAt  DateTime?
+  completedAt DateTime?
+
+  // Patient Condition
+  patientConditionBefore String? @db.Text // Patient condition before transfer
+  patientConditionAfter  String? @db.Text // Patient condition after transfer
+  vitalsBeforeTransfer   Json? // Vitals before transfer
+  vitalsAfterTransfer    Json? // Vitals after transfer
+
+  // Equipment and Support
+  equipmentMoved     String? @db.Text // Equipment moved with patient
+  oxygenRequired     Boolean @default(false)
+  ventilatorRequired Boolean @default(false)
+  monitoringRequired Boolean @default(false)
+  ambulanceUsed      Boolean @default(false) // If ambulance used for transfer
+
+  // Attendant Information
+  attendantTransferred Boolean @default(true) // Attendant moved with patient
+  attendantPassUpdated Boolean @default(false) // Attendant pass updated for new ward
+
+  // Pricing Impact
+  oldPricePerDay  Float? // Price per day in old ward
+  newPricePerDay  Float? // Price per day in new ward
+  priceDifference Float? // Difference in pricing
+
+  // Handover
+  handoverNotes     String? @db.Text // Handover notes from old ward
+  receivingNotes    String? @db.Text // Receiving notes from new ward
+  handoverBy        String? // Staff member ID who handed over
+  receivedBy        String? // Staff member ID who received
+  handoverChecklist Json? // Checklist items for handover
+
+  // Documents
+  transferDocuments Json? // Array of document URLs
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  admission Admission @relation(fields: [admissionId], references: [id], onDelete: Cascade)
+  fromWard  Ward      @relation("TransferFromWard", fields: [fromWardId], references: [id])
+  toWard    Ward      @relation("TransferToWard", fields: [toWardId], references: [id])
+
+  @@unique([tenantId, transferNumber])
+  @@index([tenantId])
+  @@index([tenantId, admissionId])
+  @@index([tenantId, patientId])
+  @@index([tenantId, status])
+  @@index([tenantId, transferDate])
+  @@index([admissionId])
+  @@index([patientId])
+  @@index([fromWardId])
+  @@index([toWardId])
+  @@index([transferNumber])
+  @@index([status])
+  @@index([transferDate])
+  @@map("ward_transfers")
+}
+
+// ============================================================================
+// HOME HOSPITAL CARE MODEL
+// ============================================================================
+
+model HomeHospitalCare {
+  id          String @id @default(cuid())
+  tenantId    String
+  admissionId String @unique
+  patientId   String
+
+  // Home Hospital Information
+  careNumber String    @unique // Unique home hospital care number (e.g., "HH-2026-00123")
+  startDate  DateTime  @default(now())
+  endDate    DateTime?
+
+  // Patient Home Address (Care Location)
+  homeAddress     String
+  homeCity        String
+  homeState       String
+  homePincode     String
+  homeCountry     String  @default("India")
+  homeLatitude    Float? // GPS coordinates for navigation
+  homeLongitude   Float?
+  homeAccessNotes String? @db.Text // Access instructions (gate code, parking, floor, etc.)
+
+  // Home Environment Assessment
+  homeEnvironmentSuitable Boolean   @default(false) // Home environment assessed and suitable
+  assessmentDate          DateTime?
+  assessedBy              String? // Staff member ID who assessed
+  assessmentNotes         String?   @db.Text
+  assessmentChecklist     Json? // JSON checklist of home readiness
+
+  // Home Setup Requirements
+  requiresOxygen      Boolean @default(false)
+  oxygenConcentrator  Boolean @default(false)
+  requiresVentilator  Boolean @default(false)
+  requiresMonitoring  Boolean @default(false)
+  requiresIVStand     Boolean @default(false)
+  requiresHospitalBed Boolean @default(false)
+  requiresWheelchair  Boolean @default(false)
+  requiresWalker      Boolean @default(false)
+  requiresCommode     Boolean @default(false)
+  otherEquipment      String? @db.Text // Other equipment needed
+
+  // Equipment Provided
+  equipmentProvided     Json? // JSON array of equipment provided with serial numbers
+  equipmentDeliveryDate DateTime?
+  equipmentDeliveredBy  String? // Staff member ID
+  equipmentReturnDate   DateTime?
+  equipmentCondition    String? // good, damaged, lost
+
+  // Care Package
+  carePackageType    String  @default("basic") // basic, intermediate, advanced, icu_level
+  carePackageName    String? // Package name (e.g., "Post-Surgery Care", "Elderly Care")
+  packagePricePerDay Float? // Daily package price
+  packageIncludes    String? @db.Text // What's included in the package
+
+  // Care Team
+  primaryDoctorId    String // Primary doctor overseeing home care
+  primaryNurseId     String? // Primary nurse assigned
+  backupDoctorId     String? // Backup doctor
+  backupNurseId      String? // Backup nurse
+  physiotherapistId  String? // Physiotherapist if needed
+  careCoordinatorId  String? // Care coordinator managing the case
+  emergencyContactId String? // Emergency contact person
+
+  // Visit Schedule
+  doctorVisitFrequency String    @default("daily") // daily, alternate_days, twice_weekly, weekly, as_needed
+  nurseVisitFrequency  String    @default("daily") // daily, twice_daily, thrice_daily, as_needed
+  nextDoctorVisit      DateTime?
+  nextNurseVisit       DateTime?
+  totalVisitsPlanned   Int       @default(0)
+  totalVisitsCompleted Int       @default(0)
+
+  // Medical Services at Home
+  ivTherapy              Boolean @default(false)
+  woundCare              Boolean @default(false)
+  catheterCare           Boolean @default(false)
+  physiotherapy          Boolean @default(false)
+  respiratoryCare        Boolean @default(false)
+  palliativeCare         Boolean @default(false)
+  postSurgicalCare       Boolean @default(false)
+  chronicDiseaseMgmt     Boolean @default(false)
+  elderCare              Boolean @default(false)
+  maternityPostnatalCare Boolean @default(false)
+
+  // Diagnostic Services at Home
+  labTestsAtHome     Boolean @default(false)
+  xrayAtHome         Boolean @default(false)
+  ecgAtHome          Boolean @default(false)
+  ultrasoundAtHome   Boolean @default(false)
+  diagnosticServices String? @db.Text // List of diagnostic services provided
+
+  // Medication Management
+  medicationDelivery     Boolean @default(false) // Hospital delivers medications
+  medicationSchedule     Json? // JSON with medication schedule
+  medicationAdministered Boolean @default(false) // Nurse administers medications
+
+  // Caregiver at Home
+  hasHomeCaregiver      Boolean   @default(false) // Family member or hired caregiver
+  caregiverName         String?
+  caregiverRelationship String? // family, hired, volunteer
+  caregiverPhone        String?
+  caregiverTrained      Boolean   @default(false) // Trained by hospital staff
+  caregiverTrainingDate DateTime?
+  caregiverInstructions String?   @db.Text
+
+  // Emergency Protocol
+  emergencyProtocol       String  @db.Text // What to do in emergency
+  nearestHospital         String? // Nearest hospital for emergency
+  nearestHospitalDistance Float? // Distance in km
+  ambulanceOnStandby      Boolean @default(false)
+  ambulanceProvider       String? // Ambulance service provider
+
+  // Communication
+  videoConsultEnabled     Boolean @default(false) // Video consultation available
+  remoteMonitoringEnabled Boolean @default(false) // Remote monitoring devices
+  dailyCheckInRequired    Boolean @default(true) // Daily check-in call required
+  checkInTime             String? // Preferred check-in time (HH:MM)
+
+  // Monitoring and Vitals
+  vitalMonitoringFrequency String @default("daily") // daily, twice_daily, continuous
+  remoteVitalDevices       Json? // JSON array of remote monitoring devices
+  alertThresholds          Json? // JSON with vital sign alert thresholds
+
+  // Infection Control
+  infectionControlProtocol String? @db.Text
+  ppeRequired              Boolean @default(true)
+  isolationRequired        Boolean @default(false)
+  isolationReason          String?
+
+  // Family Education
+  familyEducationProvided Boolean   @default(false)
+  educationDate           DateTime?
+  educationBy             String? // Staff member ID
+  educationTopics         String?   @db.Text
+  familyCompetencyChecked Boolean   @default(false)
+
+  // Transition Planning
+  transitionToHospital Boolean   @default(false) // Plan to transition back to hospital
+  transitionDate       DateTime?
+  transitionReason     String?   @db.Text
+  transitionPlan       String?   @db.Text
+
+  // Quality and Safety
+  safetyIncidents     Int    @default(0) // Number of safety incidents
+  qualityScore        Float? // Quality score (0-100)
+  patientSatisfaction Float? // Patient satisfaction score (0-10)
+  familySatisfaction  Float? // Family satisfaction score (0-10)
+
+  // Billing and Insurance
+  insuranceApproved       Boolean @default(false) // Insurance approved for home hospital
+  insuranceApprovalNumber String?
+  dailyBillingAmount      Float   @default(0)
+  totalBilled             Float   @default(0)
+  totalPaid               Float   @default(0)
+  balanceAmount           Float   @default(0)
+
+  // Status
+  status      String    @default("active") // active, paused, completed, terminated, transitioned_to_hospital
+  pausedAt    DateTime?
+  pauseReason String?   @db.Text
+  resumedAt   DateTime?
+
+  // Completion
+  completedAt     DateTime?
+  completionNotes String?   @db.Text
+  outcomeStatus   String? // recovered, improved, stable, deteriorated, deceased, transferred
+
+  // Notes
+  careNotes        String? @db.Text
+  specialNotes     String? @db.Text
+  coordinatorNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the home hospital care
+  updatedBy String? // User ID who last updated
+
+  // Relations
+  admission  Admission   @relation(fields: [admissionId], references: [id], onDelete: Cascade)
+  homeVisits HomeVisit[]
+
+  @@unique([tenantId, careNumber])
+  @@index([tenantId])
+  @@index([tenantId, admissionId])
+  @@index([tenantId, patientId])
+  @@index([tenantId, status])
+  @@index([tenantId, startDate])
+  @@index([admissionId])
+  @@index([patientId])
+  @@index([careNumber])
+  @@index([status])
+  @@index([primaryDoctorId])
+  @@index([primaryNurseId])
+  @@index([nextDoctorVisit])
+  @@index([nextNurseVisit])
+  @@map("home_hospital_care")
+}
+
+// ============================================================================
+// HOME VISIT MODEL
+// ============================================================================
+
+model HomeVisit {
+  id                 String @id @default(cuid())
+  tenantId           String
+  homeHospitalCareId String
+  admissionId        String
+  patientId          String
+
+  // Visit Information
+  visitNumber String   @unique // Unique visit number (e.g., "HV-2026-00123")
+  visitDate   DateTime @default(now())
+  visitTime   String? // Scheduled visit time (HH:MM format)
+
+  // Visit Type
+  visitType    String  @default("routine") // routine, emergency, follow_up, assessment, equipment_delivery, equipment_pickup
+  visitPurpose String  @db.Text // Purpose of the visit
+  isEmergency  Boolean @default(false)
+  urgency      String  @default("routine") // routine, urgent, emergency
+
+  // Scheduled Visit
+  scheduledDate DateTime?
+  scheduledTime String? // HH:MM format
+  scheduledBy   String? // Staff member ID who scheduled
+
+  // Visit Team
+  primaryVisitorId   String // Doctor/Nurse ID (primary person visiting)
+  primaryVisitorType String // doctor, nurse, physiotherapist, technician, care_coordinator
+  accompaniedBy      String? // Other staff members (comma-separated IDs)
+  teamSize           Int     @default(1)
+
+  // Visit Status
+  status String @default("scheduled") // scheduled, confirmed, in_transit, arrived, in_progress, completed, cancelled, no_show
+
+  // Travel and Logistics
+  departureTime     String? // Time left hospital/clinic (HH:MM)
+  arrivalTime       String? // Time arrived at patient's home (HH:MM)
+  departureFromHome String? // Time left patient's home (HH:MM)
+  returnTime        String? // Time returned to hospital/clinic (HH:MM)
+  travelDistance    Float? // Distance in km
+  travelMode        String? // car, bike, ambulance, public_transport
+  vehicleNumber     String? // Vehicle registration number
+  driverName        String?
+  driverPhone       String?
+  parkingNotes      String? @db.Text
+
+  // Visit Duration
+  plannedDuration Int? // Planned duration in minutes
+  actualDuration  Int? // Actual duration in minutes
+
+  // Clinical Assessment
+  chiefComplaint      String? @db.Text
+  patientCondition    String? @db.Text // Patient's condition during visit
+  vitalSigns          Json? // JSON with vital signs (BP, pulse, temp, SpO2, etc.)
+  physicalExamination String? @db.Text
+  systemicExamination String? @db.Text
+  painScore           Int? // Pain score (0-10)
+  mobilityStatus      String? // ambulatory, wheelchair, bedridden
+  mentalStatus        String? // alert, confused, drowsy, unconscious
+  nutritionStatus     String? // good, fair, poor
+  hydrationStatus     String? // good, fair, poor, dehydrated
+
+  // Procedures Performed
+  proceduresPerformed String? @db.Text // List of procedures
+  woundCareProvided   Boolean @default(false)
+  ivTherapyGiven      Boolean @default(false)
+  catheterCare        Boolean @default(false)
+  physiotherapyGiven  Boolean @default(false)
+  medicationsGiven    Boolean @default(false)
+  medicationList      String? @db.Text
+
+  // Diagnostic Tests
+  samplesCollected Boolean @default(false)
+  sampleTypes      String? // blood, urine, swab, etc.
+  labTestsOrdered  String? @db.Text
+  diagnosticsDone  String? @db.Text // ECG, X-ray, etc.
+
+  // Equipment
+  equipmentChecked   Boolean @default(false)
+  equipmentStatus    String? // all_working, some_issues, needs_replacement
+  equipmentIssues    String? @db.Text
+  equipmentDelivered String? @db.Text // Equipment delivered during visit
+  equipmentPickedUp  String? @db.Text // Equipment picked up during visit
+
+  // Medication Management
+  medicationReview        Boolean @default(false)
+  medicationCompliance    String? // good, fair, poor, non_compliant
+  medicationChanges       String? @db.Text
+  prescriptionUpdated     Boolean @default(false)
+  medicationsDelivered    Boolean @default(false)
+  medicationListDelivered String? @db.Text
+
+  // Caregiver Assessment
+  caregiverPresent         Boolean @default(false)
+  caregiverName            String?
+  caregiverCompetency      String? // excellent, good, fair, needs_training
+  caregiverConcerns        String? @db.Text
+  caregiverEducation       Boolean @default(false)
+  caregiverEducationTopics String? @db.Text
+
+  // Home Environment
+  homeEnvironmentSafe    Boolean @default(true)
+  homeEnvironmentIssues  String? @db.Text
+  homeEnvironmentChanges String? @db.Text
+
+  // Clinical Decisions
+  treatmentPlanUpdated  Boolean @default(false)
+  treatmentPlanChanges  String? @db.Text
+  referralRequired      Boolean @default(false)
+  referralTo            String? // specialist, hospital, diagnostic center
+  referralReason        String? @db.Text
+  hospitalizationNeeded Boolean @default(false)
+  hospitalizationReason String? @db.Text
+
+  // Next Visit
+  nextVisitRequired Boolean   @default(true)
+  nextVisitDate     DateTime?
+  nextVisitPurpose  String?   @db.Text
+
+  // Patient and Family Feedback
+  patientSatisfaction Float? // Satisfaction score (0-10)
+  familySatisfaction  Float? // Satisfaction score (0-10)
+  feedbackComments    String? @db.Text
+  complaintsRaised    Boolean @default(false)
+  complaintDetails    String? @db.Text
+
+  // Safety and Incidents
+  safetyIncident      Boolean @default(false)
+  incidentType        String? // fall, medication_error, equipment_failure, other
+  incidentDescription String? @db.Text
+  incidentReported    Boolean @default(false)
+
+  // Documentation
+  visitPhotos     Json? // Array of photo URLs (wounds, equipment, etc.)
+  visitDocuments  Json? // Array of document URLs
+  consentObtained Boolean @default(false)
+  consentType     String? // procedure, photography, data_sharing
+
+  // Billing
+  visitCharge       Float   @default(0)
+  additionalCharges Float   @default(0)
+  totalCharge       Float   @default(0)
+  paymentCollected  Boolean @default(false)
+  paymentAmount     Float   @default(0)
+  paymentMode       String? // cash, card, upi, online
+
+  // Visit Notes
+  visitNotes       String? @db.Text
+  clinicalNotes    String? @db.Text
+  coordinatorNotes String? @db.Text
+  internalNotes    String? @db.Text // Internal notes not shared with patient
+
+  // Timestamps
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  completedAt DateTime?
+
+  // Relations
+  homeHospitalCare HomeHospitalCare @relation(fields: [homeHospitalCareId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, visitNumber])
+  @@index([tenantId])
+  @@index([tenantId, homeHospitalCareId])
+  @@index([tenantId, admissionId])
+  @@index([tenantId, patientId])
+  @@index([tenantId, status])
+  @@index([tenantId, visitDate])
+  @@index([homeHospitalCareId])
+  @@index([admissionId])
+  @@index([patientId])
+  @@index([visitNumber])
+  @@index([status])
+  @@index([visitDate])
+  @@index([primaryVisitorId])
+  @@index([scheduledDate])
+  @@map("home_visits")
+}

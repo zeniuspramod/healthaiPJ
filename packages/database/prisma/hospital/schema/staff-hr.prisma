@@ -1,0 +1,413 @@
+// Staff and HR Management Models
+// This file contains StaffMember, Department, Shift, Attendance, Leave, and Payroll models
+// for the India Hospital Schema
+
+// ============================================================================
+// DEPARTMENT MODEL
+// ============================================================================
+
+model Department {
+  id          String  @id @default(cuid())
+  tenantId    String
+  
+  // Department Information
+  name        String  // Cardiology, Orthopedics, Emergency, Radiology, etc.
+  code        String  // CARD, ORTHO, EMER, RAD, etc.
+  description String?
+  
+  // Department Head
+  headOfDepartmentId String? // StaffMember ID
+  
+  // Contact Information
+  phone       String?
+  email       String?
+  location    String? // Building/Floor/Wing
+  
+  // Status
+  isActive    Boolean @default(true)
+  
+  // Timestamps
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  staffMembers StaffMember[]
+  shifts       Shift[]
+  
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@map("departments")
+}
+
+// ============================================================================
+// STAFF MEMBER MODEL
+// ============================================================================
+
+model StaffMember {
+  id         String  @id @default(cuid())
+  tenantId   String
+  
+  // Optional link to User account (NULL for staff without system access)
+  userId     String? @unique
+  
+  // Basic Information
+  employeeId String  // Auto-generated: EMP-2024-001
+  firstName  String
+  middleName String?
+  lastName   String
+  
+  // Contact Information
+  phone      String
+  email      String?
+  address    String?
+  city       String?
+  state      String?
+  pincode    String?
+  
+  // Personal Details
+  dateOfBirth DateTime?
+  gender      String?   // male, female, other
+  bloodGroup  String?   // A+, A-, B+, B-, O+, O-, AB+, AB-
+  
+  // Identity Documents
+  aadhaarNumber String?
+  panNumber     String?
+  
+  // Employment Details
+  category        String  // doctor, nurse, technician, pharmacist, receptionist, driver, housekeeping, security, admin, lab_technician
+  employmentType  String  // full_time, part_time, visiting, contract, intern
+  designation     String  // Senior Cardiologist, Staff Nurse, Lab Technician, Driver, etc.
+  departmentId    String?
+  
+  // Professional Details (for clinical staff)
+  qualification   String? // MBBS, MD, BSc Nursing, etc.
+  specialization  String? // Cardiology, Orthopedics, etc.
+  registrationNo  String? // Medical Council registration number
+  experience      Int?    // Years of experience
+  
+  // Employment Dates
+  joiningDate     DateTime
+  leavingDate     DateTime?
+  
+  // Salary Information (basic - detailed payroll in Payroll model)
+  salary          Float?
+  
+  // Emergency Contact
+  emergencyContactName  String?
+  emergencyContactPhone String?
+  emergencyContactRelation String?
+  
+  // Status
+  status          String  @default("active") // active, on_leave, suspended, terminated
+  
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  user            User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  department      Department?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  attendances     Attendance[]
+  leaves          Leave[]
+  payrolls        Payroll[]
+  shifts          StaffShift[]
+  
+  // Ambulance relations (for drivers)
+  primaryAmbulances Ambulance[] @relation("PrimaryDriver")
+  ambulanceTrips    AmbulanceTrip[] @relation("TripDriver")
+  
+  @@unique([tenantId, employeeId])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, category])
+  @@index([tenantId, departmentId])
+  @@index([userId])
+  @@index([phone])
+  @@index([email])
+  @@map("staff_members")
+}
+
+// ============================================================================
+// SHIFT MODEL
+// ============================================================================
+
+model Shift {
+  id           String  @id @default(cuid())
+  tenantId     String
+  departmentId String?
+  
+  // Shift Information
+  name         String  // Morning, Evening, Night, General
+  code         String  // MOR, EVE, NIG, GEN
+  description  String?
+  
+  // Shift Timing
+  startTime    String  // 08:00, 14:00, 20:00
+  endTime      String  // 14:00, 20:00, 08:00
+  duration     Int     // Duration in hours (6, 8, 12)
+  
+  // Shift Type
+  shiftType    String  @default("regular") // regular, rotational, on_call
+  
+  // Days of Week (for rotational shifts)
+  daysOfWeek   String[] // ["monday", "tuesday", "wednesday"]
+  
+  // Status
+  isActive     Boolean @default(true)
+  
+  // OPD Scheduling Fields
+  // Optional fields for OPD-type shifts to support appointment scheduling.
+  // Non-OPD shifts (nursing, admin) leave these null.
+  // - consultationDuration: minutes per patient consultation (e.g., 15, 20, 30)
+  // - maxPatients: maximum patients allowed per shift slot
+  // - bufferTime: buffer minutes between consecutive patients (default 0)
+  // - breakStartTime: HH:MM break start within the shift window
+  // - breakEndTime: HH:MM break end within the shift window
+  consultationDuration Int?
+  maxPatients          Int?
+  bufferTime           Int?     @default(0)
+  breakStartTime       String?
+  breakEndTime         String?
+  
+  // Timestamps
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  
+  // Relations
+  department   Department?  @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  staffShifts  StaffShift[]
+  
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, departmentId])
+  @@index([tenantId, isActive])
+  @@map("shifts")
+}
+
+// ============================================================================
+// STAFF SHIFT ASSIGNMENT MODEL
+// ============================================================================
+
+model StaffShift {
+  id            String   @id @default(cuid())
+  tenantId      String
+  staffMemberId String
+  shiftId       String
+  
+  // Assignment Period
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  
+  // Status
+  isActive      Boolean  @default(true)
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  staffMember   StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+  shift         Shift       @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  
+  @@index([tenantId])
+  @@index([staffMemberId])
+  @@index([shiftId])
+  @@index([tenantId, staffMemberId])
+  @@index([effectiveFrom, effectiveTo])
+  @@map("staff_shifts")
+}
+
+// ============================================================================
+// ATTENDANCE MODEL
+// ============================================================================
+
+model Attendance {
+  id            String    @id @default(cuid())
+  tenantId      String
+  staffMemberId String
+  
+  // Attendance Date
+  date          DateTime  @db.Date
+  
+  // Check-in/Check-out
+  checkInTime   DateTime?
+  checkOutTime  DateTime?
+  
+  // Working Hours
+  workingHours  Float?    // Calculated from check-in/check-out
+  overtimeHours Float?    @default(0)
+  
+  // Attendance Status
+  status        String    // present, absent, half_day, on_leave, holiday, week_off
+  
+  // Late/Early Departure
+  isLate        Boolean   @default(false)
+  lateByMinutes Int?
+  isEarlyDeparture Boolean @default(false)
+  earlyByMinutes   Int?
+  
+  // Location (for field staff)
+  checkInLocation  String?
+  checkOutLocation String?
+  
+  // Notes
+  remarks       String?
+  
+  // Approval
+  approvedBy    String?
+  approvedAt    DateTime?
+  
+  // Timestamps
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  staffMember   StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+  
+  @@unique([tenantId, staffMemberId, date])
+  @@index([tenantId])
+  @@index([staffMemberId])
+  @@index([tenantId, staffMemberId])
+  @@index([tenantId, date])
+  @@index([tenantId, status])
+  @@map("attendances")
+}
+
+// ============================================================================
+// LEAVE MODEL
+// ============================================================================
+
+model Leave {
+  id            String   @id @default(cuid())
+  tenantId      String
+  staffMemberId String
+  
+  // Leave Details
+  leaveType     String   // casual, sick, earned, maternity, paternity, unpaid, compensatory
+  fromDate      DateTime @db.Date
+  toDate        DateTime @db.Date
+  totalDays     Float    // Can be 0.5 for half day
+  
+  // Leave Reason
+  reason        String   @db.Text
+  
+  // Medical Certificate (for sick leave)
+  medicalCertificateUrl String?
+  
+  // Leave Status
+  status        String   @default("pending") // pending, approved, rejected, cancelled
+  
+  // Approval Workflow
+  appliedAt     DateTime @default(now())
+  approvedBy    String?
+  approvedAt    DateTime?
+  rejectedBy    String?
+  rejectedAt    DateTime?
+  rejectionReason String?
+  
+  // Cancellation
+  cancelledAt   DateTime?
+  cancellationReason String?
+  
+  // Contact During Leave
+  contactNumber String?
+  emergencyContact String?
+  
+  // Handover (for critical staff)
+  handoverTo    String?  // StaffMember ID
+  handoverNotes String?
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  staffMember   StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+  
+  @@index([tenantId])
+  @@index([staffMemberId])
+  @@index([tenantId, staffMemberId])
+  @@index([tenantId, status])
+  @@index([tenantId, fromDate, toDate])
+  @@index([leaveType])
+  @@map("leaves")
+}
+
+// ============================================================================
+// PAYROLL MODEL
+// ============================================================================
+
+model Payroll {
+  id            String   @id @default(cuid())
+  tenantId      String
+  staffMemberId String
+  
+  // Payroll Period
+  month         Int      // 1-12
+  year          Int      // 2024, 2025
+  payPeriodStart DateTime @db.Date
+  payPeriodEnd   DateTime @db.Date
+  
+  // Salary Components
+  basicSalary   Float
+  hra           Float    @default(0) // House Rent Allowance
+  da            Float    @default(0) // Dearness Allowance
+  medicalAllowance Float @default(0)
+  transportAllowance Float @default(0)
+  otherAllowances Float  @default(0)
+  
+  // Deductions
+  pf            Float    @default(0) // Provident Fund
+  esi           Float    @default(0) // Employee State Insurance
+  professionalTax Float  @default(0)
+  tds           Float    @default(0) // Tax Deducted at Source
+  otherDeductions Float  @default(0)
+  
+  // Overtime and Bonuses
+  overtimePay   Float    @default(0)
+  bonus         Float    @default(0)
+  incentives    Float    @default(0)
+  
+  // Attendance-based Adjustments
+  presentDays   Int
+  absentDays    Int      @default(0)
+  leaveDays     Float    @default(0)
+  workingDays   Int
+  lossOfPay     Float    @default(0)
+  
+  // Calculated Amounts
+  grossSalary   Float    // Sum of all earnings
+  totalDeductions Float  // Sum of all deductions
+  netSalary     Float    // Gross - Deductions
+  
+  // Payment Details
+  paymentDate   DateTime?
+  paymentMethod String?  // bank_transfer, cash, cheque
+  paymentReference String? // Transaction ID, Cheque number
+  
+  // Status
+  status        String   @default("draft") // draft, processed, paid, cancelled
+  
+  // Notes
+  remarks       String?
+  
+  // Approval
+  approvedBy    String?
+  approvedAt    DateTime?
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  staffMember   StaffMember @relation(fields: [staffMemberId], references: [id], onDelete: Cascade)
+  
+  @@unique([tenantId, staffMemberId, month, year])
+  @@index([tenantId])
+  @@index([staffMemberId])
+  @@index([tenantId, staffMemberId])
+  @@index([tenantId, month, year])
+  @@index([tenantId, status])
+  @@map("payrolls")
+}

@@ -1,0 +1,573 @@
+// Appointments and OPD Management Models
+// This file contains Appointment, QueueToken, AppointmentType, and ConsultationNote models
+// for the India Hospital Schema with OPD queue management features
+
+// ============================================================================
+// APPOINTMENT TYPE MODEL
+// ============================================================================
+
+model AppointmentType {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Type Information
+  name        String // e.g., "General Consultation", "Follow-up", "Procedure", "Vaccination"
+  code        String // Short code for the appointment type (e.g., "GEN", "FOLL", "PROC")
+  description String? @db.Text
+
+  // Consultation Type
+  consultationType ConsultationType @default(ROUTINE_CHECKUP)
+
+  // Duration and Scheduling
+  defaultDuration Int @default(30) // Default duration in minutes
+  bufferTime      Int @default(0) // Buffer time after appointment in minutes
+
+  // Pricing
+  basePrice    Float   @default(0) // Base consultation fee
+  currency     String  @default("INR")
+  isPriceFixed Boolean @default(true) // If false, price can vary
+
+  // Availability
+  isActive           Boolean @default(true)
+  requiresApproval   Boolean @default(false) // Requires admin approval before confirmation
+  allowOnlineBooking Boolean @default(true) // Can be booked online by patients
+  allowWalkIn        Boolean @default(true) // Can be used for walk-in patients
+
+  // Department/Specialty
+  departmentId String?
+  specialtyId  String?
+
+  // Color coding for calendar display
+  colorCode String? // Hex color code for UI display
+
+  // Instructions
+  preAppointmentInstructions  String? @db.Text // Instructions for patient before appointment
+  postAppointmentInstructions String? @db.Text // Instructions for patient after appointment
+
+  // Status
+  status RecordStatus @default(ACTIVE)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointments Appointment[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([consultationType])
+  @@index([departmentId])
+  @@index([specialtyId])
+  @@map("appointment_types")
+}
+
+// ============================================================================
+// APPOINTMENT MODEL
+// ============================================================================
+
+model Appointment {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Patient Information
+  patientId String
+
+  // Provider Information
+  providerId   String // Doctor/Provider ID
+  providerName String? // Cached provider name for quick display
+
+  // Department/Specialty
+  departmentId String?
+  specialtyId  String?
+
+  // Appointment Type
+  appointmentTypeId String?
+  consultationType  ConsultationType @default(ROUTINE_CHECKUP)
+
+  // Scheduling
+  appointmentDate DateTime // Date of appointment
+  startTime       DateTime // Start time of appointment
+  endTime         DateTime // End time of appointment
+  duration        Int      @default(30) // Duration in minutes
+
+  // Queue Management
+  queueTokenId   String?   @unique // Link to queue token
+  tokenNumber    String? // Display token number (e.g., "A-001", "B-023")
+  tokenIssueTime DateTime? // When token was issued
+
+  // Status
+  status AppointmentStatus @default(SCHEDULED)
+
+  // Check-in/Check-out
+  checkedInAt  DateTime?
+  checkedInBy  String? // Staff member who checked in the patient
+  checkedOutAt DateTime?
+  checkedOutBy String? // Staff member who checked out the patient
+
+  // Consultation
+  consultationStartTime DateTime?
+  consultationEndTime   DateTime?
+  actualDuration        Int? // Actual consultation duration in minutes
+
+  // Reason and Notes
+  reasonForVisit String? @db.Text // Chief complaint or reason for visit
+  symptoms       String? @db.Text // Patient-reported symptoms
+  notes          String? @db.Text // General appointment notes
+
+  // Vitals (captured at check-in)
+  vitalsRecorded Boolean @default(false)
+  vitalsData     Json? // Store vitals as JSON: { temperature, bp, pulse, weight, height, spo2, etc. }
+
+  // Billing
+  consultationFee Float          @default(0)
+  currency        String         @default("INR")
+  isPaid          Boolean        @default(false)
+  paidAt          DateTime?
+  paymentMethod   PaymentMethod?
+  invoiceId       String?
+
+  // Follow-up
+  isFollowUp            Boolean   @default(false)
+  previousAppointmentId String? // Link to previous appointment if follow-up
+  requiresFollowUp      Boolean   @default(false)
+  followUpDate          DateTime?
+  followUpNotes         String?   @db.Text
+
+  // Reminders
+  reminderSent       Boolean   @default(false)
+  reminderSentAt     DateTime?
+  confirmationSent   Boolean   @default(false)
+  confirmationSentAt DateTime?
+
+  // Cancellation
+  cancelledAt        DateTime?
+  cancelledBy        String? // User ID who cancelled
+  cancellationReason String?   @db.Text
+  cancellationType   String? // patient_request, doctor_unavailable, emergency, no_show, other
+
+  // Rescheduling
+  rescheduledFrom  String? // Original appointment ID if rescheduled
+  rescheduledTo    String? // New appointment ID if rescheduled
+  rescheduledAt    DateTime?
+  rescheduledBy    String? // User ID who rescheduled
+  rescheduleReason String?   @db.Text
+
+  // No-show handling
+  noShowMarkedAt DateTime?
+  noShowMarkedBy String? // Staff member who marked as no-show
+  noShowReason   String?   @db.Text
+
+  // Teleconsultation
+  isTeleconsult        Boolean   @default(false)
+  teleconsultLink      String? // Video call link
+  teleconsultPlatform  String? // zoom, google_meet, teams, custom
+  teleconsultStarted   Boolean   @default(false)
+  teleconsultStartedAt DateTime?
+
+  // Priority
+  priority    String  @default("normal") // normal, urgent, emergency
+  isEmergency Boolean @default(false)
+
+  // Source
+  bookingSource String @default("reception") // reception, online, mobile_app, phone, walk_in
+
+  // Metadata
+  metadata Json? // Additional flexible data
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the appointment
+  updatedBy String? // User ID who last updated the appointment
+
+  // Relations
+  appointmentType   AppointmentType?   @relation(fields: [appointmentTypeId], references: [id], onDelete: SetNull)
+  queueToken        QueueToken?        @relation(fields: [queueTokenId], references: [id], onDelete: SetNull)
+  consultationNotes ConsultationNote[]
+  telehealthSession TelehealthSession?
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, appointmentDate])
+  @@index([tenantId, patientId])
+  @@index([tenantId, providerId])
+  @@index([tenantId, providerId, appointmentDate])
+  @@index([patientId])
+  @@index([providerId])
+  @@index([appointmentDate])
+  @@index([startTime])
+  @@index([status])
+  @@index([consultationType])
+  @@index([departmentId])
+  @@index([specialtyId])
+  @@index([queueTokenId])
+  @@index([tokenNumber])
+  @@index([appointmentTypeId])
+  @@index([isEmergency])
+  @@index([isTeleconsult])
+  @@map("appointments")
+}
+
+// ============================================================================
+// QUEUE TOKEN MODEL
+// ============================================================================
+
+model QueueToken {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Token Information
+  tokenNumber   String // Display token number (e.g., "A-001", "B-023", "001")
+  tokenPrefix   String? // Prefix for categorization (e.g., "A", "B", "GEN", "EMR")
+  tokenSequence Int // Numeric sequence for the day
+  displayToken  String // Full display token (prefix + sequence)
+
+  // Patient Information
+  patientId   String
+  patientName String? // Cached patient name for quick display
+
+  // Provider/Department
+  providerId   String? // Doctor/Provider ID
+  providerName String? // Cached provider name
+  departmentId String?
+  specialtyId  String?
+
+  // Queue Information
+  queueDate DateTime // Date for which token is issued
+  issueTime DateTime @default(now()) // When token was issued
+  issuedBy  String? // Staff member who issued the token
+  queueType String   @default("opd") // opd, emergency, lab, pharmacy, billing, other
+
+  // Status
+  status String @default("waiting") // waiting, called, in_consultation, completed, cancelled, no_show
+
+  // Timing
+  calledAt          DateTime? // When patient was called
+  calledBy          String? // Staff member who called the patient
+  consultationStart DateTime? // When consultation started
+  consultationEnd   DateTime? // When consultation ended
+  completedAt       DateTime? // When token was marked complete
+
+  // Wait Time Tracking
+  estimatedWaitTime Int? // Estimated wait time in minutes
+  actualWaitTime    Int? // Actual wait time in minutes (calculated)
+
+  // Priority
+  priority    String  @default("normal") // normal, urgent, emergency
+  isEmergency Boolean @default(false)
+  isPriority  Boolean @default(false) // VIP, senior citizen, pregnant, disabled, etc.
+
+  // Appointment Link
+  appointmentId String? @unique // Link to appointment if pre-booked
+
+  // Counter/Room Assignment
+  counterNumber String? // Counter or room number where patient should go
+  floorNumber   String? // Floor number
+  buildingName  String? // Building name (for large hospitals)
+
+  // Notifications
+  smsNotificationSent        Boolean   @default(false)
+  smsNotificationSentAt      DateTime?
+  whatsappNotificationSent   Boolean   @default(false)
+  whatsappNotificationSentAt DateTime?
+  appNotificationSent        Boolean   @default(false)
+  appNotificationSentAt      DateTime?
+
+  // Display Board
+  displayOnBoard Boolean @default(true) // Show on digital display board
+  displayMessage String? // Custom message to display
+
+  // Cancellation
+  cancelledAt        DateTime?
+  cancelledBy        String? // User ID who cancelled
+  cancellationReason String?   @db.Text
+
+  // No-show
+  noShowMarkedAt DateTime?
+  noShowMarkedBy String? // Staff member who marked as no-show
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  notes    String? @db.Text // Internal notes
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  appointment Appointment?
+
+  @@unique([tenantId, queueDate, tokenNumber])
+  @@unique([tenantId, queueDate, tokenSequence, queueType])
+  @@index([tenantId])
+  @@index([tenantId, queueDate])
+  @@index([tenantId, queueDate, status])
+  @@index([tenantId, queueDate, queueType])
+  @@index([tenantId, providerId, queueDate])
+  @@index([patientId])
+  @@index([providerId])
+  @@index([departmentId])
+  @@index([status])
+  @@index([queueDate])
+  @@index([tokenNumber])
+  @@index([displayToken])
+  @@index([isEmergency])
+  @@index([isPriority])
+  @@index([appointmentId])
+  @@map("queue_tokens")
+}
+
+// ============================================================================
+// CONSULTATION NOTE MODEL
+// ============================================================================
+
+model ConsultationNote {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Appointment Link
+  appointmentId String
+
+  // Patient and Provider
+  patientId  String
+  providerId String
+
+  // Note Type
+  noteType String @default("consultation") // consultation, follow_up, procedure, prescription, referral, discharge, other
+
+  // Chief Complaint
+  chiefComplaint String? @db.Text // Main reason for visit
+
+  // History
+  historyOfPresentIllness String? @db.Text // HPI
+  pastMedicalHistory      String? @db.Text // PMH
+  familyHistory           String? @db.Text // Family medical history
+  socialHistory           String? @db.Text // Social history (smoking, alcohol, etc.)
+  allergies               String? @db.Text // Known allergies
+  currentMedications      String? @db.Text // Current medications
+
+  // Examination
+  generalExamination  String? @db.Text // General physical examination
+  systemicExamination String? @db.Text // System-wise examination
+  vitals              Json? // Vitals data: { temperature, bp, pulse, weight, height, spo2, etc. }
+
+  // Diagnosis
+  provisionalDiagnosis  String?  @db.Text // Initial diagnosis
+  finalDiagnosis        String?  @db.Text // Confirmed diagnosis
+  icdCodes              String[] // ICD-10 codes for diagnoses
+  differentialDiagnosis String?  @db.Text // Other possible diagnoses
+
+  // Investigation
+  investigationsOrdered String? @db.Text // Lab tests, imaging, etc. ordered
+  investigationResults  String? @db.Text // Results of investigations
+
+  // Treatment Plan
+  treatmentPlan  String? @db.Text // Overall treatment plan
+  prescriptions  String? @db.Text // Medications prescribed
+  procedures     String? @db.Text // Procedures performed or planned
+  referrals      String? @db.Text // Referrals to specialists
+  followUpAdvice String? @db.Text // Follow-up instructions
+
+  // Advice and Instructions
+  dietaryAdvice   String? @db.Text // Diet recommendations
+  lifestyleAdvice String? @db.Text // Lifestyle modifications
+  precautions     String? @db.Text // Precautions to take
+  warningSymptoms String? @db.Text // Symptoms to watch for
+
+  // Follow-up
+  requiresFollowUp Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpReason   String?   @db.Text
+
+  // Attachments
+  attachments Json? // Array of attachment URLs (images, reports, etc.)
+
+  // Multi-lingual Support
+  language    String @default("en") // Language of the note
+  translation Json? // Translations in other languages
+
+  // Note Status
+  isDraft     Boolean   @default(false)
+  isFinalized Boolean   @default(false)
+  finalizedAt DateTime?
+  finalizedBy String? // Provider who finalized the note
+
+  // Signature
+  isSigned  Boolean   @default(false)
+  signedAt  DateTime?
+  signedBy  String? // Provider who signed
+  signature String? // Digital signature or signature image URL
+
+  // Review
+  isReviewed  Boolean   @default(false)
+  reviewedAt  DateTime?
+  reviewedBy  String? // Senior doctor who reviewed
+  reviewNotes String?   @db.Text
+
+  // Privacy
+  isSensitive Boolean @default(false) // Mark sensitive notes for access control
+  accessLog   Json? // Track who accessed this note and when
+
+  // Metadata
+  metadata Json? // Additional flexible data
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the note
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, appointmentId])
+  @@index([appointmentId])
+  @@index([patientId])
+  @@index([providerId])
+  @@index([noteType])
+  @@index([isDraft])
+  @@index([isFinalized])
+  @@index([isSigned])
+  @@index([createdAt])
+  @@map("consultation_notes")
+}
+
+// ============================================================================
+// TELEHEALTH SESSION MODEL
+// ============================================================================
+
+model TelehealthSession {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Appointment Link
+  appointmentId String @unique
+
+  // Patient and Provider
+  patientId  String
+  providerId String
+
+  // Session Type
+  sessionType String @default("video") // video, audio, chat
+
+  // Platform Information
+  platform String? // zoom, google_meet, microsoft_teams, daily_co, custom
+  roomId   String? // Platform-specific room/meeting ID
+  roomUrl  String? // Join URL for the session
+  roomPin  String? // PIN/password for the room (if required)
+
+  // Session Status
+  status String @default("scheduled") // scheduled, waiting, in_progress, completed, cancelled, failed, no_show
+
+  // Timing
+  scheduledStartTime DateTime // When session is scheduled to start
+  scheduledEndTime   DateTime // When session is scheduled to end
+  actualStartTime    DateTime? // When session actually started
+  actualEndTime      DateTime? // When session actually ended
+  duration           Int? // Actual duration in minutes
+
+  // Participants
+  patientJoinedAt  DateTime? // When patient joined
+  providerJoinedAt DateTime? // When provider joined
+  patientLeftAt    DateTime? // When patient left
+  providerLeftAt   DateTime? // When provider left
+
+  // Session Quality
+  connectionQuality String? // excellent, good, fair, poor
+  technicalIssues   String? @db.Text // Description of any technical issues
+  patientFeedback   String? @db.Text // Patient feedback about session quality
+  providerFeedback  String? @db.Text // Provider feedback about session quality
+
+  // Recording
+  isRecorded       Boolean   @default(false)
+  recordingUrl     String? // URL to session recording
+  recordingStarted DateTime?
+  recordingStopped DateTime?
+  recordingSize    Int? // Size in MB
+
+  // Consent
+  recordingConsent        Boolean   @default(false) // Patient consent for recording
+  recordingConsentAt      DateTime?
+  dataPrivacyConsent      Boolean   @default(false) // Patient consent for data privacy
+  dataPrivacyConsentAt    DateTime?
+  consentDocumentUrl      String? // URL to signed consent document
+  consentDocumentId       String? // Link to DigitalConsent record
+
+  // Prescription and Documents
+  prescriptionShared Boolean @default(false) // Whether prescription was shared during session
+  documentsShared    Json? // Array of document URLs shared during session
+  labReportsShared   Json? // Array of lab report URLs shared during session
+
+  // Chat and Notes
+  chatTranscript String? @db.Text // Chat messages during session
+  sessionNotes   String? @db.Text // Provider's notes during session
+  followUpNotes  String? @db.Text // Follow-up instructions
+
+  // Technical Details
+  deviceType       String? // desktop, mobile, tablet
+  browserType      String? // chrome, firefox, safari, edge
+  operatingSystem  String? // windows, macos, ios, android, linux
+  networkType      String? // wifi, 4g, 5g, broadband
+  ipAddress        String? // IP address (for audit)
+  userAgent        String? // Browser user agent
+  bandwidthQuality String? // high, medium, low
+
+  // Billing
+  consultationFee Float          @default(0)
+  currency        String         @default("INR")
+  isPaid          Boolean        @default(false)
+  paidAt          DateTime?
+  paymentMethod   PaymentMethod?
+  invoiceId       String?
+
+  // Cancellation
+  cancelledAt        DateTime?
+  cancelledBy        String? // User ID who cancelled
+  cancellationReason String?   @db.Text
+
+  // No-show
+  noShowMarkedAt DateTime?
+  noShowMarkedBy String? // Staff member who marked as no-show
+  noShowReason   String?   @db.Text
+
+  // Follow-up
+  requiresFollowUp Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpType     String? // in_person, teleconsult
+
+  // Notifications
+  reminderSent       Boolean   @default(false)
+  reminderSentAt     DateTime?
+  invitationSent     Boolean   @default(false)
+  invitationSentAt   DateTime?
+  completionNotified Boolean   @default(false)
+  completionNotifiedAt DateTime?
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the session
+  updatedBy String? // User ID who last updated the session
+
+  // Relations
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, scheduledStartTime])
+  @@index([appointmentId])
+  @@index([patientId])
+  @@index([providerId])
+  @@index([status])
+  @@index([sessionType])
+  @@index([platform])
+  @@index([scheduledStartTime])
+  @@index([actualStartTime])
+  @@map("telehealth_sessions")
+}

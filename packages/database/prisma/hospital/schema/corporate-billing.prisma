@@ -1,0 +1,641 @@
+// Corporate Billing Models
+// This file contains CorporateAccount, CorporateEmployee, CorporateInvoice models
+// for the India Hospital Schema with credit management and consolidated billing
+
+// ============================================================================
+// CORPORATE ACCOUNT MODEL
+// ============================================================================
+
+model CorporateAccount {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Corporate Information
+  name         String // Company name
+  code         String // Unique code for the corporate
+  displayName  String // Display name for UI
+  legalName    String? // Legal registered name
+  registeredAs String? // Registered as (Pvt Ltd, Ltd, LLP, etc.)
+
+  // Contact Information
+  contactPerson  String?
+  designation    String? // Designation of contact person
+  phone          String?
+  email          String?
+  website        String?
+  alternatePhone String?
+  alternateEmail String?
+
+  // Address
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+  country String  @default("India")
+
+  // Billing Address (if different)
+  billingAddress String?
+  billingCity    String?
+  billingState   String?
+  billingPincode String?
+
+  // GST Information
+  gstin       String? // GSTIN for GST compliance
+  panNumber   String? // PAN number
+  tanNumber   String? // TAN number
+  cinNumber   String? // CIN number (for companies)
+  gstCategory String? // regular, composition, unregistered
+
+  // Credit Management
+  creditLimit     Float // Maximum credit limit
+  creditUsed      Float @default(0) // Currently used credit
+  creditAvailable Float // Available credit (creditLimit - creditUsed)
+  creditDays      Int   @default(30) // Credit period in days (30, 60, 90)
+
+  // Credit Terms
+  paymentTerms        String? @db.Text // Payment terms description
+  interestRate        Float?  @default(0) // Interest rate for overdue payments
+  penaltyPercentage   Float?  @default(0) // Penalty percentage for late payment
+  gracePeriodDays     Int?    @default(0) // Grace period before penalty applies
+  requiresPreApproval Boolean @default(false) // Require pre-approval for treatments
+
+  // Billing Configuration
+  billingCycle        BillingCycle @default(MONTHLY) // Monthly, Quarterly, etc.
+  billingDay          Int          @default(1) // Day of month for billing (1-31)
+  consolidatedBilling Boolean      @default(true) // Generate consolidated invoices
+  autoGenerateInvoice Boolean      @default(true) // Auto-generate invoices on billing day
+
+  // Discount Configuration
+  discountPercentage  Float   @default(0) // Default discount percentage
+  discountType        String? // percentage, fixed_amount, tiered
+  volumeDiscountTiers Json? // Volume-based discount tiers
+  // Example: [{ minAmount: 100000, discount: 5 }, { minAmount: 500000, discount: 10 }]
+
+  // Agreement Details
+  agreementNumber   String? // Agreement/contract number
+  agreementDate     DateTime?
+  agreementExpiry   DateTime?
+  agreementDocument String? // URL to agreement document
+  autoRenew         Boolean   @default(false)
+  renewalNoticeDays Int?      @default(30) // Days before expiry to send renewal notice
+
+  // Employee Coverage
+  totalEmployees           Int     @default(0) // Total number of employees
+  coveredEmployees         Int     @default(0) // Number of employees covered
+  dependentsCovered        Boolean @default(true) // Are dependents covered
+  maxDependentsPerEmployee Int?    @default(4) // Max dependents per employee
+
+  // Coverage Limits
+  annualLimit             Float? // Annual coverage limit per employee
+  perVisitLimit           Float? // Per visit limit
+  roomRentLimit           Float? // Daily room rent limit
+  icuRentLimit            Float? // Daily ICU rent limit
+  preHospitalizationDays  Int?   @default(30) // Pre-hospitalization coverage days
+  postHospitalizationDays Int?   @default(60) // Post-hospitalization coverage days
+
+  // Service Restrictions
+  allowedServices   String[] // List of allowed service categories
+  excludedServices  String[] // List of excluded service categories
+  requiresApproval  String[] // Services requiring pre-approval
+  emergencyServices Boolean  @default(true) // Emergency services allowed
+
+  // HR Contact Information
+  hrContactName  String?
+  hrContactPhone String?
+  hrContactEmail String?
+  hrDepartment   String?
+
+  // Finance Contact Information
+  financeContactName  String?
+  financeContactPhone String?
+  financeContactEmail String?
+  financeDepartment   String?
+
+  // Performance Metrics
+  totalBilled        Float     @default(0) // Total amount billed
+  totalPaid          Float     @default(0) // Total amount paid
+  totalOutstanding   Float     @default(0) // Total outstanding amount
+  averagePaymentDays Float? // Average days to payment
+  lastPaymentDate    DateTime? // Last payment received date
+  lastInvoiceDate    DateTime? // Last invoice generated date
+
+  // Status
+  status        RecordStatus @default(ACTIVE)
+  isActive      Boolean      @default(true)
+  isBlocked     Boolean      @default(false) // Block due to payment issues
+  blockedReason String?      @db.Text
+  blockedDate   DateTime?
+
+  // Notifications
+  sendInvoiceEmail     Boolean  @default(true)
+  sendPaymentReminders Boolean  @default(true)
+  sendMonthlyStatement Boolean  @default(true)
+  notificationEmails   String[] // Additional email addresses for notifications
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text // Internal notes not visible to corporate
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the account
+
+  // Relations
+  employees CorporateEmployee[]
+  invoices  CorporateInvoice[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([code])
+  @@index([gstin])
+  @@index([isBlocked])
+  @@index([billingCycle])
+  @@map("corporate_accounts")
+}
+
+// ============================================================================
+// CORPORATE EMPLOYEE MODEL
+// ============================================================================
+
+model CorporateEmployee {
+  id          String @id @default(cuid())
+  tenantId    String
+  corporateId String
+  patientId   String // Reference to Patient model
+
+  // Employee Information
+  employeeId   String // Corporate's employee ID
+  employeeName String
+  designation  String?
+  department   String?
+  grade        String? // Employee grade/level
+  location     String? // Office location
+  costCenter   String? // Cost center for billing
+
+  // Contact Information
+  phone          String?
+  email          String?
+  alternatePhone String?
+
+  // Employment Details
+  dateOfJoining  DateTime?
+  dateOfLeaving  DateTime?
+  employmentType EmploymentType @default(FULL_TIME)
+
+  // Coverage Details
+  isActive          Boolean   @default(true)
+  coverageStartDate DateTime
+  coverageEndDate   DateTime?
+  isCovered         Boolean   @default(true)
+
+  // Dependent Information
+  hasDependents       Boolean  @default(false)
+  numberOfDependents  Int      @default(0)
+  dependentPatientIds String[] // Array of patient IDs for dependents
+
+  // Coverage Limits (if different from corporate defaults)
+  annualLimit     Float? // Annual coverage limit
+  annualUsed      Float  @default(0) // Amount used in current year
+  annualAvailable Float? // Available limit
+  perVisitLimit   Float? // Per visit limit
+  roomRentLimit   Float? // Daily room rent limit
+
+  // Approval Requirements
+  requiresPreApproval Boolean @default(false)
+  approvalLimit       Float? // Amount above which approval is required
+  approverName        String? // Name of approver
+  approverEmail       String?
+  approverPhone       String?
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // HR Verification
+  hrVerified   Boolean   @default(false)
+  hrVerifiedBy String? // HR person who verified
+  hrVerifiedAt DateTime?
+
+  // Documents
+  employeeCardUrl String? // URL to employee ID card
+  documents       Json? // Array of document URLs
+
+  // Status
+  status RecordStatus @default(ACTIVE)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  corporate CorporateAccount @relation(fields: [corporateId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, corporateId, employeeId])
+  @@unique([tenantId, corporateId, patientId])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([corporateId])
+  @@index([patientId])
+  @@index([tenantId, corporateId])
+  @@index([tenantId, patientId])
+  @@index([employeeId])
+  @@index([isActive])
+  @@index([isCovered])
+  @@map("corporate_employees")
+}
+
+// ============================================================================
+// CORPORATE INVOICE MODEL
+// ============================================================================
+
+model CorporateInvoice {
+  id          String @id @default(cuid())
+  tenantId    String
+  corporateId String
+
+  // Invoice Information
+  invoiceNumber String // Unique invoice number
+  invoiceDate   DateTime
+  dueDate       DateTime
+  billingPeriod String // e.g., "January 2026", "Q1 2026"
+
+  // Billing Period Dates
+  periodStartDate DateTime
+  periodEndDate   DateTime
+
+  // Billing Cycle
+  billingCycle BillingCycle
+
+  // Invoice Type
+  invoiceType String @default("consolidated") // consolidated, adhoc, advance
+
+  // Financial Summary
+  subtotal      Float // Total before tax and discounts
+  discount      Float @default(0) // Total discount amount
+  taxableAmount Float // Amount on which tax is calculated
+
+  // GST Breakdown (India-specific)
+  cgst     Float @default(0) // Central GST
+  sgst     Float @default(0) // State GST
+  igst     Float @default(0) // Integrated GST (for inter-state)
+  totalGST Float @default(0) // Total GST amount
+
+  // Total
+  totalAmount   Float // Final amount after tax and discounts
+  paidAmount    Float @default(0) // Amount paid so far
+  balanceAmount Float // Remaining balance
+
+  // Payment Information
+  paymentStatus  PaymentStatus  @default(PENDING)
+  paymentMethod  PaymentMethod?
+  paymentDate    DateTime?
+  paymentDueDate DateTime? // Due date for payment
+
+  // Payment Terms
+  creditDays        Int    @default(30) // Credit period in days
+  interestRate      Float? @default(0) // Interest rate for overdue
+  penaltyPercentage Float? @default(0) // Penalty percentage
+  gracePeriodDays   Int?   @default(0) // Grace period
+
+  // Overdue Tracking
+  isOverdue        Boolean   @default(false)
+  daysOverdue      Int?      @default(0)
+  overdueAmount    Float?    @default(0)
+  penaltyAmount    Float?    @default(0)
+  interestAmount   Float?    @default(0)
+  lastReminderDate DateTime?
+  remindersSent    Int       @default(0)
+
+  // Line Items Summary
+  totalLineItems Int @default(0) // Total number of line items
+  totalEmployees Int @default(0) // Number of employees in this invoice
+  totalVisits    Int @default(0) // Total number of visits/admissions
+  totalServices  Int @default(0) // Total number of services
+
+  // Service Category Breakdown
+  consultationAmount Float @default(0)
+  diagnosticsAmount  Float @default(0)
+  pharmacyAmount     Float @default(0)
+  proceduresAmount   Float @default(0)
+  roomChargesAmount  Float @default(0)
+  otherAmount        Float @default(0)
+
+  // Credit Management
+  creditUsedBefore Float // Credit used before this invoice
+  creditUsedAfter  Float // Credit used after this invoice
+  creditAvailable  Float // Available credit after this invoice
+
+  // Status
+  status InvoiceStatus @default(DRAFT)
+
+  // Approval Workflow
+  requiresApproval Boolean   @default(false)
+  approvedBy       String? // User ID who approved
+  approvedAt       DateTime?
+  approvalNotes    String?   @db.Text
+
+  // Submission to Corporate
+  submittedToCorporate Boolean   @default(false)
+  submittedAt          DateTime?
+  submittedBy          String? // User ID who submitted
+  submissionMethod     String? // email, portal, api, manual
+
+  // Corporate Acknowledgment
+  acknowledgedByCorporate Boolean   @default(false)
+  acknowledgedAt          DateTime?
+  acknowledgmentReference String? // Corporate's acknowledgment reference
+
+  // Documents
+  invoiceDocumentUrl String? // URL to generated invoice PDF
+  attachments        Json? // Array of attachment URLs
+  // Example: [{ type: "detailed_report", url: "...", name: "..." }]
+
+  // Reconciliation
+  isReconciled        Boolean   @default(false)
+  reconciledAt        DateTime?
+  reconciledBy        String? // User ID who reconciled
+  reconciliationNotes String?   @db.Text
+
+  // Notes
+  notes          String? @db.Text
+  internalNotes  String? @db.Text // Internal notes not visible to corporate
+  corporateNotes String? @db.Text // Notes from corporate
+
+  // Cancellation
+  isCancelled        Boolean   @default(false)
+  cancelledAt        DateTime?
+  cancelledBy        String? // User ID who cancelled
+  cancellationReason String?   @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the invoice
+
+  // Relations
+  corporate CorporateAccount           @relation(fields: [corporateId], references: [id], onDelete: Restrict)
+  lineItems CorporateInvoiceLineItem[]
+  payments  CorporateInvoicePayment[]
+
+  @@unique([tenantId, invoiceNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, paymentStatus])
+  @@index([corporateId])
+  @@index([tenantId, corporateId])
+  @@index([invoiceNumber])
+  @@index([invoiceDate])
+  @@index([dueDate])
+  @@index([billingCycle])
+  @@index([periodStartDate, periodEndDate])
+  @@index([isOverdue])
+  @@index([status])
+  @@index([paymentStatus])
+  @@map("corporate_invoices")
+}
+
+// ============================================================================
+// CORPORATE INVOICE LINE ITEM MODEL
+// ============================================================================
+
+model CorporateInvoiceLineItem {
+  id        String @id @default(cuid())
+  tenantId  String
+  invoiceId String
+
+  // Line Item Information
+  itemNumber Int // Line item number (1, 2, 3, etc.)
+
+  // Employee Information
+  employeeId         String // Corporate employee ID
+  employeeName       String
+  patientId          String // Reference to Patient model
+  patientName        String
+  relationToEmployee String? // self, spouse, child, parent, etc.
+
+  // Visit/Service Information
+  visitDate       DateTime
+  visitType       String // opd, ipd, emergency, pharmacy, lab
+  referenceId     String? // Reference to appointment, admission, order, etc.
+  referenceNumber String? // Hospital reference number
+
+  // Service Details
+  serviceName String
+  serviceCode String?
+  categoryId  String?
+  description String? @db.Text
+
+  // Department/Doctor Information
+  departmentName String?
+  doctorName     String?
+
+  // Quantity and Unit
+  quantity Float
+  unit     String @default("per_service") // per_service, per_day, per_hour, per_unit
+
+  // Pricing
+  unitPrice  Float // Price per unit
+  baseAmount Float // quantity * unitPrice
+
+  // Discount
+  discountPercentage Float @default(0)
+  discountAmount     Float @default(0)
+  netAmount          Float // baseAmount - discountAmount
+
+  // Tax
+  isTaxable Boolean @default(true)
+  hsnCode   String? // HSN code for GST
+  gstRate   Float   @default(0) // GST rate percentage
+  cgst      Float   @default(0) // Central GST amount
+  sgst      Float   @default(0) // State GST amount
+  igst      Float   @default(0) // Integrated GST amount
+  totalGST  Float   @default(0) // Total GST amount
+
+  // Total
+  totalAmount Float // netAmount + totalGST
+
+  // Room Category (for multi-tier pricing)
+  roomCategory RoomCategory?
+
+  // Approval Information
+  requiresApproval  Boolean   @default(false)
+  approvedBy        String? // Corporate approver
+  approvedAt        DateTime?
+  approvalReference String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  invoice CorporateInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([invoiceId])
+  @@index([tenantId, invoiceId])
+  @@index([employeeId])
+  @@index([patientId])
+  @@index([visitDate])
+  @@index([visitType])
+  @@index([categoryId])
+  @@map("corporate_invoice_line_items")
+}
+
+// ============================================================================
+// CORPORATE INVOICE PAYMENT MODEL
+// ============================================================================
+
+model CorporateInvoicePayment {
+  id        String @id @default(cuid())
+  tenantId  String
+  invoiceId String
+
+  // Payment Information
+  paymentNumber String // Unique payment number
+  paymentDate   DateTime
+  amount        Float
+
+  // Payment Method
+  paymentMethod PaymentMethod
+
+  // Payment Details
+  transactionId   String? // Bank/gateway transaction ID
+  referenceNumber String? // Cheque number, NEFT reference, etc.
+
+  // Bank Details
+  bankName      String?
+  accountNumber String? // Last 4 digits only
+  ifscCode      String?
+  branchName    String?
+
+  // Cheque Details
+  chequeNumber String?
+  chequeDate   DateTime?
+  chequeBank   String?
+
+  // NEFT/RTGS Details
+  neftRtgsReference String?
+  neftRtgsDate      DateTime?
+
+  // UPI Details
+  upiId            String?
+  upiTransactionId String?
+
+  // Gateway Details
+  gatewayProvider  String? // razorpay, paytm, phonepe, etc.
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+
+  // Status
+  status PaymentStatus @default(COMPLETED)
+
+  // Reconciliation
+  isReconciled        Boolean   @default(false)
+  reconciledAt        DateTime?
+  reconciledBy        String? // User ID who reconciled
+  reconciliationNotes String?   @db.Text
+
+  // TDS Deduction (if applicable)
+  tdsDeducted    Boolean @default(false)
+  tdsAmount      Float?  @default(0)
+  tdsPercentage  Float?  @default(0)
+  tdsCertificate String? // URL to TDS certificate
+
+  // Adjustment
+  isAdjustment      Boolean @default(false)
+  adjustmentReason  String? @db.Text
+  adjustmentAgainst String? // What this payment is adjusted against
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who recorded the payment
+
+  // Relations
+  invoice CorporateInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, paymentNumber])
+  @@index([tenantId])
+  @@index([invoiceId])
+  @@index([tenantId, invoiceId])
+  @@index([paymentDate])
+  @@index([paymentMethod])
+  @@index([status])
+  @@index([transactionId])
+  @@index([isReconciled])
+  @@map("corporate_invoice_payments")
+}
+
+// ============================================================================
+// CREDIT TRANSACTION MODEL
+// ============================================================================
+
+model CreditTransaction {
+  id          String @id @default(cuid())
+  tenantId    String
+  corporateId String
+
+  // Transaction Information
+  transactionNumber String   @unique // Unique transaction number
+  transactionDate   DateTime @default(now())
+  transactionType   String // credit_increase, credit_decrease, credit_adjustment, payment_received, invoice_generated
+
+  // Amount
+  amount      Float // Transaction amount
+  description String @db.Text
+
+  // Credit Balance Tracking
+  creditLimitBefore     Float // Credit limit before transaction
+  creditUsedBefore      Float // Credit used before transaction
+  creditAvailableBefore Float // Credit available before transaction
+
+  creditLimitAfter     Float // Credit limit after transaction
+  creditUsedAfter      Float // Credit used after transaction
+  creditAvailableAfter Float // Credit available after transaction
+
+  // Reference
+  referenceType   String? // invoice, payment, adjustment, manual
+  referenceId     String? // Reference to invoice, payment, etc.
+  referenceNumber String? // Invoice number, payment number, etc.
+
+  // Approval (for credit limit changes)
+  requiresApproval Boolean   @default(false)
+  approvedBy       String? // User ID who approved
+  approvedAt       DateTime?
+  approvalNotes    String?   @db.Text
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the transaction
+
+  @@index([tenantId])
+  @@index([corporateId])
+  @@index([tenantId, corporateId])
+  @@index([transactionDate])
+  @@index([transactionType])
+  @@index([referenceId])
+  @@map("credit_transactions")
+}

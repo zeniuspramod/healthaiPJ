@@ -1,0 +1,413 @@
+// Consumables and Assets Management Models
+// Handles non-medication inventory including surgical consumables, disposables, and asset tracking
+
+// ============================================================================
+// CONSUMABLE MASTER
+// ============================================================================
+
+model Consumable {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Information
+  name        String
+  description String? @db.Text
+  code        String? // Internal item code
+
+  // Category
+  category String // SURGICAL, DISPOSABLE, LINEN, STATIONERY, CLEANING, LABORATORY, RADIOLOGY, OTHER
+  subCategory String?
+
+  // Unit of Measurement
+  unitOfMeasure String @default("unit") // unit, box, pack, roll, bottle, kg, liter, etc.
+
+  // Stock Levels
+  currentStock Int @default(0)
+  minStock     Int @default(10)
+  maxStock     Int @default(100)
+  reorderLevel Int @default(20)
+
+  // Pricing
+  unitPrice     Float?
+  lastPurchasePrice Float?
+
+  // Tax Information
+  gstRate Float?
+  hsnCode String?
+
+  // Supplier Information
+  preferredSupplierId   String?
+  preferredSupplierName String?
+
+  // Storage
+  storageLocation String?
+  rackNumber      String?
+  shelfNumber     String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  movements          ConsumableMovement[]
+  departmentStocks   DepartmentConsumableStock[]
+  surgeryConsumables SurgeryConsumable[]
+
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, category])
+  @@index([tenantId, currentStock])
+  @@index([category])
+  @@index([code])
+  @@map("consumables")
+}
+
+// ============================================================================
+// CONSUMABLE MOVEMENTS
+// ============================================================================
+
+model ConsumableMovement {
+  id           String @id @default(cuid())
+  tenantId     String
+  consumableId String
+
+  // Movement Details
+  movementType   String // PURCHASE, ISSUE, RETURN, WASTAGE, ADJUSTMENT, TRANSFER
+  movementDate   DateTime @default(now())
+  movementNumber String?  @unique
+
+  // Quantity
+  quantity Int
+
+  // Before/After Quantities (for audit)
+  quantityBefore Int?
+  quantityAfter  Int?
+
+  // Department Information (for issues/transfers)
+  fromDepartmentId   String?
+  fromDepartmentName String?
+  toDepartmentId     String?
+  toDepartmentName   String?
+
+  // Reference Information
+  referenceType   String? // PURCHASE_ORDER, SURGERY, PATIENT_CARE, MAINTENANCE, etc.
+  referenceId     String?
+  referenceNumber String?
+
+  // Patient/Admission (if applicable)
+  patientId   String?
+  patientName String?
+  admissionId String?
+
+  // Billing Integration (for patient-specific consumables)
+  isAddedToBilling Boolean   @default(false)
+  billingDate      DateTime?
+  invoiceId        String?
+  unitPrice        Float?
+  totalAmount      Float?
+
+  // Reason
+  reason String? @db.Text
+
+  // User Information
+  performedBy   String?
+  performedById String?
+
+  // Approval (for high-value items)
+  approvedBy   String?
+  approvedById String?
+  approvedAt   DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  consumable Consumable @relation(fields: [consumableId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([tenantId, consumableId])
+  @@index([tenantId, movementType])
+  @@index([tenantId, movementDate])
+  @@index([tenantId, toDepartmentId])
+  @@index([consumableId])
+  @@index([movementNumber])
+  @@index([patientId])
+  @@index([admissionId])
+  @@index([invoiceId])
+  @@map("consumable_movement")
+}
+
+// ============================================================================
+// DEPARTMENT CONSUMABLE STOCK
+// ============================================================================
+
+model DepartmentConsumableStock {
+  id           String @id @default(cuid())
+  tenantId     String
+  consumableId String
+
+  // Department Information
+  departmentId   String
+  departmentName String
+
+  // Stock Levels
+  currentStock Int @default(0)
+  minStock     Int @default(5)
+  maxStock     Int @default(50)
+
+  // Location
+  storageLocation String?
+  rackNumber      String?
+  shelfNumber     String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Last Updated
+  lastRestockedAt DateTime?
+  lastRestockedBy String?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  consumable Consumable @relation(fields: [consumableId], references: [id], onDelete: Restrict)
+
+  @@unique([tenantId, departmentId, consumableId])
+  @@index([tenantId])
+  @@index([tenantId, departmentId])
+  @@index([tenantId, consumableId])
+  @@index([departmentId])
+  @@index([consumableId])
+  @@map("department_consumable_stock")
+}
+
+// ============================================================================
+// SURGERY CONSUMABLES (Tracking consumables used in surgeries)
+// ============================================================================
+
+model SurgeryConsumable {
+  id           String @id @default(cuid())
+  tenantId     String
+  surgeryId    String
+  consumableId String
+
+  // Consumable Information
+  consumableName String
+  category       String
+
+  // Quantity
+  quantityUsed Int
+
+  // Pricing (for billing)
+  unitPrice   Float
+  totalAmount Float
+
+  // Billing Integration
+  isAddedToBilling Boolean   @default(false)
+  billingDate      DateTime?
+  invoiceId        String?
+
+  // Recorded By
+  recordedBy   String
+  recordedById String
+  recordedAt   DateTime @default(now())
+
+  // Verified By (if required)
+  verifiedBy   String?
+  verifiedById String?
+  verifiedAt   DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  consumable Consumable @relation(fields: [consumableId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([tenantId, surgeryId])
+  @@index([tenantId, consumableId])
+  @@index([surgeryId])
+  @@index([consumableId])
+  @@index([invoiceId])
+  @@map("surgery_consumable")
+}
+
+// ============================================================================
+// ASSET MASTER
+// ============================================================================
+
+model Asset {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Information
+  name        String
+  description String? @db.Text
+  assetCode   String  @unique // Unique asset identifier
+  serialNumber String?
+
+  // Category
+  category    String // MEDICAL_EQUIPMENT, FURNITURE, VEHICLE, IT_EQUIPMENT, OTHER
+  subCategory String?
+  assetType   String? // X-Ray Machine, Ventilator, Bed, Chair, Ambulance, Computer, etc.
+
+  // Manufacturer Information
+  manufacturer String?
+  model        String?
+  yearOfManufacture Int?
+
+  // Purchase Information
+  purchaseDate   DateTime?
+  purchasePrice  Float?
+  supplier       String?
+  invoiceNumber  String?
+  warrantyExpiry DateTime?
+
+  // Depreciation
+  depreciationRate    Float? // Annual depreciation rate (%)
+  currentValue        Float?
+  lastDepreciationDate DateTime?
+
+  // Location
+  departmentId   String?
+  departmentName String?
+  location       String? // Room number, floor, etc.
+
+  // Calibration (for medical equipment)
+  requiresCalibration Boolean   @default(false)
+  lastCalibrationDate DateTime?
+  nextCalibrationDate DateTime?
+  calibrationFrequency Int? // In months
+
+  // Insurance
+  isInsured          Boolean   @default(false)
+  insuranceProvider  String?
+  insurancePolicyNumber String?
+  insuranceExpiry    DateTime?
+
+  // Status
+  status   String  @default("ACTIVE") // ACTIVE, UNDER_MAINTENANCE, OUT_OF_SERVICE, DISPOSED, SOLD
+  isActive Boolean @default(true)
+
+  // Disposal Information
+  disposalDate   DateTime?
+  disposalReason String?  @db.Text
+  disposalValue  Float?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  maintenanceRecords AssetMaintenance[]
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, category])
+  @@index([tenantId, departmentId])
+  @@index([assetCode])
+  @@index([category])
+  @@index([departmentId])
+  @@index([nextCalibrationDate])
+  @@map("asset")
+}
+
+// ============================================================================
+// ASSET MAINTENANCE
+// ============================================================================
+
+model AssetMaintenance {
+  id       String @id @default(cuid())
+  tenantId String
+  assetId  String
+
+  // Maintenance Information
+  maintenanceNumber String   @unique
+  maintenanceDate   DateTime @default(now())
+  maintenanceType   String // PREVENTIVE, CORRECTIVE, CALIBRATION, INSPECTION
+
+  // Schedule Information
+  scheduledDate DateTime?
+  completedDate DateTime?
+
+  // Issue/Problem
+  issueReported   String? @db.Text
+  issueReportedBy String?
+  issueReportedAt DateTime?
+
+  // Work Performed
+  workPerformed   String? @db.Text
+  partsReplaced   String? @db.Text
+  recommendations String? @db.Text
+
+  // Service Provider
+  serviceProvider String?
+  technicianName  String?
+  technicianPhone String?
+
+  // Cost
+  laborCost Float @default(0)
+  partsCost Float @default(0)
+  totalCost Float @default(0)
+
+  // Billing
+  invoiceNumber String?
+  invoiceDate   DateTime?
+
+  // Status
+  status String @default("SCHEDULED") // SCHEDULED, IN_PROGRESS, COMPLETED, CANCELLED
+
+  // Downtime
+  downtimeStart DateTime?
+  downtimeEnd   DateTime?
+  downtimeHours Float?
+
+  // Next Maintenance
+  nextMaintenanceDate DateTime?
+
+  // Performed By
+  performedBy   String?
+  performedById String?
+
+  // Approved By
+  approvedBy   String?
+  approvedById String?
+  approvedAt   DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([tenantId, assetId])
+  @@index([tenantId, status])
+  @@index([tenantId, maintenanceDate])
+  @@index([tenantId, nextMaintenanceDate])
+  @@index([assetId])
+  @@index([maintenanceNumber])
+  @@index([scheduledDate])
+  @@index([nextMaintenanceDate])
+  @@map("asset_maintenance")
+}

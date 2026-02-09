@@ -35,6 +35,7 @@ export class TenantProvisioningService {
    * Provision database for isolated tenant
    *
    * @param tenant - Tenant record
+   * @param performedBy - User ID performing the action
    * @returns Provisioning result
    *
    * Business Logic:
@@ -45,7 +46,10 @@ export class TenantProvisioningService {
    * Validations:
    * - Tenant must have isolated deployment model
    */
-  static async provisionDatabase(tenant: Tenant): Promise<ProvisioningResult> {
+  static async provisionDatabase(
+    tenant: Tenant,
+    performedBy: string,
+  ): Promise<ProvisioningResult> {
     const timer = TenantOperationLogger.createTimer();
     timer.start();
 
@@ -75,7 +79,7 @@ export class TenantProvisioningService {
 
         // Log to audit system
         await AuditService.logAction(
-          "system",
+          performedBy,
           "provision_failed",
           "database",
           tenant.id,
@@ -114,7 +118,7 @@ export class TenantProvisioningService {
 
       // Log to audit system
       await AuditService.logAction(
-        "system",
+        performedBy,
         "provision_failed",
         "database",
         tenant.id,
@@ -141,6 +145,7 @@ export class TenantProvisioningService {
    *
    * @param tenant - Tenant record
    * @param connectionString - Database connection string
+   * @param performedBy - User ID performing the action
    * @returns Promise<void>
    *
    * Business Logic:
@@ -151,6 +156,7 @@ export class TenantProvisioningService {
   static async runMigrations(
     tenant: Tenant,
     connectionString: string,
+    performedBy: string,
   ): Promise<void> {
     const timer = TenantOperationLogger.createTimer();
     timer.start();
@@ -201,7 +207,7 @@ export class TenantProvisioningService {
 
       // Log to audit system
       await AuditService.logAction(
-        "system",
+        performedBy,
         "migration_failed",
         "database",
         tenant.id,
@@ -231,21 +237,36 @@ export class TenantProvisioningService {
   /**
    * Determine schema type based on tenant
    *
+   * Priority order:
+   * 1. Hospital → hospital schema
+   * 2. Diagnostic Center → diagnostic schema
+   * 3. Clinic with Dental specialty → dental schema
+   * 4. Other clinics → application schema (legacy fallback)
+   *
    * @param tenant - Tenant record
-   * @returns Schema type (diagnostic, application, dental)
+   * @returns Schema type (hospital, diagnostic, dental, application)
    */
   static async determineSchema(tenant: Tenant): Promise<SchemaType> {
+    // Priority 1: Hospital
+    if (tenant.type === "hospital") {
+      return "hospital";
+    }
+
+    // Priority 2: Diagnostic Center
     if (tenant.type === "diagnostic_center") {
       return "diagnostic";
     }
 
+    // Priority 3: Clinic with specialty routing
     if (tenant.type === "clinic") {
       const specialty = await this.detectSpecialty(tenant.id);
       if (specialty === "Dental") {
         return "dental";
       }
+      // Future: Add other specialty schemas here
     }
 
+    // Legacy fallback
     return "application";
   }
 

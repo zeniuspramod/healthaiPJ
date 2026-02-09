@@ -1,0 +1,426 @@
+// Patient and Family Management Models
+// This file contains Patient, Family, PatientContact, and EmergencyContact models
+// for the India Hospital Schema with India-specific features
+
+// ============================================================================
+// FAMILY MODEL
+// ============================================================================
+
+model Family {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Family Information
+  familyName String // Family surname or household name
+  familyCode String? // Optional unique code for the family
+
+  // Family Head
+  familyHeadId String? // Patient ID of the family head
+
+  // Address (shared by family)
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+  country String  @default("India")
+
+  // Status
+  status RecordStatus @default(ACTIVE)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patients Patient[]
+
+  @@unique([tenantId, familyCode])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([familyHeadId])
+  @@map("families")
+}
+
+// ============================================================================
+// PATIENT MODEL
+// ============================================================================
+
+model Patient {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Demographics
+  firstName  String
+  middleName String?
+  lastName   String
+
+  // Multi-lingual Name Support (India-specific)
+  firstNameLocal  String? // Name in local language (Hindi, Tamil, etc.)
+  middleNameLocal String?
+  lastNameLocal   String?
+  preferredName   String? // Nickname or preferred name
+
+  // Personal Information
+  dateOfBirth   DateTime
+  gender        Gender
+  bloodGroup    String?
+  maritalStatus String? // single, married, divorced, widowed
+
+  // India-specific Identifiers
+  aadhaarNumber String? @unique // 12-digit Aadhaar number (DEPRECATED: use encrypted fields below)
+
+  // Aadhaar Encryption Fields (UIDAI compliance)
+  // Plaintext Aadhaar is never stored; these fields replace aadhaarNumber for new records
+  aadhaarEncrypted String? @db.Text // AES-256 encrypted Aadhaar number
+  aadhaarIndex     String?          // Blind index for searching without decryption
+  aadhaarMasked    String?          // Masked display format: XXXX-XXXX-1234
+
+  abhaId        String? @unique // Ayushman Bharat Health Account ID
+  abhaAddress   String? // ABHA address (e.g., username@abdm)
+  abhaLinked    Boolean @default(false)
+
+  // Contact Information
+  phone          String
+  alternatePhone String?
+  email          String?
+  whatsappNumber String? // May be different from phone
+
+  // Address
+  address String
+  city    String
+  state   String
+  pincode String
+  country String @default("India")
+
+  // Family Relationship
+  familyId       String?
+  relationToHead String? // self, spouse, child, parent, sibling, grandparent, grandchild, other
+
+  // Language Preference
+  primaryLanguage   String  @default("en") // en, hi, ta, te, bn, mr, gu, kn, ml, pa, etc.
+  secondaryLanguage String? // Optional secondary language
+
+  // Communication Preferences
+  preferredContactMethod String  @default("phone") // phone, whatsapp, sms, email, app_notification
+  allowWhatsApp          Boolean @default(true) // Consent for WhatsApp communication
+  allowSMS               Boolean @default(true) // Consent for SMS communication
+  allowEmail             Boolean @default(true) // Consent for email communication
+  allowAppNotifications  Boolean @default(true) // Consent for app push notifications
+  allowMarketingComms    Boolean @default(false) // Consent for marketing communications
+  doNotDisturb           Boolean @default(false) // Do not disturb flag
+  dndStartTime           String? // DND start time (e.g., "22:00")
+  dndEndTime             String? // DND end time (e.g., "08:00")
+
+  // Patient Type
+  isWalkIn    Boolean @default(false) // Walk-in patient without pre-registration
+  patientType String  @default("general") // general, vip, staff, corporate, insurance, government
+
+  // Medical Information
+  allergies          String? @db.Text // Comma-separated or JSON
+  chronicConditions  String? @db.Text // Comma-separated or JSON
+  currentMedications String? @db.Text // Comma-separated or JSON
+
+  // Insurance Information
+  hasInsurance          Boolean @default(false)
+  insurancePolicyNumber String?
+  insuranceProvider     String?
+
+  // GST Information (for B2B transactions)
+  gstin String? // GSTIN for GST compliance (for business patients)
+
+  // Government Scheme
+  hasGovernmentScheme  Boolean               @default(false)
+  governmentSchemeType GovernmentSchemeType?
+  governmentSchemeId   String?
+
+  // Corporate
+  isCorporatePatient Boolean @default(false)
+  corporateId        String?
+  employeeId         String?
+
+  // Photo
+  photoUrl String?
+
+  // Status
+  status       RecordStatus @default(ACTIVE)
+  isDeceased   Boolean      @default(false)
+  deceasedDate DateTime?
+
+  // Registration
+  registrationNumber String?  @unique // Hospital-specific patient registration number
+  registrationDate   DateTime @default(now())
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  family               Family?               @relation(fields: [familyId], references: [id], onDelete: SetNull)
+  contacts             PatientContact[]
+  emergencyContacts    EmergencyContact[]
+  documents            PatientDocument[]
+  socialHistory        PatientSocialHistory?
+  socialHistoryRecords SocialHistoryRecord[]
+
+  @@unique([tenantId, registrationNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, patientType])
+  @@index([aadhaarNumber])
+  @@index([aadhaarIndex])
+  @@index([abhaId])
+  @@index([phone])
+  @@index([email])
+  @@index([familyId])
+  @@index([registrationNumber])
+  @@index([dateOfBirth])
+  @@index([firstName, lastName])
+  @@map("patients")
+}
+
+// ============================================================================
+// PATIENT CONTACT MODEL
+// ============================================================================
+
+model PatientContact {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Contact Information
+  contactType  String // primary, secondary, guardian, caretaker, relative
+  name         String
+  relationship String // father, mother, spouse, child, sibling, friend, etc.
+
+  // Contact Details
+  phone          String
+  alternatePhone String?
+  email          String?
+  whatsappNumber String?
+
+  // Address (if different from patient)
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+  country String  @default("India")
+
+  // Guardian Information (for minors or dependents)
+  isGuardian       Boolean @default(false)
+  guardianIdType   String? // aadhaar, pan, driving_license, passport
+  guardianIdNumber String?
+
+  // Status
+  isPrimary Boolean @default(false)
+  isActive  Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([phone])
+  @@map("patient_contacts")
+}
+
+// ============================================================================
+// EMERGENCY CONTACT MODEL
+// ============================================================================
+
+model EmergencyContact {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Contact Information
+  name         String
+  relationship String // father, mother, spouse, child, sibling, friend, etc.
+
+  // Contact Details
+  phone          String
+  alternatePhone String?
+  email          String?
+  whatsappNumber String?
+
+  // Address
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+  country String  @default("India")
+
+  // Priority
+  priority Int @default(1) // 1 = primary, 2 = secondary, etc.
+
+  // Availability
+  availableAlways Boolean @default(true)
+  availableFrom   String? // Time range if not always available
+  availableTo     String?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([priority])
+  @@index([phone])
+  @@map("emergency_contacts")
+}
+
+// ============================================================================
+// PATIENT DOCUMENT MODEL
+// ============================================================================
+
+model PatientDocument {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Document Information
+  documentType String // aadhaar, pan, driving_license, passport, voter_id, ration_card, birth_certificate, insurance_card, government_scheme_card, other
+  documentName String // Display name for the document
+
+  // Document Details
+  documentNumber   String? // Document ID/number (e.g., Aadhaar number, PAN number)
+  issueDate        DateTime?
+  expiryDate       DateTime?
+  issuingAuthority String? // Issuing authority or organization
+
+  // File Storage
+  fileUrl      String // URL to the stored document file (S3, Azure Blob, etc.)
+  fileName     String // Original file name
+  fileSize     Int? // File size in bytes
+  mimeType     String? // image/jpeg, image/png, application/pdf, etc.
+  thumbnailUrl String? // Thumbnail URL for quick preview
+
+  // Document Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified the document
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // OCR/Extraction (if applicable)
+  extractedData Json? // Extracted data from document (e.g., name, DOB, address from Aadhaar)
+  ocrConfidence Float? // OCR confidence score (0-1)
+
+  // Document Category
+  category String @default("identity") // identity, address_proof, age_proof, insurance, medical, other
+
+  // Status
+  isActive  Boolean @default(true)
+  isPrimary Boolean @default(false) // Primary document for this type
+
+  // Privacy & Compliance
+  isSensitive Boolean @default(true) // Mark sensitive documents for access control
+  accessLog   Json? // Track who accessed this document and when
+
+  // Timestamps
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  uploadedBy String? // User ID who uploaded the document
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([documentType])
+  @@index([documentNumber])
+  @@index([isVerified])
+  @@index([category])
+  @@map("patient_documents")
+}
+
+// ============================================================================
+// PATIENT SOCIAL HISTORY MODEL (Current Snapshot)
+// ============================================================================
+
+model PatientSocialHistory {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String @unique
+
+  // Lifestyle Factors (structured enums)
+  smokingStatus     String? // never, former, current, unknown
+  alcoholUse        String? // never, occasional, moderate, heavy, unknown
+  tobaccoUse        String? // never, former, current, unknown
+  substanceUse      String? // none, former, current, unknown
+  dietType          String? // vegetarian, non_vegetarian, vegan, eggetarian, other
+  exerciseFrequency String? // sedentary, light, moderate, active, very_active
+  sleepDuration     String? // less_than_5h, 5_to_6h, 6_to_7h, 7_to_8h, more_than_8h
+
+  // Social Determinants
+  occupation         String? // Free text
+  educationLevel     String? // none, primary, secondary, graduate, postgraduate, other
+  housingStatus      String? // owned, rented, homeless, assisted_living, other
+  financialStability String? // stable, moderate, unstable, unknown
+
+  // Free text for additional notes
+  socialNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@map("patient_social_histories")
+}
+
+// ============================================================================
+// SOCIAL HISTORY RECORD MODEL (Historical Change Tracking)
+// ============================================================================
+
+model SocialHistoryRecord {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Snapshot of all fields at time of recording
+  smokingStatus      String?
+  alcoholUse         String?
+  tobaccoUse         String?
+  substanceUse       String?
+  dietType           String?
+  exerciseFrequency  String?
+  sleepDuration      String?
+  occupation         String?
+  educationLevel     String?
+  housingStatus      String?
+  financialStability String?
+  socialNotes        String? @db.Text
+
+  // Recording metadata
+  recordedAt DateTime @default(now())
+  recordedBy String // User ID who recorded this snapshot
+  changeNote String? // Optional note about what changed and why
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  // Relations
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([recordedAt])
+  @@index([recordedBy])
+  @@map("social_history_records")
+}

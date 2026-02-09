@@ -4,11 +4,45 @@ import {
   getTenantContext,
   getDiagnosticTenantContext,
   getDentalTenantContext,
+  getHospitalTenantContext,
   ManagementTypes,
 } from "@healthai/database";
 import { AuthIdentityService } from "./auth-identity-service";
 import { UserValidationService } from "../validation/user-validation-service";
 import bcrypt from "bcryptjs";
+
+// ---------------------------------------------------------------------------
+// CONSTANTS — Hospital Staff Provisioning Defaults
+// ---------------------------------------------------------------------------
+
+const HOSPITAL_STAFF_DEFAULTS = {
+  category: "admin",
+  employmentType: "full_time",
+  designation: "Hospital Administrator",
+  status: "active",
+} as const;
+
+const EMPLOYEE_ID_PREFIX = "EMP";
+const EMPLOYEE_ID_PAD_LENGTH = 4;
+const HOSPITAL_ADMIN_ROLE_NAME = "admin";
+
+/** Minimal Prisma client shape needed by hospital staff provisioning helpers */
+interface HospitalStaffDb {
+  staffMember: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    findFirst: (...args: any[]) => Promise<{ employeeId: string } | null>;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    create: (...args: any[]) => Promise<unknown>;
+  };
+  role: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    findUnique: (...args: any[]) => Promise<{ id: string } | null>;
+  };
+  userRole: {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    create: (...args: any[]) => Promise<unknown>;
+  };
+}
 
 export interface CreateUserInput {
   email: string;
@@ -17,7 +51,7 @@ export interface CreateUserInput {
   lastName: string;
   role: string;
   tenantId?: string;
-  portal: string; // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
+  portal: string; // 'super_admin' | 'tenant' | 'hospital' | 'patient' | 'diagnostic'
 
   // Additional profile fields
   phone?: string;
@@ -146,6 +180,18 @@ export class UserCreationService {
     return tenant.specialties.some((ts) => ts.specialty.name === "Dental");
   }
 
+  /**
+   * Check if a tenant is a hospital
+   * Used to determine which database context to use (hospital vs application)
+   */
+  private static async isHospital(tenantId: string): Promise<boolean> {
+    const tenant = await managementDb.tenant.findUnique({
+      where: { id: tenantId },
+      select: { type: true },
+    });
+    return tenant?.type === "hospital";
+  }
+
   private static async createProfileInTargetDb(
     input: CreateUserInput,
   ): Promise<string> {
@@ -196,6 +242,61 @@ export class UserCreationService {
           isActive: true,
         },
       });
+      return user.id;
+    }
+
+    // Hospital User Profile (must check BEFORE dental clinic)
+    if (input.tenantId && (await this.isHospital(input.tenantId))) {
+      console.log(
+        `[UserCreation] Creating user in HOSPITAL database for tenant: ${input.tenantId}`,
+      );
+      const { db } = await getHospitalTenantContext(input.tenantId);
+
+      // Check if user already exists in hospital DB to avoid unique constraint error
+      // Hospital schema uses composite unique on [tenantId, email]
+      const existingUser = await db.user.findUnique({
+        where: {
+          tenantId_email: {
+            tenantId: input.tenantId,
+            email: input.email,
+          },
+        },
+      });
+
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in hospital DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      const user = await db.user.create({
+        data: {
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+          tenantId: input.tenantId,
+          phone: input.phone || "",
+          isActive: true,
+          isVerified: false,
+        },
+      });
+
+      // Provision StaffMember + admin UserRole for the hospital admin (Req 2.1, 2.2)
+      try {
+        await this.provisionHospitalStaff(db, input, user.id);
+      } catch (staffError) {
+        console.error(
+          `[UserCreation] StaffMember/UserRole creation failed. Rolling back hospital user ${user.id}`,
+          staffError,
+        );
+        await this.rollbackProfile(input, user.id);
+        throw staffError;
+      }
+
+      console.log(
+        `[UserCreation] Successfully created user + staff in hospital DB: ${user.id}`,
+      );
       return user.id;
     }
 
@@ -286,6 +387,84 @@ export class UserCreationService {
     throw new Error("Invalid Target for User Creation");
   }
 
+  /**
+   * Generate the next sequential employee ID for a hospital tenant.
+   * Replicates StaffMemberRepository.getNextEmployeeId() logic inline
+   * since we cannot import from the hospital app into the shared package.
+   */
+  private static async generateNextEmployeeId(
+    db: Pick<HospitalStaffDb, "staffMember">,
+    tenantId: string,
+  ): Promise<string> {
+    const year = new Date().getFullYear();
+    const prefix = `${EMPLOYEE_ID_PREFIX}-${year}-`;
+
+    const lastEmployee = await db.staffMember.findFirst({
+      where: { tenantId, employeeId: { startsWith: prefix } },
+      orderBy: { employeeId: "desc" },
+      select: { employeeId: true },
+    });
+
+    let nextNumber = 1;
+    if (lastEmployee?.employeeId) {
+      const parts = lastEmployee.employeeId.split("-");
+      const lastNumber = parseInt(parts[parts.length - 1], 10);
+      if (!isNaN(lastNumber)) {
+        nextNumber = lastNumber + 1;
+      }
+    }
+
+    return `${prefix}${String(nextNumber).padStart(EMPLOYEE_ID_PAD_LENGTH, "0")}`;
+  }
+
+  /**
+   * Create StaffMember + admin UserRole for a newly created hospital User.
+   * Called during super-admin tenant provisioning to ensure the admin
+   * is fully provisioned from day one (Requirement 2.1, 2.2).
+   */
+  private static async provisionHospitalStaff(
+    db: HospitalStaffDb,
+    input: CreateUserInput,
+    userId: string,
+  ): Promise<void> {
+    const tenantId = input.tenantId!;
+
+    const employeeId = await this.generateNextEmployeeId(db, tenantId);
+
+    await db.staffMember.create({
+      data: {
+        tenantId,
+        userId,
+        employeeId,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        phone: input.phone || "",
+        category: HOSPITAL_STAFF_DEFAULTS.category,
+        employmentType: HOSPITAL_STAFF_DEFAULTS.employmentType,
+        designation: HOSPITAL_STAFF_DEFAULTS.designation,
+        joiningDate: new Date(),
+        status: HOSPITAL_STAFF_DEFAULTS.status,
+      },
+    });
+
+    const adminRole = await db.role.findUnique({
+      where: { tenantId_name: { tenantId, name: HOSPITAL_ADMIN_ROLE_NAME } },
+    });
+
+    if (adminRole) {
+      await db.userRole.create({
+        data: {
+          tenantId,
+          userId,
+          roleId: adminRole.id,
+          assignedBy: userId,
+          assignedAt: new Date(),
+          isActive: true,
+        },
+      });
+    }
+  }
+
   private static async reactivateProfile(
     input: CreateUserInput,
     userId: string,
@@ -298,6 +477,13 @@ export class UserCreationService {
         });
       } else if (input.portal === "diagnostic" && input.tenantId) {
         const { db } = await getDiagnosticTenantContext(input.tenantId);
+        await db.user.update({
+          where: { id: userId },
+          data: { isActive: true },
+        });
+      } else if (input.tenantId && (await this.isHospital(input.tenantId))) {
+        console.log(`[UserCreation] Reactivating user in HOSPITAL database`);
+        const { db } = await getHospitalTenantContext(input.tenantId);
         await db.user.update({
           where: { id: userId },
           data: { isActive: true },
@@ -335,6 +521,10 @@ export class UserCreationService {
         await managementDb.superAdmin.delete({ where: { id: userId } });
       } else if (input.portal === "diagnostic" && input.tenantId) {
         const { db } = await getDiagnosticTenantContext(input.tenantId);
+        await db.user.delete({ where: { id: userId } });
+      } else if (input.tenantId && (await this.isHospital(input.tenantId))) {
+        console.log(`[UserCreation] Rolling back user in HOSPITAL database`);
+        const { db } = await getHospitalTenantContext(input.tenantId);
         await db.user.delete({ where: { id: userId } });
       } else if (
         input.tenantId &&

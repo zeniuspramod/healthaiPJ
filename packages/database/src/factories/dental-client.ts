@@ -204,8 +204,20 @@ export async function disconnectDentalClients() {
   console.log("[Dental DB Factory] All dental clients disconnected");
 }
 
-// Handle process termination
-if (typeof process !== "undefined") {
+/**
+ * Registers process termination handlers for dental clients
+ * Should be called once during application startup
+ *
+ * @example
+ * ```typescript
+ * // In your app's main entry point (e.g., server.ts or app startup)
+ * import { registerDentalDisconnectHandlers } from '@healthai/database'
+ * registerDentalDisconnectHandlers()
+ * ```
+ */
+export function registerDentalDisconnectHandlers() {
+  if (typeof process === "undefined") return;
+
   process.on("beforeExit", async () => {
     await disconnectDentalClients();
   });

@@ -1,0 +1,487 @@
+// Clinical Records Models
+// This file contains MedicalRecord, Prescription, Vitals, Diagnosis, TreatmentPlan, and ProgressNote models
+// for the India Hospital Schema with multi-lingual support and ICD-10 codes
+
+// ============================================================================
+// MEDICAL RECORD MODEL
+// ============================================================================
+
+model MedicalRecord {
+  id        String @id @default(cuid())
+  tenantId  String
+  patientId String
+
+  // Record Information
+  recordNumber String   @unique // Unique medical record number (MRN)
+  recordType   String // consultation, admission, emergency, procedure, investigation, other
+  recordDate   DateTime @default(now())
+
+  // Visit/Encounter Information
+  visitId      String? // Link to appointment or admission
+  visitType    String? // opd, ipd, emergency, teleconsult
+  departmentId String? // Department where record was created
+  providerId   String? // Doctor/provider who created the record
+  providerName String? // Provider name for quick reference
+
+  // Chief Complaint
+  chiefComplaint         String  @db.Text // Primary reason for visit
+  chiefComplaintLocal    String? @db.Text // Chief complaint in local language
+  chiefComplaintLanguage String? // Language code (hi, ta, te, etc.)
+
+  // History
+  historyOfPresentIllness String? @db.Text // HPI
+  pastMedicalHistory      String? @db.Text // PMH
+  pastSurgicalHistory     String? @db.Text // PSH
+  familyHistory           String? @db.Text // Family medical history
+  socialHistory           String? @db.Text // Social history (smoking, alcohol, etc.)
+  allergies               String? @db.Text // Known allergies
+  currentMedications      String? @db.Text // Current medications
+
+  // Physical Examination
+  generalExamination  String? @db.Text // General appearance, vitals, etc.
+  systemicExamination String? @db.Text // System-wise examination findings
+
+  // Clinical Notes
+  clinicalNotes      String?   @db.Text // Main clinical notes
+  clinicalNotesLocal String?   @db.Text // Clinical notes in local language
+  notesLanguage      String? // Language code for notes
+  translatedFrom     String? // Original language if translated
+  translatedBy       String? // User ID who translated
+  translatedAt       DateTime?
+
+  // Assessment and Plan
+  assessment            String?   @db.Text // Clinical assessment
+  differentialDiagnosis String?   @db.Text // Differential diagnoses
+  plan                  String?   @db.Text // Treatment plan
+  followUpInstructions  String?   @db.Text // Follow-up instructions
+  followUpDate          DateTime?
+
+  // Investigations Ordered
+  investigationsOrdered String? @db.Text // Lab tests, imaging, etc. ordered
+
+  // Referrals
+  referralRequired Boolean   @default(false)
+  referralTo       String? // Specialist or facility referred to
+  referralReason   String?   @db.Text
+  referralDate     DateTime?
+
+  // Attachments
+  attachments Json? // Array of file URLs (images, PDFs, etc.)
+
+  // Multi-lingual Support
+  primaryLanguage     String   @default("en") // Primary language of the record
+  availableLanguages  String[] // Languages in which record is available
+  requiresTranslation Boolean  @default(false)
+
+  // Status
+  status         RecordStatus @default(ACTIVE)
+  isConfidential Boolean      @default(false) // Mark sensitive records
+  isSigned       Boolean      @default(false) // Digital signature by provider
+  signedBy       String? // Provider ID who signed
+  signedAt       DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the record
+
+  // Relations
+  vitals         Vital[]
+  diagnoses      Diagnosis[]
+  prescriptions  Prescription[]
+  treatmentPlans TreatmentPlan[]
+  progressNotes  ProgressNote[]
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([recordNumber])
+  @@index([recordDate])
+  @@index([visitId])
+  @@index([providerId])
+  @@index([departmentId])
+  @@index([status])
+  @@index([recordType])
+  @@map("medical_records")
+}
+
+// ============================================================================
+// VITAL SIGNS MODEL
+// ============================================================================
+
+model Vital {
+  id              String  @id @default(cuid())
+  tenantId        String
+  patientId       String
+  medicalRecordId String?
+
+  // Vital Signs
+  temperature            Float? // In Celsius
+  temperatureUnit        String @default("C") // C or F
+  bloodPressureSystolic  Int? // mmHg
+  bloodPressureDiastolic Int? // mmHg
+  heartRate              Int? // beats per minute
+  respiratoryRate        Int? // breaths per minute
+  oxygenSaturation       Float? // SpO2 percentage
+  weight                 Float? // In kg
+  weightUnit             String @default("kg") // kg or lbs
+  height                 Float? // In cm
+  heightUnit             String @default("cm") // cm or inches
+  bmi                    Float? // Calculated BMI
+  headCircumference      Float? // For pediatric patients (cm)
+  waistCircumference     Float? // In cm
+  hipCircumference       Float? // In cm
+  waistHipRatio          Float? // Calculated ratio
+
+  // Pain Assessment
+  painScore    Int? // 0-10 scale
+  painLocation String? // Body location of pain
+  painType     String? // Sharp, dull, throbbing, etc.
+
+  // Blood Glucose
+  bloodGlucose     Float? // mg/dL
+  bloodGlucoseType String? // fasting, random, post_prandial
+
+  // Additional Vitals
+  peakFlowRate     Float? // For respiratory assessment (L/min)
+  pupilResponse    String? // PERRLA or other assessment
+  consciousness    String? // Alert, drowsy, unconscious, etc.
+  glasgowComaScale Int? // GCS score (3-15)
+
+  // Measurement Context
+  measuredAt          DateTime @default(now())
+  measuredBy          String? // Staff ID who measured
+  measurementLocation String? // OPD, IPD, Emergency, etc.
+  position            String? // Sitting, standing, lying down
+  notes               String?  @db.Text // Additional notes
+
+  // Alerts
+  isAbnormal Boolean  @default(false)
+  alertFlags String[] // Array of alert types (high_bp, low_spo2, etc.)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  medicalRecord MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([medicalRecordId])
+  @@index([tenantId, patientId])
+  @@index([measuredAt])
+  @@index([isAbnormal])
+  @@map("vitals")
+}
+
+// ============================================================================
+// DIAGNOSIS MODEL
+// ============================================================================
+
+model Diagnosis {
+  id              String  @id @default(cuid())
+  tenantId        String
+  patientId       String
+  medicalRecordId String?
+
+  // Diagnosis Information
+  diagnosisCode        String // ICD-10 code
+  diagnosisName        String // Diagnosis name
+  diagnosisDescription String? @db.Text // Detailed description
+
+  // ICD-10 Details
+  icd10Code     String // Full ICD-10 code (e.g., E11.9)
+  icd10Category String? // ICD-10 category (e.g., E11)
+  icd10Chapter  String? // ICD-10 chapter (e.g., Endocrine diseases)
+
+  // Diagnosis Type
+  diagnosisType String // primary, secondary, differential, provisional, confirmed, ruled_out
+  isPrimary     Boolean @default(false)
+
+  // Clinical Details
+  severity     String? // mild, moderate, severe, critical
+  onset        String? // acute, chronic, subacute
+  onsetDate    DateTime?
+  status       String    @default("active") // active, resolved, chronic, recurrent
+  resolvedDate DateTime?
+
+  // Multi-lingual Support
+  diagnosisNameLocal String? // Diagnosis name in local language
+  language           String? // Language code
+
+  // Clinical Notes
+  clinicalNotes String? @db.Text // Additional clinical notes
+  complications String? @db.Text // Known complications
+
+  // Provider Information
+  diagnosedBy String? // Provider ID who made the diagnosis
+  diagnosedAt DateTime  @default(now())
+  confirmedBy String? // Provider ID who confirmed diagnosis
+  confirmedAt DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  medicalRecord MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([medicalRecordId])
+  @@index([tenantId, patientId])
+  @@index([icd10Code])
+  @@index([diagnosisType])
+  @@index([status])
+  @@index([diagnosedAt])
+  @@map("diagnoses")
+}
+
+// ============================================================================
+// PRESCRIPTION MODEL
+// ============================================================================
+
+model Prescription {
+  id              String  @id @default(cuid())
+  tenantId        String
+  patientId       String
+  medicalRecordId String?
+
+  // Prescription Information
+  prescriptionNumber String    @unique // Unique prescription number
+  prescriptionDate   DateTime  @default(now())
+  validUntil         DateTime? // Prescription validity
+
+  // Provider Information
+  providerId                 String // Doctor who prescribed
+  providerName               String // Doctor name for quick reference
+  providerRegistrationNumber String? // Medical council registration number
+  providerSignature          String? // Digital signature URL
+
+  // Medication Details
+  medicationId   String? // Link to medication master
+  medicationName String // Generic or brand name
+  genericName    String? // Generic name if brand prescribed
+  brandName      String? // Brand name if generic prescribed
+
+  // Dosage
+  dosage        String // e.g., "500mg", "10ml"
+  dosageForm    String // tablet, capsule, syrup, injection, cream, etc.
+  route         String // oral, iv, im, topical, etc.
+  frequency     String // e.g., "twice daily", "every 6 hours"
+  frequencyCode String? // Standardized code (BD, TDS, QID, etc.)
+  duration      String // e.g., "7 days", "2 weeks"
+  durationDays  Int? // Duration in days for calculations
+
+  // Instructions
+  instructions         String   @db.Text // How to take the medication
+  instructionsLocal    String?  @db.Text // Instructions in local language
+  instructionsLanguage String? // Language code
+  beforeFood           Boolean? // Take before food
+  afterFood            Boolean? // Take after food
+  withFood             Boolean? // Take with food
+  specialInstructions  String?  @db.Text // Any special instructions
+
+  // Quantity
+  quantity     Int // Number of units to dispense
+  quantityUnit String // tablets, capsules, ml, etc.
+  refills      Int    @default(0) // Number of refills allowed
+
+  // Drug Schedule (India-specific)
+  drugSchedule DrugSchedule? // H, H1, X, GENERAL
+
+  // Drug Interaction Checking
+  hasInteractions      Boolean   @default(false)
+  interactionWarnings  String?   @db.Text // Warnings about drug interactions
+  interactionSeverity  String? // low, moderate, high, severe
+  interactionCheckedAt DateTime?
+  interactionCheckedBy String? // User ID who checked
+
+  // Substitution
+  substitutionAllowed Boolean @default(true)
+  substitutionNotes   String? @db.Text
+
+  // Status
+  status             String    @default("active") // active, completed, discontinued, cancelled
+  isDispensed        Boolean   @default(false)
+  dispensedAt        DateTime?
+  dispensedBy        String? // Pharmacist ID
+  discontinuedAt     DateTime?
+  discontinuedBy     String? // Provider ID
+  discontinuedReason String?   @db.Text
+
+  // Multi-lingual Support
+  primaryLanguage String @default("en")
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  medicalRecord MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([medicalRecordId])
+  @@index([tenantId, patientId])
+  @@index([prescriptionNumber])
+  @@index([prescriptionDate])
+  @@index([providerId])
+  @@index([medicationId])
+  @@index([status])
+  @@index([drugSchedule])
+  @@map("prescriptions")
+}
+
+// ============================================================================
+// TREATMENT PLAN MODEL
+// ============================================================================
+
+model TreatmentPlan {
+  id              String  @id @default(cuid())
+  tenantId        String
+  patientId       String
+  medicalRecordId String?
+
+  // Plan Information
+  planName        String // Name/title of the treatment plan
+  planDescription String @db.Text // Detailed description
+  planType        String // medical, surgical, rehabilitation, palliative, preventive
+
+  // Goals
+  treatmentGoals  String  @db.Text // Goals of the treatment
+  expectedOutcome String? @db.Text // Expected outcome
+
+  // Timeline
+  startDate         DateTime  @default(now())
+  endDate           DateTime?
+  estimatedDuration String? // e.g., "3 months", "6 weeks"
+  durationDays      Int? // Duration in days
+
+  // Treatment Components
+  medications    String? @db.Text // List of medications
+  procedures     String? @db.Text // Procedures to be performed
+  therapies      String? @db.Text // Therapies (physio, occupational, etc.)
+  investigations String? @db.Text // Required investigations
+  dietPlan       String? @db.Text // Dietary recommendations
+  lifestyle      String? @db.Text // Lifestyle modifications
+
+  // Monitoring
+  monitoringParameters String?   @db.Text // Parameters to monitor
+  followUpSchedule     String?   @db.Text // Follow-up schedule
+  nextReviewDate       DateTime?
+
+  // Multi-lingual Support
+  planNameLocal        String? // Plan name in local language
+  planDescriptionLocal String? @db.Text // Description in local language
+  language             String? // Language code
+
+  // Provider Information
+  createdBy  String // Provider ID who created the plan
+  approvedBy String? // Provider ID who approved
+  approvedAt DateTime?
+
+  // Status
+  status             String    @default("active") // active, completed, discontinued, on_hold
+  isActive           Boolean   @default(true)
+  completedAt        DateTime?
+  discontinuedAt     DateTime?
+  discontinuedReason String?   @db.Text
+
+  // Progress Tracking
+  progressPercentage Int       @default(0) // 0-100
+  lastReviewedAt     DateTime?
+  lastReviewedBy     String? // Provider ID
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  medicalRecord MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([medicalRecordId])
+  @@index([tenantId, patientId])
+  @@index([startDate])
+  @@index([endDate])
+  @@index([status])
+  @@index([nextReviewDate])
+  @@map("treatment_plans")
+}
+
+// ============================================================================
+// PROGRESS NOTE MODEL
+// ============================================================================
+
+model ProgressNote {
+  id              String  @id @default(cuid())
+  tenantId        String
+  patientId       String
+  medicalRecordId String?
+
+  // Note Information
+  noteType String // daily_progress, nursing_note, doctor_note, discharge_note, transfer_note, consultation_note
+  noteDate DateTime @default(now())
+  noteTime String? // Time of note (HH:MM format)
+
+  // SOAP Format (Subjective, Objective, Assessment, Plan)
+  subjective String? @db.Text // Patient's complaints and symptoms
+  objective  String? @db.Text // Objective findings (vitals, examination)
+  assessment String? @db.Text // Clinical assessment
+  plan       String? @db.Text // Plan of action
+
+  // Free-text Note
+  noteContent      String  @db.Text // Main note content
+  noteContentLocal String? @db.Text // Note in local language
+  noteLanguage     String? // Language code
+
+  // Clinical Details
+  patientCondition String? // stable, improving, deteriorating, critical
+  consciousness    String? // alert, drowsy, unconscious
+  painLevel        Int? // 0-10 scale
+  appetite         String? // good, fair, poor
+  sleep            String? // good, fair, poor, disturbed
+  mobility         String? // ambulatory, bed_ridden, wheelchair
+
+  // Interventions
+  interventionsPerformed String? @db.Text // Interventions done
+  medicationsGiven       String? @db.Text // Medications administered
+  investigationsOrdered  String? @db.Text // Tests ordered
+
+  // Provider Information
+  providerId   String // Provider/nurse who wrote the note
+  providerName String // Provider name for quick reference
+  providerRole String? // doctor, nurse, therapist, etc.
+
+  // Signature
+  isSigned     Boolean   @default(false)
+  signedAt     DateTime?
+  signatureUrl String? // Digital signature URL
+
+  // Attachments
+  attachments Json? // Array of file URLs
+
+  // Status
+  isConfidential Boolean      @default(false)
+  status         RecordStatus @default(ACTIVE)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  medicalRecord MedicalRecord? @relation(fields: [medicalRecordId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([medicalRecordId])
+  @@index([tenantId, patientId])
+  @@index([noteDate])
+  @@index([noteType])
+  @@index([providerId])
+  @@index([status])
+  @@map("progress_notes")
+}

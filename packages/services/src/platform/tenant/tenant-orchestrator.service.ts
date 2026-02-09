@@ -91,7 +91,7 @@ export class TenantOrchestratorService {
 
       // Step 2: Branch based on deployment model
       if (tenant.deploymentModel === "isolated") {
-        await this.handleIsolatedTenantFlow(tenant, enrichedContext);
+        await this.handleIsolatedTenantFlow(tenant, performedBy, enrichedContext);
       } else {
         await this.handleSharedTenantFlow(tenant, enrichedContext);
       }
@@ -150,10 +150,12 @@ export class TenantOrchestratorService {
    * The tenant status can be used to retry provisioning or trigger cleanup.
    *
    * @param tenant - Tenant record
+   * @param performedBy - User ID performing the action
    * @param context - Log context
    */
   private static async handleIsolatedTenantFlow(
     tenant: Tenant,
+    performedBy: string,
     context: LogContext,
   ): Promise<void> {
     TenantOperationLogger.logStep("isolated_tenant_flow_start", context);
@@ -161,7 +163,7 @@ export class TenantOrchestratorService {
     // Step 2a: Provision database
     TenantOperationLogger.logStep("step_2a_provision_database", context);
     const provisioningResult =
-      await TenantProvisioningService.provisionDatabase(tenant);
+      await TenantProvisioningService.provisionDatabase(tenant, performedBy);
 
     if (!provisioningResult.success) {
       throw new Error(
@@ -175,7 +177,7 @@ export class TenantOrchestratorService {
       const connectionString = DatabaseEncryptionService.buildConnectionString(
         provisioningResult.config,
       );
-      await TenantProvisioningService.runMigrations(tenant, connectionString);
+      await TenantProvisioningService.runMigrations(tenant, connectionString, performedBy);
     }
 
     // Step 2c: Seed config

@@ -1,662 +1,1253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dental Portal Theme Comparison</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: #f5f5f5;
-            padding: 20px;
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .header h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            color: #1a1a1a;
-        }
-
-        .header p {
-            color: #666;
-            font-size: 16px;
-        }
-
-        .comparison-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .theme-column {
-            background: white;
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .theme-header {
-            text-align: center;
-            margin-bottom: 30px;
-            padding-bottom: 20px;
-            border-bottom: 2px solid #e5e5e5;
-        }
-
-        .theme-header h2 {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        .theme-header .subtitle {
-            color: #666;
-            font-size: 14px;
-        }
-
-        .section {
-            margin-bottom: 30px;
-        }
-
-        .section-title {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #1a1a1a;
-        }
-
-        /* Color Palette */
-        .color-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .color-swatch {
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            color: white;
-            font-weight: 500;
-            font-size: 12px;
-        }
-
-        .color-swatch .color-name {
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .color-swatch .color-code {
-            opacity: 0.9;
-            font-size: 11px;
-        }
-
-        /* Buttons */
-        .button-grid {
-            display: grid;
-            gap: 10px;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 6px;
-            font-weight: 500;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-        }
-
-        /* Cards */
-        .card {
-            border: 1px solid #e5e5e5;
-            border-radius: 8px;
-            padding: 16px;
-            margin-bottom: 12px;
-        }
-
-        .card-title {
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
-        .card-content {
-            color: #666;
-            font-size: 14px;
-        }
-
-        /* Badges */
-        .badge-grid {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .badge {
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 500;
-        }
-
-        /* Alerts */
-        .alert {
-            padding: 12px 16px;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 500;
-            font-size: 14px;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #e5e5e5;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px var(--primary-light);
-        }
-
-        /* Stats */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .stat-card {
-            padding: 16px;
-            border-radius: 8px;
-            text-align: center;
-        }
-
-        .stat-value {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .stat-label {
-            font-size: 12px;
-            opacity: 0.8;
-        }
-
-        /* Diagnostic Theme (Current) */
-        .diagnostic {
-            --primary: #FF6B35;
-            --primary-light: rgba(255, 107, 53, 0.1);
-            --secondary: #1E3A5F;
-            --accent: #4ECDC4;
-            --success: #10B981;
-            --warning: #F59E0B;
-            --error: #EF4444;
-            --info: #3B82F6;
-        }
-
-        .diagnostic .btn-primary {
-            background: #FF6B35;
-            color: white;
-        }
-
-        .diagnostic .btn-secondary {
-            background: #1E3A5F;
-            color: white;
-        }
-
-        .diagnostic .btn-accent {
-            background: #4ECDC4;
-            color: white;
-        }
-
-        .diagnostic .btn-outline {
-            background: white;
-            color: #FF6B35;
-            border: 2px solid #FF6B35;
-        }
-
-        .diagnostic .card {
-            border-left: 4px solid #FF6B35;
-        }
-
-        .diagnostic .badge-primary {
-            background: #FF6B35;
-            color: white;
-        }
-
-        .diagnostic .badge-accent {
-            background: #4ECDC4;
-            color: white;
-        }
-
-        .diagnostic .badge-success {
-            background: #10B981;
-            color: white;
-        }
-
-        .diagnostic .alert-info {
-            background: rgba(255, 107, 53, 0.1);
-            border-left: 4px solid #FF6B35;
-            color: #1a1a1a;
-        }
-
-        .diagnostic .stat-card {
-            background: linear-gradient(135deg, #FF6B35 0%, #FF8C5F 100%);
-            color: white;
-        }
-
-        /* Dental Theme (Recommended) */
-        .dental {
-            --primary: #4A90E2;
-            --primary-light: rgba(74, 144, 226, 0.1);
-            --secondary: #2C5F8D;
-            --accent: #4ECDC4;
-            --success: #7ED321;
-            --warning: #F5A623;
-            --error: #E85D75;
-            --info: #5DADE2;
-        }
-
-        .dental .btn-primary {
-            background: #4A90E2;
-            color: white;
-        }
-
-        .dental .btn-secondary {
-            background: #2C5F8D;
-            color: white;
-        }
-
-        .dental .btn-accent {
-            background: #4ECDC4;
-            color: white;
-        }
-
-        .dental .btn-outline {
-            background: white;
-            color: #4A90E2;
-            border: 2px solid #4A90E2;
-        }
-
-        .dental .card {
-            border-left: 4px solid #4A90E2;
-        }
-
-        .dental .badge-primary {
-            background: #4A90E2;
-            color: white;
-        }
-
-        .dental .badge-accent {
-            background: #4ECDC4;
-            color: white;
-        }
-
-        .dental .badge-success {
-            background: #7ED321;
-            color: white;
-        }
-
-        .dental .alert-info {
-            background: rgba(74, 144, 226, 0.1);
-            border-left: 4px solid #4A90E2;
-            color: #1a1a1a;
-        }
-
-        .dental .stat-card {
-            background: linear-gradient(135deg, #4A90E2 0%, #5DADE2 100%);
-            color: white;
-        }
-
-        /* Recommendation Badge */
-        .recommended {
-            display: inline-block;
-            background: #10B981;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-left: 10px;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            padding: 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-
-        .footer h3 {
-            margin-bottom: 10px;
-            color: #1a1a1a;
-        }
-
-        .footer p {
-            color: #666;
-            margin-bottom: 20px;
-        }
-
-        .footer-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-
-        .footer-btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 16px;
-            transition: all 0.2s;
-        }
-
-        .footer-btn.diagnostic-choice {
-            background: #FF6B35;
-            color: white;
-        }
-
-        .footer-btn.dental-choice {
-            background: #4A90E2;
-            color: white;
-        }
-
-        .footer-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
-        }
-
-        @media (max-width: 1200px) {
-            .comparison-container {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Portal - Complete Theme & Component Reference</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', sans-serif; }
+    
+    /* Glass morphism effects */
+    .glass-dark {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+    }
+    
+    .glass-futuristic {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      box-shadow: 0 0 20px rgba(6, 182, 212, 0.1), inset 0 0 20px rgba(6, 182, 212, 0.05);
+    }
+    
+    .glow-cyan {
+      box-shadow: 0 0 15px rgba(6, 182, 212, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
+    }
+    
+    .glow-text {
+      text-shadow: 0 0 10px rgba(6, 182, 212, 0.8);
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 15px rgba(6, 182, 212, 0.4); }
+      50% { box-shadow: 0 0 25px rgba(6, 182, 212, 0.6); }
+    }
+    
+    .animate-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+
+    /* Section styling */
+    .theme-section {
+      margin-bottom: 2rem;
+      padding: 1.5rem;
+      border-radius: 1rem;
+    }
+  </style>
 </head>
-<body>
-    <div class="header">
-        <h1>🦷 Dental Portal Theme Comparison</h1>
-        <p>Compare the current Diagnostic theme vs. the recommended Dental-specific theme</p>
+<body class="bg-gray-100 p-6">
+  <h1 class="text-3xl font-bold text-center mb-2 text-gray-800">Hospital Portal - Complete Theme & Component Reference</h1>
+  <p class="text-center text-gray-600 mb-8">All themes, components, font sizes, and density options</p>
+
+  <!-- Table of Contents -->
+  <div class="max-w-[1800px] mx-auto mb-8 bg-white rounded-xl shadow-lg p-6">
+    <h2 class="text-xl font-bold text-gray-800 mb-4">📋 Table of Contents</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
+      <div>
+        <h3 class="font-semibold text-gray-700 mb-2">Themes</h3>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#theme-clinical-light" class="hover:text-blue-600">1. Clinical Light</a></li>
+          <li><a href="#theme-clinical-dark" class="hover:text-blue-600">2. Clinical Dark</a></li>
+          <li><a href="#theme-futuristic" class="hover:text-blue-600">3. Futuristic</a></li>
+          <li><a href="#theme-high-contrast" class="hover:text-blue-600">4. High Contrast</a></li>
+          <li><a href="#theme-zenius" class="hover:text-blue-600">5. Zenius (Orange/Teal)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700 mb-2">Components</h3>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#comp-buttons" class="hover:text-blue-600">Buttons</a></li>
+          <li><a href="#comp-forms" class="hover:text-blue-600">Form Inputs</a></li>
+          <li><a href="#comp-cards" class="hover:text-blue-600">Cards</a></li>
+          <li><a href="#comp-tables" class="hover:text-blue-600">Tables</a></li>
+          <li><a href="#comp-badges" class="hover:text-blue-600">Badges & Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700 mb-2">Typography</h3>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#font-small" class="hover:text-blue-600">Small (14px)</a></li>
+          <li><a href="#font-medium" class="hover:text-blue-600">Medium (16px)</a></li>
+          <li><a href="#font-large" class="hover:text-blue-600">Large (18px)</a></li>
+          <li><a href="#font-xlarge" class="hover:text-blue-600">Extra Large (20px)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-gray-700 mb-2">Density</h3>
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="#density-compact" class="hover:text-blue-600">Compact</a></li>
+          <li><a href="#density-comfortable" class="hover:text-blue-600">Comfortable</a></li>
+          <li><a href="#density-spacious" class="hover:text-blue-600">Spacious</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================================ -->
+  <!-- SECTION 1: THEME PALETTES WITH ALL COMPONENTS -->
+  <!-- ============================================================================ -->
+  
+  <div class="max-w-[1800px] mx-auto mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">🎨 Theme Palettes with Components</h2>
+    
+    <!-- Theme 1: Clinical Light -->
+    <div id="theme-clinical-light" class="theme-section bg-slate-50 border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-slate-800">1. Clinical Light</h3>
+        <span class="text-xs bg-green-500 text-white px-2 py-1 rounded">Default / Recommended</span>
+      </div>
+      <p class="text-sm text-slate-600 mb-4">Clean, professional look for day shifts. Primary: Blue (#1E40AF), Accent: Teal (#0D9488)</p>
+      
+      <!-- Color Palette -->
+      <div class="mb-6">
+        <h4 class="text-sm font-semibold text-slate-700 mb-2">Color Palette</h4>
+        <div class="flex flex-wrap gap-2">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#F8FAFC] border border-slate-300"></div>
+            <span class="text-xs text-slate-600 mt-1">Background</span>
+            <span class="text-xs text-slate-400">#F8FAFC</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#1E293B]"></div>
+            <span class="text-xs text-slate-600 mt-1">Foreground</span>
+            <span class="text-xs text-slate-400">#1E293B</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#1E40AF]"></div>
+            <span class="text-xs text-slate-600 mt-1">Primary</span>
+            <span class="text-xs text-slate-400">#1E40AF</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#0D9488]"></div>
+            <span class="text-xs text-slate-600 mt-1">Accent</span>
+            <span class="text-xs text-slate-400">#0D9488</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#F1F5F9] border border-slate-300"></div>
+            <span class="text-xs text-slate-600 mt-1">Muted</span>
+            <span class="text-xs text-slate-400">#F1F5F9</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#DC2626]"></div>
+            <span class="text-xs text-slate-600 mt-1">Destructive</span>
+            <span class="text-xs text-slate-400">#DC2626</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#E2E8F0] border border-slate-300"></div>
+            <span class="text-xs text-slate-600 mt-1">Border</span>
+            <span class="text-xs text-slate-400">#E2E8F0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Components Preview -->
+      <div class="bg-[#F8FAFC] rounded-xl p-4 border border-[#E2E8F0]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Buttons -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#64748B] uppercase mb-2">Buttons</h5>
+            <div class="space-y-2">
+              <button class="w-full px-4 py-2 bg-[#1E40AF] text-white rounded-lg text-sm font-medium hover:bg-[#1E3A8A]">Primary Button</button>
+              <button class="w-full px-4 py-2 bg-[#F1F5F9] text-[#1E293B] rounded-lg text-sm font-medium hover:bg-[#E2E8F0] border border-[#E2E8F0]">Secondary Button</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#1E40AF] rounded-lg text-sm font-medium hover:bg-[#F1F5F9] border border-[#1E40AF]">Outline Button</button>
+              <button class="w-full px-4 py-2 bg-[#DC2626] text-white rounded-lg text-sm font-medium hover:bg-[#B91C1C]">Destructive</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#1E40AF] rounded-lg text-sm font-medium hover:underline">Ghost/Link</button>
+            </div>
+          </div>
+
+          <!-- Form Inputs -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#64748B] uppercase mb-2">Form Inputs</h5>
+            <div class="space-y-2">
+              <input type="text" placeholder="Text input" class="w-full px-3 py-2 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#1E293B] placeholder-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#1E40AF] focus:border-transparent">
+              <select class="w-full px-3 py-2 bg-white border border-[#E2E8F0] rounded-lg text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-[#1E40AF]">
+                <option>Select option</option>
+                <option>Option 1</option>
+              </select>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" class="w-4 h-4 rounded border-[#E2E8F0] text-[#1E40AF] focus:ring-[#1E40AF]">
+                <label class="text-sm text-[#1E293B]">Checkbox label</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#64748B] uppercase mb-2">Cards</h5>
+            <div class="bg-white rounded-lg border border-[#E2E8F0] p-3 shadow-sm">
+              <h6 class="font-semibold text-[#1E293B] text-sm">Card Title</h6>
+              <p class="text-xs text-[#64748B] mt-1">Card description text goes here.</p>
+              <div class="mt-2 flex gap-2">
+                <span class="px-2 py-0.5 bg-[#1E40AF]/10 text-[#1E40AF] rounded text-xs">Tag</span>
+                <span class="px-2 py-0.5 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Status -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#64748B] uppercase mb-2">Badges & Status</h5>
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#1E40AF] text-white rounded text-xs">Primary</span>
+                <span class="px-2 py-1 bg-[#F1F5F9] text-[#1E293B] rounded text-xs">Secondary</span>
+                <span class="px-2 py-1 bg-[#0D9488] text-white rounded text-xs">Success</span>
+                <span class="px-2 py-1 bg-[#F59E0B] text-white rounded text-xs">Warning</span>
+                <span class="px-2 py-1 bg-[#DC2626] text-white rounded text-xs">Error</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#1E40AF]/10 text-[#1E40AF] rounded text-xs border border-[#1E40AF]/20">Outline</span>
+                <span class="px-2 py-1 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs border border-[#0D9488]/20">Done</span>
+                <span class="px-2 py-1 bg-[#F59E0B]/10 text-[#F59E0B] rounded text-xs border border-[#F59E0B]/20">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Preview -->
+        <div class="mt-4">
+          <h5 class="text-xs font-semibold text-[#64748B] uppercase mb-2">Table</h5>
+          <div class="bg-white rounded-lg border border-[#E2E8F0] overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-[#F1F5F9]">
+                <tr>
+                  <th class="px-3 py-2 text-left text-[#1E293B] font-semibold">Name</th>
+                  <th class="px-3 py-2 text-left text-[#1E293B] font-semibold">Status</th>
+                  <th class="px-3 py-2 text-left text-[#1E293B] font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-[#E2E8F0] hover:bg-[#F8FAFC]">
+                  <td class="px-3 py-2 text-[#1E293B]">Rajesh Sharma</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs">Active</span></td>
+                  <td class="px-3 py-2"><button class="text-[#1E40AF] hover:underline text-xs">View</button></td>
+                </tr>
+                <tr class="border-t border-[#E2E8F0] hover:bg-[#F8FAFC]">
+                  <td class="px-3 py-2 text-[#1E293B]">Priya Kumari</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#F59E0B]/10 text-[#F59E0B] rounded text-xs">Pending</span></td>
+                  <td class="px-3 py-2"><button class="text-[#1E40AF] hover:underline text-xs">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="comparison-container">
-        <!-- DIAGNOSTIC THEME (Current) -->
-        <div class="theme-column diagnostic">
-            <div class="theme-header">
-                <h2>Option A: Diagnostic Theme</h2>
-                <p class="subtitle">Current theme (Orange/Blue/Teal)</p>
-            </div>
 
-            <!-- Color Palette -->
-            <div class="section">
-                <div class="section-title">Color Palette</div>
-                <div class="color-grid">
-                    <div class="color-swatch" style="background: #FF6B35;">
-                        <div class="color-name">Primary</div>
-                        <div class="color-code">#FF6B35</div>
-                    </div>
-                    <div class="color-swatch" style="background: #1E3A5F;">
-                        <div class="color-name">Secondary</div>
-                        <div class="color-code">#1E3A5F</div>
-                    </div>
-                    <div class="color-swatch" style="background: #4ECDC4;">
-                        <div class="color-name">Accent</div>
-                        <div class="color-code">#4ECDC4</div>
-                    </div>
-                    <div class="color-swatch" style="background: #10B981;">
-                        <div class="color-name">Success</div>
-                        <div class="color-code">#10B981</div>
-                    </div>
-                    <div class="color-swatch" style="background: #F59E0B;">
-                        <div class="color-name">Warning</div>
-                        <div class="color-code">#F59E0B</div>
-                    </div>
-                    <div class="color-swatch" style="background: #EF4444;">
-                        <div class="color-name">Error</div>
-                        <div class="color-code">#EF4444</div>
-                    </div>
-                </div>
-            </div>
+    <!-- Theme 2: Clinical Dark -->
+    <div id="theme-clinical-dark" class="theme-section bg-slate-900 border border-slate-700">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-white">2. Clinical Dark</h3>
+        <span class="text-xs bg-slate-700 text-slate-300 px-2 py-1 rounded">Night Mode (8PM-6AM)</span>
+      </div>
+      <p class="text-sm text-slate-400 mb-4">Easy on eyes for night shifts. Primary: Blue (#3B82F6), Accent: Teal (#14B8A6)</p>
+      
+      <!-- Color Palette -->
+      <div class="mb-6">
+        <h4 class="text-sm font-semibold text-slate-400 mb-2">Color Palette</h4>
+        <div class="flex flex-wrap gap-2">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#0F172A] border border-slate-600"></div>
+            <span class="text-xs text-slate-400 mt-1">Background</span>
+            <span class="text-xs text-slate-500">#0F172A</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#F8FAFC]"></div>
+            <span class="text-xs text-slate-400 mt-1">Foreground</span>
+            <span class="text-xs text-slate-500">#F8FAFC</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#3B82F6]"></div>
+            <span class="text-xs text-slate-400 mt-1">Primary</span>
+            <span class="text-xs text-slate-500">#3B82F6</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#14B8A6]"></div>
+            <span class="text-xs text-slate-400 mt-1">Accent</span>
+            <span class="text-xs text-slate-500">#14B8A6</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#334155]"></div>
+            <span class="text-xs text-slate-400 mt-1">Muted</span>
+            <span class="text-xs text-slate-500">#334155</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#EF4444]"></div>
+            <span class="text-xs text-slate-400 mt-1">Destructive</span>
+            <span class="text-xs text-slate-500">#EF4444</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#1E293B] border border-slate-600"></div>
+            <span class="text-xs text-slate-400 mt-1">Card</span>
+            <span class="text-xs text-slate-500">#1E293B</span>
+          </div>
+        </div>
+      </div>
 
+      <!-- Components Preview -->
+      <div class="bg-[#0F172A] rounded-xl p-4 border border-[#334155]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Buttons -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#94A3B8] uppercase mb-2">Buttons</h5>
+            <div class="space-y-2">
+              <button class="w-full px-4 py-2 bg-[#3B82F6] text-white rounded-lg text-sm font-medium hover:bg-[#2563EB]">Primary Button</button>
+              <button class="w-full px-4 py-2 bg-[#334155] text-[#F8FAFC] rounded-lg text-sm font-medium hover:bg-[#475569] border border-[#475569]">Secondary Button</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#3B82F6] rounded-lg text-sm font-medium hover:bg-[#334155] border border-[#3B82F6]">Outline Button</button>
+              <button class="w-full px-4 py-2 bg-[#EF4444] text-white rounded-lg text-sm font-medium hover:bg-[#DC2626]">Destructive</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#3B82F6] rounded-lg text-sm font-medium hover:underline">Ghost/Link</button>
+            </div>
+          </div>
+
+          <!-- Form Inputs -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#94A3B8] uppercase mb-2">Form Inputs</h5>
+            <div class="space-y-2">
+              <input type="text" placeholder="Text input" class="w-full px-3 py-2 bg-[#1E293B] border border-[#334155] rounded-lg text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#3B82F6] focus:border-transparent">
+              <select class="w-full px-3 py-2 bg-[#1E293B] border border-[#334155] rounded-lg text-sm text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#3B82F6]">
+                <option>Select option</option>
+                <option>Option 1</option>
+              </select>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" class="w-4 h-4 rounded border-[#334155] bg-[#1E293B] text-[#3B82F6] focus:ring-[#3B82F6]">
+                <label class="text-sm text-[#F8FAFC]">Checkbox label</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#94A3B8] uppercase mb-2">Cards</h5>
+            <div class="bg-[#1E293B] rounded-lg border border-[#334155] p-3">
+              <h6 class="font-semibold text-[#F8FAFC] text-sm">Card Title</h6>
+              <p class="text-xs text-[#94A3B8] mt-1">Card description text goes here.</p>
+              <div class="mt-2 flex gap-2">
+                <span class="px-2 py-0.5 bg-[#3B82F6]/20 text-[#3B82F6] rounded text-xs">Tag</span>
+                <span class="px-2 py-0.5 bg-[#14B8A6]/20 text-[#14B8A6] rounded text-xs">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Status -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#94A3B8] uppercase mb-2">Badges & Status</h5>
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#3B82F6] text-white rounded text-xs">Primary</span>
+                <span class="px-2 py-1 bg-[#334155] text-[#F8FAFC] rounded text-xs">Secondary</span>
+                <span class="px-2 py-1 bg-[#14B8A6] text-white rounded text-xs">Success</span>
+                <span class="px-2 py-1 bg-[#F59E0B] text-black rounded text-xs">Warning</span>
+                <span class="px-2 py-1 bg-[#EF4444] text-white rounded text-xs">Error</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#3B82F6]/20 text-[#3B82F6] rounded text-xs border border-[#3B82F6]/30">Outline</span>
+                <span class="px-2 py-1 bg-[#14B8A6]/20 text-[#14B8A6] rounded text-xs border border-[#14B8A6]/30">Done</span>
+                <span class="px-2 py-1 bg-[#F59E0B]/20 text-[#F59E0B] rounded text-xs border border-[#F59E0B]/30">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Preview -->
+        <div class="mt-4">
+          <h5 class="text-xs font-semibold text-[#94A3B8] uppercase mb-2">Table</h5>
+          <div class="bg-[#1E293B] rounded-lg border border-[#334155] overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-[#334155]">
+                <tr>
+                  <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Name</th>
+                  <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Status</th>
+                  <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-[#334155] hover:bg-[#334155]/50">
+                  <td class="px-3 py-2 text-[#F8FAFC]">Rajesh Sharma</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#14B8A6]/20 text-[#14B8A6] rounded text-xs">Active</span></td>
+                  <td class="px-3 py-2"><button class="text-[#3B82F6] hover:underline text-xs">View</button></td>
+                </tr>
+                <tr class="border-t border-[#334155] hover:bg-[#334155]/50">
+                  <td class="px-3 py-2 text-[#F8FAFC]">Priya Kumari</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#F59E0B]/20 text-[#F59E0B] rounded text-xs">Pending</span></td>
+                  <td class="px-3 py-2"><button class="text-[#3B82F6] hover:underline text-xs">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Theme 3: Futuristic -->
+    <div id="theme-futuristic" class="theme-section bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 border border-cyan-500/30 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-blue-500/10 rounded-full blur-3xl"></div>
+      
+      <div class="relative z-10">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-bold text-white glow-text">3. Futuristic</h3>
+          <span class="text-xs bg-cyan-500/30 text-cyan-400 px-2 py-1 rounded border border-cyan-500/30">AI-Forward</span>
+        </div>
+        <p class="text-sm text-cyan-300/70 mb-4">Modern AI-forward aesthetic with glow effects. Primary: Cyan (#06B6D4), Accent: Purple (#8B5CF6)</p>
+        
+        <!-- Color Palette -->
+        <div class="mb-6">
+          <h4 class="text-sm font-semibold text-cyan-400/70 mb-2">Color Palette</h4>
+          <div class="flex flex-wrap gap-2">
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#020617] border border-cyan-500/30"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Background</span>
+              <span class="text-xs text-cyan-500/50">#020617</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#F8FAFC]"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Foreground</span>
+              <span class="text-xs text-cyan-500/50">#F8FAFC</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#06B6D4] glow-cyan"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Primary</span>
+              <span class="text-xs text-cyan-500/50">#06B6D4</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#8B5CF6]"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Accent</span>
+              <span class="text-xs text-cyan-500/50">#8B5CF6</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#1E293B] border border-cyan-500/20"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Muted</span>
+              <span class="text-xs text-cyan-500/50">#1E293B</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <div class="w-12 h-12 rounded-lg bg-[#F43F5E]"></div>
+              <span class="text-xs text-cyan-300/70 mt-1">Destructive</span>
+              <span class="text-xs text-cyan-500/50">#F43F5E</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Components Preview -->
+        <div class="glass-futuristic rounded-xl p-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            
             <!-- Buttons -->
-            <div class="section">
-                <div class="section-title">Buttons</div>
-                <div class="button-grid">
-                    <button class="btn btn-primary">Primary Button</button>
-                    <button class="btn btn-secondary">Secondary Button</button>
-                    <button class="btn btn-accent">Accent Button</button>
-                    <button class="btn btn-outline">Outline Button</button>
+            <div>
+              <h5 class="text-xs font-semibold text-cyan-400/70 uppercase mb-2">Buttons</h5>
+              <div class="space-y-2">
+                <button class="w-full px-4 py-2 bg-[#06B6D4] text-white rounded-lg text-sm font-medium hover:bg-[#0891B2] glow-cyan">Primary Button</button>
+                <button class="w-full px-4 py-2 bg-[#1E293B] text-[#F8FAFC] rounded-lg text-sm font-medium hover:bg-[#334155] border border-cyan-500/30">Secondary Button</button>
+                <button class="w-full px-4 py-2 bg-transparent text-[#06B6D4] rounded-lg text-sm font-medium hover:bg-[#1E293B] border border-[#06B6D4]">Outline Button</button>
+                <button class="w-full px-4 py-2 bg-[#F43F5E] text-white rounded-lg text-sm font-medium hover:bg-[#E11D48]">Destructive</button>
+                <button class="w-full px-4 py-2 bg-[#8B5CF6] text-white rounded-lg text-sm font-medium hover:bg-[#7C3AED]">Accent Button</button>
+              </div>
+            </div>
+
+            <!-- Form Inputs -->
+            <div>
+              <h5 class="text-xs font-semibold text-cyan-400/70 uppercase mb-2">Form Inputs</h5>
+              <div class="space-y-2">
+                <input type="text" placeholder="Text input" class="w-full px-3 py-2 bg-[#0F172A]/80 border border-cyan-500/30 rounded-lg text-sm text-[#F8FAFC] placeholder-cyan-300/50 focus:outline-none focus:ring-2 focus:ring-[#06B6D4] focus:border-transparent">
+                <select class="w-full px-3 py-2 bg-[#0F172A]/80 border border-cyan-500/30 rounded-lg text-sm text-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#06B6D4]">
+                  <option>Select option</option>
+                  <option>Option 1</option>
+                </select>
+                <div class="flex items-center gap-2">
+                  <input type="checkbox" class="w-4 h-4 rounded border-cyan-500/30 bg-[#0F172A] text-[#06B6D4] focus:ring-[#06B6D4]">
+                  <label class="text-sm text-[#F8FAFC]">Checkbox label</label>
                 </div>
+              </div>
             </div>
 
             <!-- Cards -->
-            <div class="section">
-                <div class="section-title">Cards</div>
-                <div class="card">
-                    <div class="card-title">Patient Information</div>
-                    <div class="card-content">John Doe • Age 35 • Last visit: 2 weeks ago</div>
+            <div>
+              <h5 class="text-xs font-semibold text-cyan-400/70 uppercase mb-2">Cards</h5>
+              <div class="glass-futuristic rounded-lg p-3 animate-glow">
+                <h6 class="font-semibold text-[#F8FAFC] text-sm glow-text">Card Title</h6>
+                <p class="text-xs text-cyan-300/70 mt-1">Card description text goes here.</p>
+                <div class="mt-2 flex gap-2">
+                  <span class="px-2 py-0.5 bg-[#06B6D4]/20 text-[#06B6D4] rounded text-xs border border-[#06B6D4]/30">Tag</span>
+                  <span class="px-2 py-0.5 bg-[#8B5CF6]/20 text-[#8B5CF6] rounded text-xs border border-[#8B5CF6]/30">Active</span>
                 </div>
-                <div class="card">
-                    <div class="card-title">Upcoming Appointment</div>
-                    <div class="card-content">Dental Cleaning • Tomorrow at 10:00 AM</div>
-                </div>
+              </div>
             </div>
 
-            <!-- Badges -->
-            <div class="section">
-                <div class="section-title">Status Badges</div>
-                <div class="badge-grid">
-                    <span class="badge badge-primary">Active</span>
-                    <span class="badge badge-accent">Scheduled</span>
-                    <span class="badge badge-success">Completed</span>
+            <!-- Badges & Status -->
+            <div>
+              <h5 class="text-xs font-semibold text-cyan-400/70 uppercase mb-2">Badges & Status</h5>
+              <div class="space-y-2">
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-1 bg-[#06B6D4] text-white rounded text-xs">Primary</span>
+                  <span class="px-2 py-1 bg-[#1E293B] text-[#F8FAFC] rounded text-xs border border-cyan-500/30">Secondary</span>
+                  <span class="px-2 py-1 bg-[#10B981] text-white rounded text-xs">Success</span>
+                  <span class="px-2 py-1 bg-[#F59E0B] text-black rounded text-xs">Warning</span>
+                  <span class="px-2 py-1 bg-[#F43F5E] text-white rounded text-xs">Error</span>
                 </div>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-1 bg-[#06B6D4]/20 text-[#06B6D4] rounded text-xs border border-[#06B6D4]/30">Outline</span>
+                  <span class="px-2 py-1 bg-[#8B5CF6]/20 text-[#8B5CF6] rounded text-xs border border-[#8B5CF6]/30">Done</span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <!-- Alerts -->
-            <div class="section">
-                <div class="section-title">Alerts</div>
-                <div class="alert alert-info">
-                    ℹ️ Patient has an upcoming appointment tomorrow
-                </div>
+          <!-- Table Preview -->
+          <div class="mt-4">
+            <h5 class="text-xs font-semibold text-cyan-400/70 uppercase mb-2">Table</h5>
+            <div class="glass-futuristic rounded-lg overflow-hidden">
+              <table class="w-full text-sm">
+                <thead class="bg-[#0F172A]/50 border-b border-cyan-500/20">
+                  <tr>
+                    <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Name</th>
+                    <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Status</th>
+                    <th class="px-3 py-2 text-left text-[#F8FAFC] font-semibold">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="border-t border-cyan-500/10 hover:bg-cyan-500/5">
+                    <td class="px-3 py-2 text-cyan-100">Rajesh Sharma</td>
+                    <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#10B981]/20 text-[#10B981] rounded text-xs border border-[#10B981]/30">Active</span></td>
+                    <td class="px-3 py-2"><button class="text-[#06B6D4] hover:underline text-xs">View</button></td>
+                  </tr>
+                  <tr class="border-t border-cyan-500/10 hover:bg-cyan-500/5">
+                    <td class="px-3 py-2 text-cyan-100">Priya Kumari</td>
+                    <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#F59E0B]/20 text-[#F59E0B] rounded text-xs border border-[#F59E0B]/30">Pending</span></td>
+                    <td class="px-3 py-2"><button class="text-[#06B6D4] hover:underline text-xs">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-
-            <!-- Form -->
-            <div class="section">
-                <div class="section-title">Form Elements</div>
-                <div class="form-group">
-                    <label class="form-label">Patient Name</label>
-                    <input type="text" class="form-input" placeholder="Enter patient name">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Phone Number</label>
-                    <input type="tel" class="form-input" placeholder="+1 (555) 123-4567">
-                </div>
-            </div>
-
-            <!-- Stats -->
-            <div class="section">
-                <div class="section-title">Statistics</div>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value">248</div>
-                        <div class="stat-label">Total Patients</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value">12</div>
-                        <div class="stat-label">Today's Appointments</div>
-                    </div>
-                </div>
-            </div>
+          </div>
         </div>
-
-        <!-- DENTAL THEME (Recommended) -->
-        <div class="theme-column dental">
-            <div class="theme-header">
-                <h2>Option B: Dental Theme <span class="recommended">RECOMMENDED</span></h2>
-                <p class="subtitle">Calming blues/greens for dental environment</p>
-            </div>
-
-            <!-- Color Palette -->
-            <div class="section">
-                <div class="section-title">Color Palette</div>
-                <div class="color-grid">
-                    <div class="color-swatch" style="background: #4A90E2;">
-                        <div class="color-name">Primary</div>
-                        <div class="color-code">#4A90E2</div>
-                    </div>
-                    <div class="color-swatch" style="background: #2C5F8D;">
-                        <div class="color-name">Secondary</div>
-                        <div class="color-code">#2C5F8D</div>
-                    </div>
-                    <div class="color-swatch" style="background: #4ECDC4;">
-                        <div class="color-name">Accent</div>
-                        <div class="color-code">#4ECDC4</div>
-                    </div>
-                    <div class="color-swatch" style="background: #7ED321;">
-                        <div class="color-name">Success</div>
-                        <div class="color-code">#7ED321</div>
-                    </div>
-                    <div class="color-swatch" style="background: #F5A623;">
-                        <div class="color-name">Warning</div>
-                        <div class="color-code">#F5A623</div>
-                    </div>
-                    <div class="color-swatch" style="background: #E85D75;">
-                        <div class="color-name">Error</div>
-                        <div class="color-code">#E85D75</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Buttons -->
-            <div class="section">
-                <div class="section-title">Buttons</div>
-                <div class="button-grid">
-                    <button class="btn btn-primary">Primary Button</button>
-                    <button class="btn btn-secondary">Secondary Button</button>
-                    <button class="btn btn-accent">Accent Button</button>
-                    <button class="btn btn-outline">Outline Button</button>
-                </div>
-            </div>
-
-            <!-- Cards -->
-            <div class="section">
-                <div class="section-title">Cards</div>
-                <div class="card">
-                    <div class="card-title">Patient Information</div>
-                    <div class="card-content">John Doe • Age 35 • Last visit: 2 weeks ago</div>
-                </div>
-                <div class="card">
-                    <div class="card-title">Upcoming Appointment</div>
-                    <div class="card-content">Dental Cleaning • Tomorrow at 10:00 AM</div>
-                </div>
-            </div>
-
-            <!-- Badges -->
-            <div class="section">
-                <div class="section-title">Status Badges</div>
-                <div class="badge-grid">
-                    <span class="badge badge-primary">Active</span>
-                    <span class="badge badge-accent">Scheduled</span>
-                    <span class="badge badge-success">Completed</span>
-                </div>
-            </div>
-
-            <!-- Alerts -->
-            <div class="section">
-                <div class="section-title">Alerts</div>
-                <div class="alert alert-info">
-                    ℹ️ Patient has an upcoming appointment tomorrow
-                </div>
-            </div>
-
-            <!-- Form -->
-            <div class="section">
-                <div class="section-title">Form Elements</div>
-                <div class="form-group">
-                    <label class="form-label">Patient Name</label>
-                    <input type="text" class="form-input" placeholder="Enter patient name">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Phone Number</label>
-                    <input type="tel" class="form-input" placeholder="+1 (555) 123-4567">
-                </div>
-            </div>
-
-            <!-- Stats -->
-            <div class="section">
-                <div class="section-title">Statistics</div>
-                <div class="stats-grid">
-                    <div class="stat-card">
-                        <div class="stat-value">248</div>
-                        <div class="stat-label">Total Patients</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-value">12</div>
-                        <div class="stat-label">Today's Appointments</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <!-- Footer with Decision -->
-    <div class="footer">
-        <h3>Which theme do you prefer?</h3>
-        <p>Choose the theme that best fits your dental practice environment</p>
-        <div class="footer-buttons">
-            <button class="footer-btn diagnostic-choice" onclick="alert('You chose: Diagnostic Theme (Orange/Blue/Teal)\n\nThis theme uses energetic orange as primary color.\nGood for: Consistency with diagnostic portal')">
-                Choose Diagnostic Theme
-            </button>
-            <button class="footer-btn dental-choice" onclick="alert('You chose: Dental Theme (Soft Blue/Teal/Mint) ✅\n\nThis theme uses calming blue as primary color.\nGood for: Reducing patient anxiety, dental-optimized UX')">
-                Choose Dental Theme (Recommended)
-            </button>
+
+    <!-- Theme 4: High Contrast -->
+    <div id="theme-high-contrast" class="theme-section bg-black border-2 border-white">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-white">4. High Contrast</h3>
+        <span class="text-xs bg-yellow-400 text-black px-2 py-1 rounded font-bold">WCAG AAA</span>
+      </div>
+      <p class="text-sm text-yellow-400 mb-4">Maximum accessibility with WCAG AAA compliance. Primary: Yellow (#FACC15), All text high contrast.</p>
+      
+      <!-- Color Palette -->
+      <div class="mb-6">
+        <h4 class="text-sm font-bold text-yellow-400 mb-2">Color Palette</h4>
+        <div class="flex flex-wrap gap-2">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#000000] border-2 border-white"></div>
+            <span class="text-xs text-white mt-1 font-bold">Background</span>
+            <span class="text-xs text-yellow-400">#000000</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#FFFFFF]"></div>
+            <span class="text-xs text-white mt-1 font-bold">Foreground</span>
+            <span class="text-xs text-yellow-400">#FFFFFF</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#FACC15]"></div>
+            <span class="text-xs text-white mt-1 font-bold">Primary</span>
+            <span class="text-xs text-yellow-400">#FACC15</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#FFFFFF]"></div>
+            <span class="text-xs text-white mt-1 font-bold">Accent</span>
+            <span class="text-xs text-yellow-400">#FFFFFF</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#EF4444]"></div>
+            <span class="text-xs text-white mt-1 font-bold">Destructive</span>
+            <span class="text-xs text-yellow-400">#EF4444</span>
+          </div>
         </div>
+      </div>
+
+      <!-- Components Preview -->
+      <div class="bg-black rounded-xl p-4 border-2 border-white">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Buttons -->
+          <div>
+            <h5 class="text-xs font-bold text-yellow-400 uppercase mb-2">Buttons</h5>
+            <div class="space-y-2">
+              <button class="w-full px-4 py-2 bg-[#FACC15] text-black rounded-lg text-sm font-bold hover:bg-[#EAB308]">Primary Button</button>
+              <button class="w-full px-4 py-2 bg-black text-white rounded-lg text-sm font-bold hover:bg-gray-900 border-2 border-white">Secondary Button</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#FACC15] rounded-lg text-sm font-bold hover:bg-gray-900 border-2 border-[#FACC15]">Outline Button</button>
+              <button class="w-full px-4 py-2 bg-[#EF4444] text-white rounded-lg text-sm font-bold hover:bg-[#DC2626]">Destructive</button>
+              <button class="w-full px-4 py-2 bg-white text-black rounded-lg text-sm font-bold hover:bg-gray-200">Accent Button</button>
+            </div>
+          </div>
+
+          <!-- Form Inputs -->
+          <div>
+            <h5 class="text-xs font-bold text-yellow-400 uppercase mb-2">Form Inputs</h5>
+            <div class="space-y-2">
+              <input type="text" placeholder="Text input" class="w-full px-3 py-2 bg-black border-2 border-white rounded-lg text-sm text-white placeholder-gray-400 font-bold focus:outline-none focus:ring-2 focus:ring-[#FACC15] focus:border-transparent">
+              <select class="w-full px-3 py-2 bg-black border-2 border-white rounded-lg text-sm text-white font-bold focus:outline-none focus:ring-2 focus:ring-[#FACC15]">
+                <option>Select option</option>
+                <option>Option 1</option>
+              </select>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" class="w-5 h-5 rounded border-2 border-white bg-black text-[#FACC15] focus:ring-[#FACC15]">
+                <label class="text-sm text-white font-bold">Checkbox label</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div>
+            <h5 class="text-xs font-bold text-yellow-400 uppercase mb-2">Cards</h5>
+            <div class="bg-black rounded-lg border-2 border-white p-3">
+              <h6 class="font-bold text-white text-sm">Card Title</h6>
+              <p class="text-xs text-white mt-1">Card description text goes here.</p>
+              <div class="mt-2 flex gap-2">
+                <span class="px-2 py-0.5 bg-[#FACC15] text-black rounded text-xs font-bold">Tag</span>
+                <span class="px-2 py-0.5 bg-white text-black rounded text-xs font-bold">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Status -->
+          <div>
+            <h5 class="text-xs font-bold text-yellow-400 uppercase mb-2">Badges & Status</h5>
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#FACC15] text-black rounded text-xs font-bold">Primary</span>
+                <span class="px-2 py-1 bg-white text-black rounded text-xs font-bold">Secondary</span>
+                <span class="px-2 py-1 bg-[#22C55E] text-black rounded text-xs font-bold">Success</span>
+                <span class="px-2 py-1 bg-[#F59E0B] text-black rounded text-xs font-bold">Warning</span>
+                <span class="px-2 py-1 bg-[#EF4444] text-white rounded text-xs font-bold">Error</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-black text-[#FACC15] rounded text-xs font-bold border-2 border-[#FACC15]">Outline</span>
+                <span class="px-2 py-1 bg-black text-white rounded text-xs font-bold border-2 border-white">Done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Preview -->
+        <div class="mt-4">
+          <h5 class="text-xs font-bold text-yellow-400 uppercase mb-2">Table</h5>
+          <div class="bg-black rounded-lg border-2 border-white overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-[#FACC15]">
+                <tr>
+                  <th class="px-3 py-2 text-left text-black font-bold">Name</th>
+                  <th class="px-3 py-2 text-left text-black font-bold">Status</th>
+                  <th class="px-3 py-2 text-left text-black font-bold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t-2 border-white hover:bg-gray-900">
+                  <td class="px-3 py-2 text-white font-bold">Rajesh Sharma</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#22C55E] text-black rounded text-xs font-bold">Active</span></td>
+                  <td class="px-3 py-2"><button class="text-[#FACC15] hover:underline text-xs font-bold">View</button></td>
+                </tr>
+                <tr class="border-t-2 border-white hover:bg-gray-900">
+                  <td class="px-3 py-2 text-white font-bold">Priya Kumari</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#F59E0B] text-black rounded text-xs font-bold">Pending</span></td>
+                  <td class="px-3 py-2"><button class="text-[#FACC15] hover:underline text-xs font-bold">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <script>
-        // Add hover effects
-        document.querySelectorAll('.btn, .card, .badge, .stat-card').forEach(el => {
-            el.style.transition = 'all 0.2s ease';
-        });
-    </script>
+
+    <!-- Theme 5: Zenius (Orange/Teal) -->
+    <div id="theme-zenius" class="theme-section bg-gray-50 border border-orange-200">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-gray-800">5. Zenius (Orange/Teal)</h3>
+        <span class="text-xs bg-gradient-to-r from-orange-500 to-teal-500 text-white px-2 py-1 rounded">Diagnostic Center</span>
+      </div>
+      <p class="text-sm text-gray-600 mb-4">Diagnostic center branded theme. Primary: Orange (#EA580C), Accent: Teal (#0D9488)</p>
+      
+      <!-- Color Palette -->
+      <div class="mb-6">
+        <h4 class="text-sm font-semibold text-gray-700 mb-2">Color Palette</h4>
+        <div class="flex flex-wrap gap-2">
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#F9FAFB] border border-gray-300"></div>
+            <span class="text-xs text-gray-600 mt-1">Background</span>
+            <span class="text-xs text-gray-400">#F9FAFB</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#1F2937]"></div>
+            <span class="text-xs text-gray-600 mt-1">Foreground</span>
+            <span class="text-xs text-gray-400">#1F2937</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#EA580C]"></div>
+            <span class="text-xs text-gray-600 mt-1">Primary</span>
+            <span class="text-xs text-gray-400">#EA580C</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#0D9488]"></div>
+            <span class="text-xs text-gray-600 mt-1">Accent</span>
+            <span class="text-xs text-gray-400">#0D9488</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#FFF7ED] border border-orange-200"></div>
+            <span class="text-xs text-gray-600 mt-1">Secondary</span>
+            <span class="text-xs text-gray-400">#FFF7ED</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="w-12 h-12 rounded-lg bg-[#DC2626]"></div>
+            <span class="text-xs text-gray-600 mt-1">Destructive</span>
+            <span class="text-xs text-gray-400">#DC2626</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Components Preview -->
+      <div class="bg-[#F9FAFB] rounded-xl p-4 border border-[#E5E7EB]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Buttons -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#6B7280] uppercase mb-2">Buttons</h5>
+            <div class="space-y-2">
+              <button class="w-full px-4 py-2 bg-[#EA580C] text-white rounded-lg text-sm font-medium hover:bg-[#C2410C]">Primary Button</button>
+              <button class="w-full px-4 py-2 bg-[#FFF7ED] text-[#1F2937] rounded-lg text-sm font-medium hover:bg-[#FFEDD5] border border-[#E5E7EB]">Secondary Button</button>
+              <button class="w-full px-4 py-2 bg-transparent text-[#EA580C] rounded-lg text-sm font-medium hover:bg-[#FFF7ED] border border-[#EA580C]">Outline Button</button>
+              <button class="w-full px-4 py-2 bg-[#0D9488] text-white rounded-lg text-sm font-medium hover:bg-[#0F766E]">Accent Button</button>
+              <button class="w-full px-4 py-2 bg-[#DC2626] text-white rounded-lg text-sm font-medium hover:bg-[#B91C1C]">Destructive</button>
+            </div>
+          </div>
+
+          <!-- Form Inputs -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#6B7280] uppercase mb-2">Form Inputs</h5>
+            <div class="space-y-2">
+              <input type="text" placeholder="Text input" class="w-full px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#1F2937] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:border-transparent">
+              <select class="w-full px-3 py-2 bg-white border border-[#E5E7EB] rounded-lg text-sm text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#EA580C]">
+                <option>Select option</option>
+                <option>Option 1</option>
+              </select>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" class="w-4 h-4 rounded border-[#E5E7EB] text-[#EA580C] focus:ring-[#EA580C]">
+                <label class="text-sm text-[#1F2937]">Checkbox label</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#6B7280] uppercase mb-2">Cards</h5>
+            <div class="bg-white rounded-lg border border-[#E5E7EB] p-3 shadow-sm">
+              <h6 class="font-semibold text-[#1F2937] text-sm">Card Title</h6>
+              <p class="text-xs text-[#6B7280] mt-1">Card description text goes here.</p>
+              <div class="mt-2 flex gap-2">
+                <span class="px-2 py-0.5 bg-[#EA580C]/10 text-[#EA580C] rounded text-xs">Tag</span>
+                <span class="px-2 py-0.5 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs">Active</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges & Status -->
+          <div>
+            <h5 class="text-xs font-semibold text-[#6B7280] uppercase mb-2">Badges & Status</h5>
+            <div class="space-y-2">
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#EA580C] text-white rounded text-xs">Primary</span>
+                <span class="px-2 py-1 bg-[#FFF7ED] text-[#1F2937] rounded text-xs">Secondary</span>
+                <span class="px-2 py-1 bg-[#0D9488] text-white rounded text-xs">Success</span>
+                <span class="px-2 py-1 bg-[#F59E0B] text-white rounded text-xs">Warning</span>
+                <span class="px-2 py-1 bg-[#DC2626] text-white rounded text-xs">Error</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-1 bg-[#EA580C]/10 text-[#EA580C] rounded text-xs border border-[#EA580C]/20">Outline</span>
+                <span class="px-2 py-1 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs border border-[#0D9488]/20">Done</span>
+                <span class="px-2 py-1 bg-[#F59E0B]/10 text-[#F59E0B] rounded text-xs border border-[#F59E0B]/20">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Table Preview -->
+        <div class="mt-4">
+          <h5 class="text-xs font-semibold text-[#6B7280] uppercase mb-2">Table</h5>
+          <div class="bg-white rounded-lg border border-[#E5E7EB] overflow-hidden">
+            <table class="w-full text-sm">
+              <thead class="bg-[#FFF7ED]">
+                <tr>
+                  <th class="px-3 py-2 text-left text-[#1F2937] font-semibold">Name</th>
+                  <th class="px-3 py-2 text-left text-[#1F2937] font-semibold">Status</th>
+                  <th class="px-3 py-2 text-left text-[#1F2937] font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t border-[#E5E7EB] hover:bg-[#FFF7ED]/50">
+                  <td class="px-3 py-2 text-[#1F2937]">Rajesh Sharma</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#0D9488]/10 text-[#0D9488] rounded text-xs">Active</span></td>
+                  <td class="px-3 py-2"><button class="text-[#EA580C] hover:underline text-xs">View</button></td>
+                </tr>
+                <tr class="border-t border-[#E5E7EB] hover:bg-[#FFF7ED]/50">
+                  <td class="px-3 py-2 text-[#1F2937]">Priya Kumari</td>
+                  <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#F59E0B]/10 text-[#F59E0B] rounded text-xs">Pending</span></td>
+                  <td class="px-3 py-2"><button class="text-[#EA580C] hover:underline text-xs">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================================ -->
+  <!-- SECTION 2: FONT SIZE COMPARISON -->
+  <!-- ============================================================================ -->
+  
+  <div class="max-w-[1800px] mx-auto mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">📝 Font Size Comparison</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      
+      <!-- Small (14px) -->
+      <div id="font-small" class="bg-white rounded-xl shadow-lg p-4 border border-gray-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-gray-800">Small</h3>
+          <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">14px base</span>
+        </div>
+        <div style="font-size: 14px;" class="space-y-2 text-gray-700">
+          <p class="text-xs">Extra Small (0.75rem = 10.5px)</p>
+          <p class="text-sm">Small (0.8125rem = 11.4px)</p>
+          <p class="text-base">Base (0.875rem = 12.25px)</p>
+          <p class="text-lg">Large (1rem = 14px)</p>
+          <p class="text-xl">XL (1.125rem = 15.75px)</p>
+          <p class="text-2xl font-semibold">2XL (1.25rem = 17.5px)</p>
+        </div>
+        <div class="mt-3 p-2 bg-gray-50 rounded text-xs text-gray-600">
+          <strong>Use case:</strong> Dense information display, data tables, dashboards with lots of metrics
+        </div>
+      </div>
+
+      <!-- Medium (16px) - Default -->
+      <div id="font-medium" class="bg-white rounded-xl shadow-lg p-4 border-2 border-blue-500">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-gray-800">Medium</h3>
+          <span class="text-xs bg-blue-500 text-white px-2 py-1 rounded">16px base (Default)</span>
+        </div>
+        <div style="font-size: 16px;" class="space-y-2 text-gray-700">
+          <p class="text-xs">Extra Small (0.75rem = 12px)</p>
+          <p class="text-sm">Small (0.875rem = 14px)</p>
+          <p class="text-base">Base (1rem = 16px)</p>
+          <p class="text-lg">Large (1.125rem = 18px)</p>
+          <p class="text-xl">XL (1.25rem = 20px)</p>
+          <p class="text-2xl font-semibold">2XL (1.5rem = 24px)</p>
+        </div>
+        <div class="mt-3 p-2 bg-blue-50 rounded text-xs text-blue-700">
+          <strong>Use case:</strong> Default balanced size, good for most users and use cases
+        </div>
+      </div>
+
+      <!-- Large (18px) -->
+      <div id="font-large" class="bg-white rounded-xl shadow-lg p-4 border border-gray-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-gray-800">Large</h3>
+          <span class="text-xs bg-gray-200 text-gray-700 px-2 py-1 rounded">18px base</span>
+        </div>
+        <div style="font-size: 18px;" class="space-y-2 text-gray-700">
+          <p class="text-xs">Extra Small (0.875rem = 15.75px)</p>
+          <p class="text-sm">Small (1rem = 18px)</p>
+          <p class="text-base">Base (1.125rem = 20.25px)</p>
+          <p class="text-lg">Large (1.25rem = 22.5px)</p>
+          <p class="text-xl">XL (1.5rem = 27px)</p>
+          <p class="text-2xl font-semibold">2XL (1.75rem = 31.5px)</p>
+        </div>
+        <div class="mt-3 p-2 bg-gray-50 rounded text-xs text-gray-600">
+          <strong>Use case:</strong> Improved readability, users who prefer larger text
+        </div>
+      </div>
+
+      <!-- Extra Large (20px) -->
+      <div id="font-xlarge" class="bg-white rounded-xl shadow-lg p-4 border border-gray-200">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-lg font-bold text-gray-800">Extra Large</h3>
+          <span class="text-xs bg-yellow-400 text-black px-2 py-1 rounded">20px base</span>
+        </div>
+        <div style="font-size: 20px;" class="space-y-2 text-gray-700">
+          <p class="text-xs">Extra Small (1rem = 20px)</p>
+          <p class="text-sm">Small (1.125rem = 22.5px)</p>
+          <p class="text-base">Base (1.25rem = 25px)</p>
+          <p class="text-lg">Large (1.5rem = 30px)</p>
+          <p class="text-xl">XL (1.75rem = 35px)</p>
+          <p class="text-2xl font-semibold">2XL (2rem = 40px)</p>
+        </div>
+        <div class="mt-3 p-2 bg-yellow-50 rounded text-xs text-yellow-700">
+          <strong>Use case:</strong> Maximum accessibility, older users, vision impairment
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================================ -->
+  <!-- SECTION 3: DENSITY COMPARISON -->
+  <!-- ============================================================================ -->
+  
+  <div class="max-w-[1800px] mx-auto mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">📐 Density Comparison</h2>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      
+      <!-- Compact -->
+      <div id="density-compact" class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+        <div class="bg-gray-100 px-3 py-2 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800">Compact</h3>
+          <span class="text-xs bg-gray-300 text-gray-700 px-2 py-0.5 rounded">Dense</span>
+        </div>
+        <div class="p-3">
+          <p class="text-xs text-gray-600 mb-3">More content on screen, smaller spacing and padding</p>
+          
+          <!-- Compact Card -->
+          <div class="bg-gray-50 rounded p-2 mb-2 border border-gray-200">
+            <h4 class="font-semibold text-gray-800 text-sm">Card Title</h4>
+            <p class="text-xs text-gray-600">Description</p>
+          </div>
+          
+          <!-- Compact Buttons -->
+          <div class="flex gap-1 mb-2">
+            <button class="px-2 py-1 bg-blue-600 text-white rounded text-xs">Save</button>
+            <button class="px-2 py-1 bg-gray-200 text-gray-700 rounded text-xs">Cancel</button>
+          </div>
+          
+          <!-- Compact Form -->
+          <input type="text" placeholder="Input" class="w-full px-2 py-1 border border-gray-300 rounded text-xs mb-2">
+          
+          <!-- Compact Table -->
+          <table class="w-full text-xs">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-2 py-1 text-left">Name</th>
+                <th class="px-2 py-1 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200">
+                <td class="px-2 py-1">Rajesh</td>
+                <td class="px-2 py-1"><span class="px-1 py-0.5 bg-green-100 text-green-700 rounded text-xs">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="mt-2 p-2 bg-blue-50 rounded">
+            <p class="text-xs text-blue-700"><strong>Spacing:</strong> xs=0.25rem, sm=0.375rem, md=0.5rem</p>
+            <p class="text-xs text-blue-700"><strong>Padding:</strong> card=0.75rem, button=0.375rem 0.75rem</p>
+            <p class="text-xs text-blue-700"><strong>Border radius:</strong> 0.375rem</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comfortable (Default) -->
+      <div id="density-comfortable" class="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-blue-500">
+        <div class="bg-blue-100 px-4 py-3 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800">Comfortable</h3>
+          <span class="text-xs bg-blue-500 text-white px-2 py-1 rounded">Default</span>
+        </div>
+        <div class="p-4">
+          <p class="text-sm text-gray-600 mb-4">Balanced spacing, good for most users</p>
+          
+          <!-- Comfortable Card -->
+          <div class="bg-gray-50 rounded-lg p-4 mb-3 border border-gray-200">
+            <h4 class="font-semibold text-gray-800">Card Title</h4>
+            <p class="text-sm text-gray-600 mt-1">Description text here</p>
+          </div>
+          
+          <!-- Comfortable Buttons -->
+          <div class="flex gap-2 mb-3">
+            <button class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm">Save</button>
+            <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm">Cancel</button>
+          </div>
+          
+          <!-- Comfortable Form -->
+          <input type="text" placeholder="Input field" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm mb-3">
+          
+          <!-- Comfortable Table -->
+          <table class="w-full text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-3 py-2 text-left">Name</th>
+                <th class="px-3 py-2 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200">
+                <td class="px-3 py-2">Rajesh Sharma</td>
+                <td class="px-3 py-2"><span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="mt-3 p-3 bg-blue-50 rounded-lg">
+            <p class="text-xs text-blue-700"><strong>Spacing:</strong> xs=0.5rem, sm=0.75rem, md=1rem</p>
+            <p class="text-xs text-blue-700"><strong>Padding:</strong> card=1rem, button=0.5rem 1rem</p>
+            <p class="text-xs text-blue-700"><strong>Border radius:</strong> 0.5rem</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spacious -->
+      <div id="density-spacious" class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+        <div class="bg-gray-100 px-6 py-4 flex items-center justify-between">
+          <h3 class="font-bold text-gray-800">Spacious</h3>
+          <span class="text-xs bg-gray-300 text-gray-700 px-2 py-1 rounded">Touch-friendly</span>
+        </div>
+        <div class="p-6">
+          <p class="text-sm text-gray-600 mb-6">More breathing room, touch-friendly</p>
+          
+          <!-- Spacious Card -->
+          <div class="bg-gray-50 rounded-xl p-6 mb-4 border border-gray-200">
+            <h4 class="font-semibold text-gray-800 text-lg">Card Title</h4>
+            <p class="text-sm text-gray-600 mt-2">Description text goes here with more space</p>
+          </div>
+          
+          <!-- Spacious Buttons -->
+          <div class="flex gap-3 mb-4">
+            <button class="px-6 py-3 bg-blue-600 text-white rounded-xl text-sm">Save</button>
+            <button class="px-6 py-3 bg-gray-200 text-gray-700 rounded-xl text-sm">Cancel</button>
+          </div>
+          
+          <!-- Spacious Form -->
+          <input type="text" placeholder="Input field" class="w-full px-4 py-3 border border-gray-300 rounded-xl text-sm mb-4">
+          
+          <!-- Spacious Table -->
+          <table class="w-full text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-4 py-3 text-left">Name</th>
+                <th class="px-4 py-3 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-gray-200">
+                <td class="px-4 py-3">Rajesh Sharma</td>
+                <td class="px-4 py-3"><span class="px-3 py-1.5 bg-green-100 text-green-700 rounded-lg text-xs">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div class="mt-4 p-4 bg-blue-50 rounded-xl">
+            <p class="text-xs text-blue-700"><strong>Spacing:</strong> xs=0.75rem, sm=1rem, md=1.5rem</p>
+            <p class="text-xs text-blue-700"><strong>Padding:</strong> card=1.5rem, button=0.75rem 1.5rem</p>
+            <p class="text-xs text-blue-700"><strong>Border radius:</strong> 0.75rem</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================================================================ -->
+  <!-- SECTION 4: CSS VARIABLES REFERENCE -->
+  <!-- ============================================================================ -->
+  
+  <div class="max-w-[1800px] mx-auto mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">🎯 CSS Variables Reference</h2>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      
+      <!-- Color Variables -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Color Variables</h3>
+        <div class="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+          <pre class="text-sm text-green-400"><code>/* Theme Colors - Set by ThemeProvider */
+--background: #F8FAFC;
+--foreground: #1E293B;
+--card: #FFFFFF;
+--card-foreground: #1E293B;
+--primary: #1E40AF;
+--primary-foreground: #FFFFFF;
+--secondary: #F1F5F9;
+--secondary-foreground: #1E293B;
+--accent: #0D9488;
+--accent-foreground: #FFFFFF;
+--muted: #F1F5F9;
+--muted-foreground: #64748B;
+--destructive: #DC2626;
+--destructive-foreground: #FFFFFF;
+--border: #E2E8F0;
+--input: #E2E8F0;
+--ring: #1E40AF;</code></pre>
+        </div>
+      </div>
+
+      <!-- Font Size Variables -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Font Size Variables</h3>
+        <div class="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+          <pre class="text-sm text-green-400"><code>/* Font Sizes - Set by ThemeProvider */
+--font-size-base: 16px;
+--font-size-xs: 0.75rem;
+--font-size-sm: 0.875rem;
+--font-size-base: 1rem;
+--font-size-lg: 1.125rem;
+--font-size-xl: 1.25rem;
+--font-size-2xl: 1.5rem;
+--font-size-3xl: 1.875rem;
+
+/* Data attribute for CSS selectors */
+html[data-font-size="small"] { font-size: 14px; }
+html[data-font-size="medium"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 18px; }
+html[data-font-size="extra-large"] { font-size: 20px; }</code></pre>
+        </div>
+      </div>
+
+      <!-- Density Variables -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Density Variables</h3>
+        <div class="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+          <pre class="text-sm text-green-400"><code>/* Density Spacing - Set by ThemeProvider */
+--spacing-xs: 0.5rem;
+--spacing-sm: 0.75rem;
+--spacing-md: 1rem;
+--spacing-lg: 1.5rem;
+--spacing-xl: 2rem;
+
+/* Padding */
+--padding-card: 1rem;
+--padding-button: 0.5rem 1rem;
+--padding-input: 0.5rem 0.75rem;
+
+/* Border Radius */
+--border-radius: 0.5rem;
+
+/* Data attribute for CSS selectors */
+html[data-density="compact"] { --spacing-unit: 0.75; }
+html[data-density="comfortable"] { --spacing-unit: 1; }
+html[data-density="spacious"] { --spacing-unit: 1.25; }</code></pre>
+        </div>
+      </div>
+
+      <!-- Usage Example -->
+      <div class="bg-white rounded-xl shadow-lg p-6 border border-gray-200">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">Usage in Components</h3>
+        <div class="bg-gray-900 rounded-lg p-4 overflow-x-auto">
+          <pre class="text-sm text-green-400"><code>/* Using CSS Variables in Tailwind */
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  padding: var(--padding-button);
+  border-radius: var(--border-radius);
+}
+
+.card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  padding: var(--padding-card);
+  border-radius: var(--border-radius);
+}
+
+.input {
+  background-color: var(--background);
+  border: 1px solid var(--input);
+  padding: var(--padding-input);
+  font-size: var(--font-size-sm);
+}
+
+/* Tailwind classes that use variables */
+.bg-primary { background: var(--primary); }
+.text-foreground { color: var(--foreground); }
+.border-border { border-color: var(--border); }</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================================ -->
+  <!-- SECTION 5: THEME SUMMARY TABLE -->
+  <!-- ============================================================================ -->
+  
+  <div class="max-w-[1800px] mx-auto mb-8">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">📊 Theme Summary</h2>
+    
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+      <table class="w-full text-sm">
+        <thead class="bg-gray-100">
+          <tr>
+            <th class="px-4 py-3 text-left font-semibold text-gray-800">Theme</th>
+            <th class="px-4 py-3 text-left font-semibold text-gray-800">Background</th>
+            <th class="px-4 py-3 text-left font-semibold text-gray-800">Primary</th>
+            <th class="px-4 py-3 text-left font-semibold text-gray-800">Accent</th>
+            <th class="px-4 py-3 text-left font-semibold text-gray-800">Use Case</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-3 font-medium">Clinical Light</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#F8FAFC] border"></span>#F8FAFC</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#1E40AF]"></span>#1E40AF (Blue)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#0D9488]"></span>#0D9488 (Teal)</span></td>
+            <td class="px-4 py-3 text-gray-600">Day shifts, default</td>
+          </tr>
+          <tr class="border-t border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-3 font-medium">Clinical Dark</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#0F172A]"></span>#0F172A</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#3B82F6]"></span>#3B82F6 (Blue)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#14B8A6]"></span>#14B8A6 (Teal)</span></td>
+            <td class="px-4 py-3 text-gray-600">Night shifts (8PM-6AM)</td>
+          </tr>
+          <tr class="border-t border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-3 font-medium">Futuristic</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#020617]"></span>#020617</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#06B6D4]"></span>#06B6D4 (Cyan)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#8B5CF6]"></span>#8B5CF6 (Purple)</span></td>
+            <td class="px-4 py-3 text-gray-600">AI-forward aesthetic</td>
+          </tr>
+          <tr class="border-t border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-3 font-medium">High Contrast</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#000000] border"></span>#000000</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#FACC15]"></span>#FACC15 (Yellow)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#FFFFFF] border"></span>#FFFFFF (White)</span></td>
+            <td class="px-4 py-3 text-gray-600">WCAG AAA accessibility</td>
+          </tr>
+          <tr class="border-t border-gray-200 hover:bg-gray-50">
+            <td class="px-4 py-3 font-medium">Zenius</td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#F9FAFB] border"></span>#F9FAFB</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#EA580C]"></span>#EA580C (Orange)</span></td>
+            <td class="px-4 py-3"><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-[#0D9488]"></span>#0D9488 (Teal)</span></td>
+            <td class="px-4 py-3 text-gray-600">Diagnostic center branding</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="max-w-[1800px] mx-auto text-center py-6">
+    <p class="text-gray-500 text-sm">
+      Hospital Portal Theme & Component Reference | Open this file in a browser to see the full comparison
+    </p>
+    <p class="text-gray-400 text-xs mt-2">
+      File: .kiro/theme-comparison.html | Last updated: February 2026
+    </p>
+  </div>
+
 </body>
 </html>

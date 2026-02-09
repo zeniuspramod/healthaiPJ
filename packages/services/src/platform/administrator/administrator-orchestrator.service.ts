@@ -92,7 +92,7 @@ export class AdministratorOrchestratorService {
           id: admin.id,
           name: `${admin.firstName} ${admin.lastName}`,
           email: admin.email,
-          role: admin.role,
+          role: (admin as { role?: string }).role || data.role || "admin",
         },
         temporaryPassword: activationToken || "",
         passwordExpiresAt: expiresAt!,

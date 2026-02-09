@@ -7,6 +7,7 @@
  * - Diagnostic centers: Optional address fields
  * - Application (hospital/clinic): No address fields, includes appointmentDuration
  * - Dental clinics: Required address fields + regional settings
+ * - Hospital: India-specific defaults (INR, DD/MM/YYYY, metric) + hospital-specific fields
  * - Config seeding is idempotent (checks existing before creating)
  *
  * Follows ADR-001: Service Layer Pattern
@@ -14,7 +15,7 @@
 
 import { managementDb, getTenantContext } from "@healthai/database";
 import { ServiceURLs } from "@healthai/config";
-import type { Tenant, ConfigData } from "./tenant-types";
+import type { Tenant, ConfigData, HospitalConfigData } from "./tenant-types";
 import { determineTimezone, mapRegion } from "./tenant-utils";
 import { TenantOperationLogger } from "./tenant-logger";
 
@@ -62,7 +63,11 @@ export class TenantConfigService {
       const timezone = determineTimezone(tenant);
 
       // Route to correct database and seed config
-      if (tenant.type === "diagnostic_center") {
+      if (tenant.type === "hospital") {
+        // Hospital tenants use Hospital Schema with India-specific defaults
+        const configData = this.buildHospitalConfigData(tenant, timezone);
+        await this.seedHospitalConfig(tenantId, configData);
+      } else if (tenant.type === "diagnostic_center") {
         const configData = this.buildConfigData(tenant, timezone, false);
         await this.seedDiagnosticConfig(tenantId, configData as any);
       } else {
@@ -168,6 +173,88 @@ export class TenantConfigService {
   }
 
   /**
+   * Build hospital config data with India-specific defaults
+   *
+   * @param tenant - Tenant record
+   * @param timezone - Timezone string
+   * @returns HospitalConfigData with India-specific defaults
+   */
+  private static buildHospitalConfigData(
+    tenant: Tenant,
+    timezone: string,
+  ): HospitalConfigData {
+    return {
+      tenantId: tenant.id,
+      tenantName: tenant.name,
+      deploymentModel: tenant.deploymentModel,
+      superAdminApiUrl: ServiceURLs.superAdmin.api,
+      superAdminApiKey: "encrypted_placeholder",
+      timezone,
+      workingHoursStart: tenant.workingHoursStart || "09:00",
+      workingHoursEnd: tenant.workingHoursEnd || "17:00",
+      appointmentDuration: tenant.appointmentDuration || 30,
+      phone: tenant.phone,
+      email: tenant.email,
+      // India-specific defaults
+      currency: "INR",
+      dateFormat: "DD/MM/YYYY",
+      systemOfMeasurement: "metric",
+      primaryLanguage: "en",
+      // Address fields (optional)
+      addressLine1: tenant.street || null,
+      addressLine2: null,
+      city: tenant.city || null,
+      state: tenant.state || null,
+      postalCode: tenant.zipCode || null,
+      // Hospital-specific settings (defaults)
+      hospitalType: null,
+      bedCapacity: null,
+      hasEmergency: true,
+      hasICU: false,
+      hasNICU: false,
+      hasPICU: false,
+      hasOperationTheater: false,
+      hasLaboratory: false,
+      hasPharmacy: false,
+      hasRadiology: false,
+    };
+  }
+
+  /**
+   * Seed hospital config to Hospital Schema database
+   *
+   * @param tenantId - Tenant identifier
+   * @param configData - Hospital config data with India-specific defaults
+   */
+  private static async seedHospitalConfig(
+    tenantId: string,
+    configData: HospitalConfigData,
+  ): Promise<void> {
+    const { getHospitalTenantContext } = await import("@healthai/database");
+    const context = await getHospitalTenantContext(tenantId);
+
+    const existing = await context.db.tenantConfig.findUnique({
+      where: { tenantId },
+    });
+
+    if (existing) {
+      TenantOperationLogger.logStep("config_already_exists", { tenantId });
+      return;
+    }
+
+    await context.db.tenantConfig.create({
+      data: configData,
+    });
+
+    TenantOperationLogger.logStep("hospital_config_seeded", {
+      tenantId,
+      currency: configData.currency,
+      dateFormat: configData.dateFormat,
+      systemOfMeasurement: configData.systemOfMeasurement,
+    });
+  }
+
+  /**
    * Get existing config (if any)
    *
    * @param tenantId - Tenant identifier
@@ -179,6 +266,14 @@ export class TenantConfigService {
     tenant: Tenant,
   ): Promise<any | null> {
     try {
+      if (tenant.type === "hospital") {
+        const { getHospitalTenantContext } = await import("@healthai/database");
+        const context = await getHospitalTenantContext(tenantId);
+        return await context.db.tenantConfig.findUnique({
+          where: { tenantId },
+        });
+      }
+
       if (tenant.type === "diagnostic_center") {
         const { getDiagnosticTenantContext } =
           await import("@healthai/database");

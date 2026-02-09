@@ -1,0 +1,13 @@
+{
+  "name": "Hospital API Security Compliance",
+  "version": "1.0.0",
+  "description": "Ensures all Hospital Portal API routes include required security patterns",
+  "when": {
+    "type": "fileCreated",
+    "patterns": ["apps/hospital/app/api/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A new API route was created in the Hospital Portal. Verify it follows .kiro/templates/hospital/api/api-route.template.ts and includes ALL required security patterns:\n\n1. Rate Limiting - Is rate limiter middleware applied?\n2. RBAC - Are permissions checked before resource access?\n3. Audit Logging - Is PHI/PII access logged?\n4. Input Sanitization - Is user input sanitized?\n5. Tenant Isolation - Does every query filter by tenantId?\n6. Zod Validation - Is request body validated?\n7. Error Handling - Are domain errors used (not generic Error)?\n\nIf ANY security pattern is missing, add it immediately. Reference the security templates in .kiro/templates/hospital/security/."
+  }
+}

@@ -1,0 +1,576 @@
+// Insurance and TPA Integration Models
+// This file contains InsurancePolicy, TPAProvider, InsuranceClaim, and PreAuthorization models
+// for the India Hospital Schema with comprehensive TPA workflow support
+
+// ============================================================================
+// TPA PROVIDER MODEL
+// ============================================================================
+
+model TPAProvider {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Provider Information
+  name        String
+  code        String // Unique code for the TPA (e.g., "ICICI_LOMBARD", "STAR_HEALTH")
+  displayName String // Display name for UI
+
+  // Contact Information
+  contactPerson  String?
+  phone          String?
+  email          String?
+  website        String?
+  supportPhone   String? // 24x7 support number
+  supportEmail   String?
+  emergencyPhone String? // Emergency contact number
+
+  // Address
+  address String?
+  city    String?
+  state   String?
+  pincode String?
+  country String  @default("India")
+
+  // API Integration
+  hasApiIntegration Boolean @default(false)
+  apiEndpoint       String? // Base URL for TPA API
+  apiVersion        String? // API version (e.g., "v1", "v2")
+  apiKey            String? // API key for authentication
+  apiSecret         String? // API secret (encrypted)
+  apiUsername       String? // Username for API authentication
+  apiPassword       String? // Password (encrypted)
+  authType          String? // oauth, basic, api_key, custom
+  webhookUrl        String? // Webhook URL for receiving updates from TPA
+
+  // Integration Settings
+  preAuthRequired       Boolean @default(true) // Whether pre-authorization is required
+  preAuthAutoApproval   Boolean @default(false) // Auto-approve pre-auth below threshold
+  autoApprovalLimit     Float? // Auto-approval limit amount
+  claimSubmissionMode   String  @default("manual") // manual, api, email, portal
+  documentFormat        String? // pdf, xml, json, edi
+  requiresDigitalSign   Boolean @default(false) // Digital signature required for claims
+  supportsCashless      Boolean @default(true) // Supports cashless claims
+  supportsReimbursement Boolean @default(true) // Supports reimbursement claims
+
+  // Business Terms
+  settlementCycle    Int?   @default(30) // Days for claim settlement
+  penaltyPercentage  Float? @default(0) // Penalty percentage for delayed claims
+  discountPercentage Float? @default(0) // Discount percentage offered by TPA
+
+  // Network Information
+  isNetworkProvider Boolean   @default(true) // Is this a network TPA for the hospital
+  networkType       String? // preferred, empanelled, non_network
+  agreementNumber   String? // Agreement/empanelment number
+  agreementDate     DateTime?
+  agreementExpiry   DateTime?
+  agreementDocument String? // URL to agreement document
+
+  // Status
+  status    RecordStatus @default(ACTIVE)
+  isActive  Boolean      @default(true)
+  isBlocked Boolean      @default(false) // Block TPA due to payment issues
+
+  // Performance Metrics
+  averageSettlementDays Float? // Average days for claim settlement
+  approvalRate          Float? // Percentage of claims approved
+  rejectionRate         Float? // Percentage of claims rejected
+  lastClaimDate         DateTime? // Last claim submitted date
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  insurancePolicies InsurancePolicy[]
+  insuranceClaims   InsuranceClaim[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([code])
+  @@index([isNetworkProvider])
+  @@map("tpa_providers")
+}
+
+// ============================================================================
+// INSURANCE POLICY MODEL
+// ============================================================================
+
+model InsurancePolicy {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Patient Information
+  patientId String // Reference to Patient model
+
+  // Policy Information
+  policyNumber     String // Unique policy number
+  policyType       PolicyType // CASHLESS, REIMBURSEMENT, HYBRID
+  policyName       String // Name of the insurance plan
+  insuranceCompany String // Insurance company name
+  tpaProviderId    String? // TPA provider ID (if applicable)
+
+  // Policy Holder Information
+  policyHolderName        String
+  policyHolderRelation    String // self, spouse, parent, child, etc.
+  policyHolderDateOfBirth DateTime?
+  policyHolderGender      Gender?
+  policyHolderPhone       String?
+  policyHolderEmail       String?
+  policyHolderAadhaar     String?
+  policyHolderEmployeeId  String? // For corporate policies
+
+  // Coverage Details
+  sumInsured      Float // Total sum insured amount
+  sumAvailable    Float // Available sum (sumInsured - usedAmount)
+  usedAmount      Float  @default(0) // Amount already used
+  copayPercentage Float? @default(0) // Co-payment percentage (e.g., 10%)
+  deductible      Float? @default(0) // Deductible amount
+
+  // Policy Period
+  policyStartDate DateTime
+  policyEndDate   DateTime
+  isActive        Boolean   @default(true)
+  renewalDate     DateTime?
+  lastRenewalDate DateTime?
+  gracePeriodDays Int?      @default(30) // Grace period for renewal
+
+  // Coverage Limits
+  roomRentLimit           Float? // Daily room rent limit
+  icuRentLimit            Float? // Daily ICU rent limit
+  ambulanceLimit          Float? // Ambulance coverage limit
+  preHospitalizationDays  Int?   @default(30) // Pre-hospitalization coverage days
+  postHospitalizationDays Int?   @default(60) // Post-hospitalization coverage days
+
+  // Exclusions and Waiting Periods
+  preExistingWaitingPeriod Int?    @default(0) // Waiting period for pre-existing conditions (months)
+  specificDiseaseWaiting   Int?    @default(0) // Waiting period for specific diseases (months)
+  maternityWaitingPeriod   Int?    @default(0) // Waiting period for maternity (months)
+  hasPreExistingConditions Boolean @default(false)
+  preExistingConditions    String? @db.Text // List of pre-existing conditions
+  exclusions               String? @db.Text // List of exclusions
+
+  // Corporate Policy (if applicable)
+  isCorporatePolicy Boolean @default(false)
+  corporateId       String?
+  corporateName     String?
+  hrContactName     String?
+  hrContactPhone    String?
+  hrContactEmail    String?
+
+  // Government Scheme Integration
+  isGovernmentScheme   Boolean               @default(false)
+  governmentSchemeType GovernmentSchemeType?
+  schemeId             String?
+
+  // Documents
+  policyDocumentUrl String? // URL to policy document
+  cardFrontUrl      String? // URL to insurance card front
+  cardBackUrl       String? // URL to insurance card back
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // TPA Details
+  tpaMemberId     String? // Member ID assigned by TPA
+  tpaCardNumber   String? // TPA card number
+  tpaContactPhone String? // TPA contact number for this policy
+
+  // Status
+  status RecordStatus @default(ACTIVE)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  tpaProvider     TPAProvider?     @relation(fields: [tpaProviderId], references: [id], onDelete: SetNull)
+  insuranceClaims InsuranceClaim[]
+
+  @@unique([tenantId, policyNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([policyNumber])
+  @@index([tpaProviderId])
+  @@index([policyType])
+  @@index([isActive])
+  @@index([policyEndDate])
+  @@index([isCorporatePolicy])
+  @@index([corporateId])
+  @@map("insurance_policies")
+}
+
+// ============================================================================
+// INSURANCE CLAIM MODEL
+// ============================================================================
+
+model InsuranceClaim {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Policy and Patient Information
+  policyId      String
+  tpaProviderId String
+  patientId     String // Reference to Patient model
+
+  // Admission/Visit Information
+  admissionId   String? // Reference to Admission model (for IPD)
+  appointmentId String? // Reference to Appointment model (for OPD)
+  invoiceId     String? // Reference to Invoice model
+
+  // Claim Information
+  claimNumber    String      @unique // Unique claim number
+  claimType      String // cashless, reimbursement, emergency
+  claimAmount    Float // Total claim amount
+  approvedAmount Float       @default(0) // Amount approved by TPA
+  settledAmount  Float       @default(0) // Amount actually settled
+  deductedAmount Float       @default(0) // Amount deducted (copay, deductible, etc.)
+  status         ClaimStatus // Claim lifecycle status
+
+  // Pre-Authorization (for cashless claims)
+  requiresPreAuth    Boolean   @default(false)
+  preAuthNumber      String? // Pre-authorization number from TPA
+  preAuthAmount      Float? // Pre-authorized amount
+  preAuthDate        DateTime? // Date of pre-authorization
+  preAuthExpiry      DateTime? // Pre-auth expiry date
+  preAuthStatus      String? // pending, approved, rejected, expired
+  preAuthRequestedBy String? // User ID who requested pre-auth
+  preAuthApprovedBy  String? // TPA representative who approved
+
+  // Claim Lifecycle Dates
+  claimInitiatedDate     DateTime  @default(now())
+  claimSubmittedDate     DateTime? // Date when claim was submitted to TPA
+  claimApprovedDate      DateTime? // Date when claim was approved
+  claimRejectedDate      DateTime? // Date when claim was rejected
+  claimSettledDate       DateTime? // Date when claim was settled
+  expectedSettlementDate DateTime? // Expected settlement date
+
+  // Rejection/Denial Information
+  isRejected      Boolean   @default(false)
+  rejectionReason String?   @db.Text
+  rejectionCode   String? // TPA-specific rejection code
+  rejectionDate   DateTime?
+  canAppeal       Boolean   @default(false)
+  appealDeadline  DateTime?
+
+  // Appeal Information
+  isAppealed        Boolean   @default(false)
+  appealDate        DateTime?
+  appealReason      String?   @db.Text
+  appealStatus      String? // pending, approved, rejected
+  appealOutcome     String?   @db.Text
+  appealSettledDate DateTime?
+
+  // Documents
+  documents Json? // Array of document URLs with metadata
+  // Example: [{ type: "discharge_summary", url: "...", uploadedAt: "..." }]
+
+  // Document Checklist
+  hasDischargeCard        Boolean @default(false)
+  hasMedicalRecords       Boolean @default(false)
+  hasInvestigationReports Boolean @default(false)
+  hasPharmacyBills        Boolean @default(false)
+  hasConsultationNotes    Boolean @default(false)
+  hasConsentForms         Boolean @default(false)
+  hasIdentityProof        Boolean @default(false)
+  hasPolicyDocument       Boolean @default(false)
+
+  // TPA Communication
+  tpaReferenceNumber String? // TPA's internal reference number
+  tpaContactPerson   String? // TPA representative handling the claim
+  tpaContactPhone    String?
+  tpaContactEmail    String?
+  tpaRemarks         String? @db.Text
+
+  // Hospital Information
+  hospitalClaimNumber String? // Hospital's internal claim tracking number
+  claimProcessedBy    String? // User ID who processed the claim
+  claimSubmittedBy    String? // User ID who submitted the claim
+
+  // Financial Details
+  hospitalBillAmount Float // Total hospital bill amount
+  eligibleAmount     Float? // Amount eligible for claim
+  copayAmount        Float? @default(0) // Co-payment amount
+  deductibleAmount   Float? @default(0) // Deductible amount
+  nonCoveredAmount   Float? @default(0) // Amount not covered by policy
+  patientPayable     Float? @default(0) // Amount payable by patient
+
+  // Settlement Details
+  settlementMode      String? // neft, rtgs, cheque, upi, cash
+  settlementReference String? // Bank reference number or cheque number
+  settlementDate      DateTime?
+  settlementRemarks   String?   @db.Text
+
+  // Audit Trail
+  submissionAttempts Int       @default(0) // Number of submission attempts
+  lastSubmissionDate DateTime?
+  lastStatusUpdate   DateTime?
+  statusHistory      Json? // Array of status changes with timestamps
+
+  // Notifications
+  notificationsSent    Json? // Track notifications sent to patient/TPA
+  lastNotificationDate DateTime?
+
+  // Priority and SLA
+  priority      String    @default("normal") // low, normal, high, urgent
+  slaBreached   Boolean   @default(false)
+  slaDueDate    DateTime?
+  daysInProcess Int? // Number of days claim has been in process
+  isOverdue     Boolean   @default(false)
+
+  // Notes and Comments
+  internalNotes String? @db.Text // Internal notes for hospital staff
+  tpaNotes      String? @db.Text // Notes from TPA
+  patientNotes  String? @db.Text // Notes from patient
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  policy      InsurancePolicy @relation(fields: [policyId], references: [id], onDelete: Restrict)
+  tpaProvider TPAProvider     @relation(fields: [tpaProviderId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([policyId])
+  @@index([tpaProviderId])
+  @@index([patientId])
+  @@index([claimNumber])
+  @@index([tenantId, patientId])
+  @@index([tenantId, claimNumber])
+  @@index([status])
+  @@index([claimType])
+  @@index([admissionId])
+  @@index([appointmentId])
+  @@index([invoiceId])
+  @@index([preAuthNumber])
+  @@index([claimSubmittedDate])
+  @@index([claimSettledDate])
+  @@index([isRejected])
+  @@index([isAppealed])
+  @@index([priority])
+  @@index([slaBreached])
+  @@index([slaDueDate])
+  @@map("insurance_claims")
+}
+
+// ============================================================================
+// PRE-AUTHORIZATION MODEL
+// ============================================================================
+
+model PreAuthorization {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Policy and Patient Information
+  policyId      String
+  tpaProviderId String
+  patientId     String // Reference to Patient model
+  claimId       String? // Reference to InsuranceClaim if claim is created
+
+  // Pre-Auth Information
+  preAuthNumber   String @unique // Unique pre-authorization number
+  preAuthType     String // planned, emergency
+  requestedAmount Float // Amount requested for pre-authorization
+  approvedAmount  Float? @default(0) // Amount approved by TPA
+  status          String // pending, approved, rejected, expired, cancelled
+
+  // Medical Information
+  diagnosis          String  @db.Text // Primary diagnosis
+  secondaryDiagnosis String? @db.Text // Secondary diagnoses
+  icdCodes           String? // ICD-10 codes (comma-separated)
+  proposedTreatment  String  @db.Text // Proposed treatment plan
+  proposedProcedures String  @db.Text // Proposed procedures
+  procedureCodes     String? // CPT/procedure codes (comma-separated)
+
+  // Admission Details
+  admissionType         String // planned, emergency
+  proposedAdmissionDate DateTime
+  estimatedLengthOfStay Int? // Estimated days of hospitalization
+  roomCategory          RoomCategory?
+  estimatedRoomRent     Float?
+  requiresIcu           Boolean       @default(false)
+  requiresSurgery       Boolean       @default(false)
+
+  // Cost Estimation
+  estimatedHospitalCharges Float
+  estimatedDoctorFees      Float?
+  estimatedInvestigations  Float?
+  estimatedMedicines       Float?
+  estimatedConsumables     Float?
+  estimatedOtCharges       Float?
+  estimatedTotal           Float
+
+  // Request Information
+  requestedBy   String // User ID (doctor) who requested pre-auth
+  requestedDate DateTime @default(now())
+  urgency       String   @default("routine") // routine, urgent, emergency
+
+  // Approval Information
+  approvedBy         String? // TPA representative who approved
+  approvedDate       DateTime?
+  approvalRemarks    String?   @db.Text
+  approvalConditions String?   @db.Text // Any conditions for approval
+
+  // Rejection Information
+  rejectedBy      String? // TPA representative who rejected
+  rejectedDate    DateTime?
+  rejectionReason String?   @db.Text
+  rejectionCode   String?
+
+  // Validity
+  validFrom  DateTime?
+  validUntil DateTime? // Pre-auth expiry date
+  isExpired  Boolean   @default(false)
+
+  // Extension
+  isExtended             Boolean   @default(false)
+  extensionRequestedDate DateTime?
+  extensionApprovedDate  DateTime?
+  extendedValidUntil     DateTime?
+  extensionReason        String?   @db.Text
+
+  // Documents
+  documents Json? // Array of document URLs
+  // Example: [{ type: "doctor_prescription", url: "...", uploadedAt: "..." }]
+
+  // Document Checklist
+  hasDoctorPrescription     Boolean @default(false)
+  hasInvestigationReports   Boolean @default(false)
+  hasPreviousMedicalRecords Boolean @default(false)
+  hasConsentForm            Boolean @default(false)
+
+  // TPA Communication
+  tpaReferenceNumber String? // TPA's internal reference
+  tpaContactPerson   String?
+  tpaContactPhone    String?
+  tpaContactEmail    String?
+  tpaRemarks         String? @db.Text
+
+  // Hospital Information
+  hospitalReferenceNumber String? // Hospital's internal reference
+  treatingDoctorId        String? // Reference to doctor
+  treatingDoctorName      String?
+  departmentId            String? // Reference to department
+  departmentName          String?
+
+  // Utilization Tracking
+  isUtilized          Boolean   @default(false)
+  utilizationDate     DateTime?
+  actualAdmissionDate DateTime?
+  actualDischargeDate DateTime?
+  actualAmount        Float?
+  amountUtilized      Float?    @default(0)
+  amountRemaining     Float?
+
+  // Cancellation
+  isCancelled        Boolean   @default(false)
+  cancellationDate   DateTime?
+  cancellationReason String?   @db.Text
+  cancelledBy        String? // User ID who cancelled
+
+  // Audit Trail
+  statusHistory    Json? // Array of status changes
+  lastStatusUpdate DateTime?
+
+  // Notifications
+  notificationsSent    Json?
+  lastNotificationDate DateTime?
+
+  // Notes
+  internalNotes String? @db.Text
+  tpaNotes      String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([policyId])
+  @@index([tpaProviderId])
+  @@index([patientId])
+  @@index([claimId])
+  @@index([preAuthNumber])
+  @@index([tenantId, patientId])
+  @@index([status])
+  @@index([preAuthType])
+  @@index([validUntil])
+  @@index([isExpired])
+  @@index([requestedDate])
+  @@index([approvedDate])
+  @@map("pre_authorizations")
+}
+
+// ============================================================================
+// INSURANCE CLAIM DOCUMENT MODEL
+// ============================================================================
+
+model InsuranceClaimDocument {
+  id       String @id @default(cuid())
+  tenantId String
+  claimId  String
+
+  // Document Information
+  documentType String // discharge_summary, medical_records, investigation_reports, pharmacy_bills, consultation_notes, consent_forms, identity_proof, policy_document, other
+  documentName String // Display name
+
+  // File Information
+  fileUrl      String // URL to stored file
+  fileName     String // Original file name
+  fileSize     Int? // File size in bytes
+  mimeType     String? // File MIME type
+  thumbnailUrl String? // Thumbnail URL
+
+  // Document Details
+  documentDate   DateTime? // Date on the document
+  issuedBy       String? // Who issued the document
+  documentNumber String? // Document reference number
+
+  // Upload Information
+  uploadedBy String // User ID who uploaded
+  uploadedAt DateTime @default(now())
+
+  // Verification
+  isVerified        Boolean   @default(false)
+  verifiedBy        String? // User ID who verified
+  verifiedAt        DateTime?
+  verificationNotes String?   @db.Text
+
+  // TPA Submission
+  submittedToTpa    Boolean   @default(false)
+  submittedAt       DateTime?
+  tpaAcknowledged   Boolean   @default(false)
+  tpaAcknowledgedAt DateTime?
+
+  // Status
+  isActive Boolean @default(true)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([claimId])
+  @@index([tenantId, claimId])
+  @@index([documentType])
+  @@index([uploadedAt])
+  @@index([isVerified])
+  @@map("insurance_claim_documents")
+}

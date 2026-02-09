@@ -1,0 +1,675 @@
+// Payment and GST Models
+// This file contains Payment, AdvanceDeposit, Refund, GSTConfiguration, and GSTReport models
+// for the India Hospital Schema with UPI support and GST compliance
+
+// ============================================================================
+// GST CONFIGURATION MODEL
+// ============================================================================
+
+model GSTConfiguration {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Configuration Information
+  name        String // Configuration name (e.g., "Standard GST Rates", "Healthcare Services GST")
+  code        String // Unique code for the configuration
+  description String? @db.Text
+
+  // Tenant GST Information
+  tenantGSTIN       String // Tenant's GSTIN
+  tenantLegalName   String // Legal name as per GST registration
+  tenantTradeName   String? // Trade name
+  tenantPAN         String? // PAN number
+  tenantState       String // State of registration
+  tenantStateCode   String // State code (e.g., "27" for Maharashtra)
+  tenantAddress     String  @db.Text
+  tenantCity        String
+  tenantPincode     String
+  tenantGSTCategory String // regular, composition, unregistered
+
+  // GST Registration Details
+  gstRegistrationDate DateTime?
+  gstRegistrationType String? // regular, composition, casual, non_resident
+
+  // Composition Scheme (if applicable)
+  isCompositionScheme      Boolean   @default(false)
+  compositionTurnoverCap   Float? // Turnover cap for composition scheme
+  compositionTaxRate       Float? // Tax rate under composition scheme
+  compositionEffectiveFrom DateTime?
+
+  // Default GST Rates by Category
+  defaultGSTRate         Float @default(18) // Default GST rate percentage
+  healthcareServicesRate Float @default(0) // GST rate for healthcare services (usually exempt)
+  medicinesRate          Float @default(12) // GST rate for medicines
+  medicalEquipmentRate   Float @default(12) // GST rate for medical equipment
+  diagnosticsRate        Float @default(5) // GST rate for diagnostic services
+  roomChargesRate        Float @default(0) // GST rate for room charges (usually exempt)
+  surgeryRate            Float @default(0) // GST rate for surgery (usually exempt)
+  consultationRate       Float @default(0) // GST rate for consultation (usually exempt)
+
+  // HSN/SAC Code Configuration
+  defaultHSNCode String? // Default HSN code for services
+  defaultSACCode String? // Default SAC code for services
+
+  // Inter-state vs Intra-state
+  defaultToIGST Boolean @default(false) // Default to IGST for inter-state transactions
+
+  // Reverse Charge Mechanism
+  reverseChargeApplicable Boolean  @default(false)
+  reverseChargeCategories String[] // Categories where reverse charge applies
+
+  // Tax Invoice Configuration
+  invoicePrefix          String  @default("INV") // Invoice number prefix
+  invoiceSeriesStart     Int     @default(1) // Starting number for invoice series
+  invoiceSeriesEnd       Int? // Ending number for invoice series
+  financialYearInInvoice Boolean @default(true) // Include financial year in invoice number
+  resetSeriesAnnually    Boolean @default(true) // Reset invoice series annually
+  invoiceFooterText      String? @db.Text // Footer text for invoices
+  invoiceTermsConditions String? @db.Text // Terms and conditions for invoices
+
+  // E-Invoice Configuration
+  eInvoiceEnabled     Boolean @default(false)
+  eInvoiceIRN         String? // Invoice Reference Number
+  eInvoiceQRCode      Boolean @default(false)
+  eInvoiceProvider    String? // Provider for e-invoicing (e.g., "NIC", "GSP")
+  eInvoiceAPIEndpoint String?
+  eInvoiceAPIKey      String?
+
+  // E-Way Bill Configuration
+  eWayBillEnabled     Boolean @default(false)
+  eWayBillThreshold   Float? // Threshold amount for e-way bill
+  eWayBillProvider    String?
+  eWayBillAPIEndpoint String?
+  eWayBillAPIKey      String?
+
+  // GST Return Filing Configuration
+  gstReturnFilingFrequency String  @default("monthly") // monthly, quarterly, annually
+  gstReturnDueDay          Int     @default(20) // Day of month when GST return is due
+  gstReturnAutoGenerate    Boolean @default(false)
+  gstReturnNotifyBefore    Int     @default(5) // Days before due date to notify
+
+  // GSTR-1 Configuration
+  gstr1FilingFrequency String  @default("monthly") // monthly, quarterly
+  gstr1DueDay          Int     @default(11)
+  gstr1AutoGenerate    Boolean @default(false)
+
+  // GSTR-3B Configuration
+  gstr3bFilingFrequency String  @default("monthly") // monthly, quarterly
+  gstr3bDueDay          Int     @default(20)
+  gstr3bAutoGenerate    Boolean @default(false)
+
+  // Input Tax Credit (ITC) Configuration
+  itcClaimable         Boolean  @default(true)
+  itcClaimPercentage   Float    @default(100) // Percentage of ITC that can be claimed
+  itcBlockedCategories String[] // Categories where ITC is blocked
+
+  // Exemptions and Special Cases
+  exemptCategories    String[] // Service categories exempt from GST
+  nilRatedCategories  String[] // Service categories with nil GST rate
+  zeroRatedCategories String[] // Service categories with zero GST rate
+
+  // Rounding Configuration
+  roundingMethod    String @default("nearest") // nearest, up, down
+  roundingPrecision Int    @default(2) // Decimal places for rounding
+
+  // Status
+  isActive  Boolean      @default(true)
+  isDefault Boolean      @default(false) // Default configuration for the tenant
+  status    RecordStatus @default(ACTIVE)
+
+  // Validity
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+
+  // Approval
+  approvedBy String? // User ID who approved the configuration
+  approvedAt DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the configuration
+
+  // Relations
+  reports GSTReport[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([tenantId, isDefault])
+  @@index([tenantGSTIN])
+  @@index([effectiveFrom, effectiveTo])
+  @@map("gst_configurations")
+}
+
+// ============================================================================
+// GST REPORT MODEL
+// ============================================================================
+
+model GSTReport {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Report Information
+  reportNumber String // Unique report number
+  reportType   String // gstr1, gstr3b, gstr9, gstr9c, annual_return, monthly_summary, quarterly_summary
+  reportName   String // Display name for the report
+
+  // Period Information
+  financialYear String // Financial year (e.g., "2025-26")
+  month         String? // Month (e.g., "January", "01")
+  quarter       String? // Quarter (e.g., "Q1", "Q2", "Q3", "Q4")
+  periodStart   DateTime
+  periodEnd     DateTime
+
+  // GST Configuration
+  gstConfigurationId String?
+
+  // Report Summary
+  totalInvoices      Int   @default(0) // Total number of invoices
+  totalTaxableAmount Float @default(0) // Total taxable amount
+  totalCGST          Float @default(0) // Total CGST
+  totalSGST          Float @default(0) // Total SGST
+  totalIGST          Float @default(0) // Total IGST
+  totalGST           Float @default(0) // Total GST (CGST + SGST + IGST)
+  totalInvoiceAmount Float @default(0) // Total invoice amount
+
+  // B2B Transactions
+  b2bInvoices      Int   @default(0)
+  b2bTaxableAmount Float @default(0)
+  b2bGSTAmount     Float @default(0)
+
+  // B2C Transactions
+  b2cInvoices      Int   @default(0)
+  b2cTaxableAmount Float @default(0)
+  b2cGSTAmount     Float @default(0)
+
+  // Exports (if applicable)
+  exportInvoices      Int   @default(0)
+  exportTaxableAmount Float @default(0)
+  exportGSTAmount     Float @default(0)
+
+  // Credit Notes
+  creditNotes      Int   @default(0)
+  creditNoteAmount Float @default(0)
+  creditNoteGST    Float @default(0)
+
+  // Debit Notes
+  debitNotes      Int   @default(0)
+  debitNoteAmount Float @default(0)
+  debitNoteGST    Float @default(0)
+
+  // Advances Received
+  advancesReceived Int   @default(0)
+  advancesAmount   Float @default(0)
+  advancesGST      Float @default(0)
+
+  // Advances Adjusted
+  advancesAdjusted       Int   @default(0)
+  advancesAdjustedAmount Float @default(0)
+
+  // Nil Rated, Exempted, and Non-GST Supplies
+  nilRatedInvoices Int   @default(0)
+  nilRatedAmount   Float @default(0)
+  exemptedInvoices Int   @default(0)
+  exemptedAmount   Float @default(0)
+  nonGSTInvoices   Int   @default(0)
+  nonGSTAmount     Float @default(0)
+
+  // HSN Summary
+  hsnSummary Json? // Array of HSN-wise summary
+  // Example: [{ hsnCode: "9993", description: "Healthcare Services", quantity: 100, taxableAmount: 50000, gstRate: 0, gstAmount: 0 }]
+
+  // Input Tax Credit (ITC)
+  itcAvailable Float @default(0) // ITC available for the period
+  itcClaimed   Float @default(0) // ITC claimed
+  itcReversed  Float @default(0) // ITC reversed
+
+  // Tax Liability
+  outputTaxLiability Float @default(0) // Output tax liability
+  inputTaxCredit     Float @default(0) // Input tax credit
+  netTaxLiability    Float @default(0) // Net tax liability (output - input)
+
+  // Interest and Penalties
+  interestPayable Float @default(0)
+  penaltyPayable  Float @default(0)
+  lateFeesPayable Float @default(0)
+
+  // Payment Details
+  taxPaid          Float     @default(0)
+  interestPaid     Float     @default(0)
+  penaltyPaid      Float     @default(0)
+  lateFeesPaid     Float     @default(0)
+  paymentDate      DateTime?
+  paymentReference String?
+
+  // Filing Details
+  filingStatus         String    @default("draft") // draft, ready_to_file, filed, accepted, rejected
+  filedDate            DateTime?
+  filedBy              String? // User ID who filed the return
+  acknowledgmentNumber String? // ARN (Acknowledgment Reference Number)
+  acknowledgmentDate   DateTime?
+
+  // Reconciliation
+  isReconciled        Boolean   @default(false)
+  reconciledAt        DateTime?
+  reconciledBy        String? // User ID who reconciled
+  reconciliationNotes String?   @db.Text
+
+  // Discrepancies
+  hasDiscrepancies    Boolean @default(false)
+  discrepancyCount    Int     @default(0)
+  discrepancyDetails  Json? // Array of discrepancies
+  discrepancyResolved Boolean @default(false)
+
+  // Report Generation
+  reportGeneratedAt DateTime?
+  reportGeneratedBy String? // User ID who generated the report
+  reportFileUrl     String? // URL to generated report file (PDF, Excel)
+  reportFormat      String? // pdf, excel, json, xml
+
+  // GSTN Portal Integration
+  uploadedToGSTN     Boolean   @default(false)
+  uploadedAt         DateTime?
+  gstinPortalStatus  String? // pending, uploaded, accepted, rejected
+  gstinPortalMessage String?   @db.Text
+
+  // Amendments
+  isAmended        Boolean   @default(false)
+  amendedAt        DateTime?
+  amendedBy        String? // User ID who amended
+  amendmentReason  String?   @db.Text
+  originalReportId String? // Reference to original report if this is an amendment
+
+  // Status
+  status RecordStatus @default(ACTIVE)
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the report
+
+  // Relations
+  gstConfiguration GSTConfiguration? @relation(fields: [gstConfigurationId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, reportNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, reportType])
+  @@index([tenantId, financialYear])
+  @@index([tenantId, periodStart, periodEnd])
+  @@index([reportNumber])
+  @@index([reportType])
+  @@index([financialYear])
+  @@index([filingStatus])
+  @@index([periodStart, periodEnd])
+  @@index([gstConfigurationId])
+  @@map("gst_reports")
+}
+
+// ============================================================================
+// PAYMENT MODEL
+// ============================================================================
+
+model Payment {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Payment Information
+  paymentNumber String // Unique payment number
+  paymentDate   DateTime
+  amount        Float
+
+  // Patient/Customer Information
+  patientId    String? // Link to patient if applicable
+  customerId   String? // Generic customer ID if not a patient
+  customerName String
+
+  // Payment Method
+  paymentMethod PaymentMethod
+
+  // Payment Type
+  paymentType String @default("invoice") // invoice, advance_deposit, refund, adjustment
+
+  // Reference
+  referenceType   String? // invoice, appointment, admission, order, advance_deposit
+  referenceId     String? // Reference to invoice, appointment, etc.
+  referenceNumber String? // Invoice number, appointment number, cheque number, NEFT reference, etc.
+
+  // Payment Details
+  transactionId String? // Bank/gateway transaction ID
+
+  // UPI Details (India-specific)
+  upiId            String? // UPI ID (e.g., user@paytm)
+  upiTransactionId String? // UPI transaction ID
+  upiProvider      String? // paytm, phonepe, googlepay, bhim, etc.
+
+  // QR Code Payment
+  qrCodeId       String? // QR code identifier
+  qrCodeProvider String? // Provider of QR code (paytm, phonepe, bharat_qr, etc.)
+
+  // Card Details
+  cardLast4 String? // Last 4 digits of card
+  cardType  String? // visa, mastercard, rupay, amex
+  cardBrand String? // Card brand
+
+  // Bank Details
+  bankName      String?
+  accountNumber String? // Last 4 digits only
+  ifscCode      String?
+  branchName    String?
+
+  // Cheque Details
+  chequeNumber String?
+  chequeDate   DateTime?
+  chequeBank   String?
+  chequeStatus String? // pending, cleared, bounced
+
+  // NEFT/RTGS/IMPS Details
+  neftRtgsReference String?
+  neftRtgsDate      DateTime?
+  transferMode      String? // neft, rtgs, imps
+
+  // Payment Gateway Details
+  gatewayProvider  String? // razorpay, paytm, phonepe, cashfree, etc.
+  gatewayOrderId   String?
+  gatewayPaymentId String?
+  gatewaySignature String?
+  gatewayStatus    String? // success, failed, pending
+
+  // Wallet Details
+  walletProvider String? // paytm, phonepe, mobikwik, etc.
+  walletId       String?
+
+  // Status
+  status PaymentStatus @default(COMPLETED)
+
+  // Reconciliation
+  isReconciled        Boolean   @default(false)
+  reconciledAt        DateTime?
+  reconciledBy        String? // User ID who reconciled
+  reconciliationNotes String?   @db.Text
+
+  // Receipt
+  receiptNumber String? // Receipt number
+  receiptUrl    String? // URL to receipt PDF
+  receiptSent   Boolean   @default(false)
+  receiptSentAt DateTime?
+
+  // Refund Information
+  isRefunded     Boolean   @default(false)
+  refundedAmount Float?    @default(0)
+  refundedAt     DateTime?
+  refundReason   String?   @db.Text
+
+  // Split Payment
+  isSplitPayment     Boolean @default(false)
+  splitPaymentGroup  String? // Group ID for split payments
+  splitPaymentNumber Int?    @default(1) // Payment number in split (1, 2, 3, etc.)
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who recorded the payment
+
+  @@unique([tenantId, paymentNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([customerId])
+  @@index([paymentNumber])
+  @@index([paymentDate])
+  @@index([paymentMethod])
+  @@index([status])
+  @@index([transactionId])
+  @@index([upiTransactionId])
+  @@index([gatewayOrderId])
+  @@index([referenceId])
+  @@index([isReconciled])
+  @@map("payments")
+}
+
+// ============================================================================
+// ADVANCE DEPOSIT MODEL
+// ============================================================================
+
+model AdvanceDeposit {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Deposit Information
+  depositNumber String // Unique deposit number
+  depositDate   DateTime
+  depositAmount Float // Total deposit amount
+
+  // Patient Information
+  patientId   String
+  patientName String
+
+  // Deposit Purpose
+  purpose     String? @db.Text // Purpose of advance deposit
+  referenceId String? // Reference to admission, appointment, etc.
+
+  // Utilization Tracking
+  usedAmount      Float @default(0) // Amount used so far
+  balanceAmount   Float // Remaining balance (depositAmount - usedAmount)
+  availableAmount Float // Available amount (may be less than balance if some is reserved)
+
+  // Status
+  status AdvanceDepositStatus @default(ACTIVE)
+
+  // Payment Details
+  paymentMethod    PaymentMethod
+  paymentId        String? // Reference to Payment record
+  transactionId    String?
+  upiTransactionId String?
+
+  // Validity
+  validFrom  DateTime  @default(now())
+  validUntil DateTime? // Expiry date for the deposit
+
+  // Refund Information
+  isRefundable      Boolean   @default(true)
+  refundRequested   Boolean   @default(false)
+  refundRequestedAt DateTime?
+  refundApproved    Boolean   @default(false)
+  refundApprovedAt  DateTime?
+  refundApprovedBy  String? // User ID who approved refund
+  refundAmount      Float?    @default(0)
+  refundedAt        DateTime?
+  refundPaymentId   String? // Reference to refund Payment record
+  refundReason      String?   @db.Text
+
+  // Receipt
+  receiptNumber String? // Receipt number
+  receiptUrl    String? // URL to receipt PDF
+  receiptSent   Boolean   @default(false)
+  receiptSentAt DateTime?
+
+  // Utilization History
+  utilizationHistory Json? // Array of utilization records
+  // Example: [{ date: "2026-02-01", amount: 5000, invoiceId: "inv-123", invoiceNumber: "INV-001", balance: 5000 }]
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the deposit
+
+  @@unique([tenantId, depositNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([depositNumber])
+  @@index([depositDate])
+  @@index([status])
+  @@index([validUntil])
+  @@map("advance_deposits")
+}
+
+// ============================================================================
+// PAYMENT GATEWAY MODEL
+// ============================================================================
+
+model PaymentGateway {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Gateway Information
+  name        String // Gateway name (Razorpay, Paytm, PhonePe, etc.)
+  code        String // Unique code for the gateway
+  provider    String // razorpay, paytm, phonepe, cashfree, etc.
+  description String? @db.Text
+
+  // Configuration
+  apiKey        String? // API key (encrypted)
+  apiSecret     String? // API secret (encrypted)
+  merchantId    String? // Merchant ID
+  merchantKey   String? // Merchant key (encrypted)
+  webhookUrl    String? // Webhook URL for payment notifications
+  webhookSecret String? // Webhook secret (encrypted)
+
+  // API Endpoints
+  apiEndpoint     String? // API endpoint URL
+  sandboxEndpoint String? // Sandbox endpoint for testing
+
+  // Supported Payment Methods
+  supportedMethods String[] // card, upi, netbanking, wallet, etc.
+
+  // Fees and Charges
+  transactionFeePercentage Float @default(0) // Transaction fee percentage
+  transactionFeeFixed      Float @default(0) // Fixed transaction fee
+  settlementPeriodDays     Int   @default(1) // Days for settlement
+
+  // Limits
+  minTransactionAmount Float? // Minimum transaction amount
+  maxTransactionAmount Float? // Maximum transaction amount
+  dailyLimit           Float? // Daily transaction limit
+
+  // Status
+  isActive   Boolean      @default(true)
+  isDefault  Boolean      @default(false) // Default gateway for the tenant
+  isTestMode Boolean      @default(false) // Test/sandbox mode
+  status     RecordStatus @default(ACTIVE)
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the gateway
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, isActive])
+  @@index([tenantId, isDefault])
+  @@index([provider])
+  @@map("payment_gateways")
+}
+
+// ============================================================================
+// REFUND MODEL
+// ============================================================================
+
+model Refund {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Refund Information
+  refundNumber String // Unique refund number
+  refundDate   DateTime
+  refundAmount Float
+
+  // Patient/Customer Information
+  patientId    String? // Link to patient if applicable
+  customerId   String? // Generic customer ID if not a patient
+  customerName String
+
+  // Original Payment Reference
+  originalPaymentId     String? // Reference to original Payment record
+  originalPaymentNumber String? // Original payment number
+  originalPaymentAmount Float? // Original payment amount
+  originalPaymentMethod PaymentMethod?
+
+  // Refund Reason
+  refundReason String @db.Text
+  refundType   String // full_refund, partial_refund, cancellation, overpayment, error
+
+  // Refund Method
+  refundMethod PaymentMethod // How the refund will be processed
+
+  // Refund Details
+  transactionId   String? // Bank/gateway transaction ID for refund
+  referenceNumber String? // Refund reference number
+
+  // Bank Details (for bank transfer refunds)
+  bankName          String?
+  accountNumber     String? // Account number for refund
+  accountHolderName String?
+  ifscCode          String?
+  branchName        String?
+
+  // UPI Details (for UPI refunds)
+  upiId            String?
+  upiTransactionId String?
+
+  // Gateway Details (for gateway refunds)
+  gatewayProvider String?
+  gatewayRefundId String?
+  gatewayStatus   String?
+
+  // Approval Workflow
+  requiresApproval Boolean   @default(true)
+  requestedBy      String? // User ID who requested refund
+  requestedAt      DateTime  @default(now())
+  approvedBy       String? // User ID who approved refund
+  approvedAt       DateTime?
+  approvalNotes    String?   @db.Text
+  rejectedBy       String? // User ID who rejected refund
+  rejectedAt       DateTime?
+  rejectionReason  String?   @db.Text
+
+  // Processing
+  processedBy String? // User ID who processed refund
+  processedAt DateTime?
+
+  // Status
+  status PaymentStatus @default(PENDING)
+
+  // Receipt
+  receiptNumber String? // Refund receipt number
+  receiptUrl    String? // URL to refund receipt PDF
+  receiptSent   Boolean   @default(false)
+  receiptSentAt DateTime?
+
+  // Notes
+  notes         String? @db.Text
+  internalNotes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, refundNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([customerId])
+  @@index([refundNumber])
+  @@index([refundDate])
+  @@index([status])
+  @@index([originalPaymentId])
+  @@index([transactionId])
+  @@map("refunds")
+}

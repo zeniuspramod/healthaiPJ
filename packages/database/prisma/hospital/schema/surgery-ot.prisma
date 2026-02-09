@@ -1,0 +1,530 @@
+// Surgery and Operation Theater Management Models
+// This file contains Surgery, OperationTheater, SurgerySchedule, SurgeryTeam, and SurgeryConsumables models
+// for the India Hospital Schema
+
+// ============================================================================
+// OPERATION THEATER MODEL
+// ============================================================================
+
+model OperationTheater {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // OT Information
+  otName   String // e.g., "OT 1", "Major OT", "Minor OT"
+  otCode   String // Unique code for the OT (e.g., "OT-1", "MOT-A")
+  otNumber String? // Optional OT number
+
+  // OT Type
+  otType String @default("general") // general, major, minor, cardiac, neuro, orthopedic, gynec, ent, ophthalmic, emergency
+
+  // Location
+  floor    String? // Floor number or name
+  building String? // Building name or number
+  wing     String? // Wing or section
+
+  // OT Features
+  hasLaminarFlow Boolean @default(false) // Laminar air flow system
+  hasAnesthesia  Boolean @default(true) // Anesthesia equipment available
+  hasMonitoring  Boolean @default(true) // Patient monitoring equipment
+  hasXRay        Boolean @default(false) // X-ray facility in OT
+  hasCArm        Boolean @default(false) // C-arm imaging available
+  hasEndoscopy   Boolean @default(false) // Endoscopy equipment
+  hasLaparoscopy Boolean @default(false) // Laparoscopy equipment
+  hasMicroscope  Boolean @default(false) // Surgical microscope
+  hasAC          Boolean @default(true) // Air conditioning
+  hasEmergencyPower Boolean @default(true) // Emergency power backup
+
+  // Equipment
+  equipmentList Json? // JSON array of equipment available in OT
+
+  // Capacity
+  maxSimultaneousSurgeries Int @default(1) // Usually 1, but some OTs can handle multiple
+
+  // Staffing
+  headNurseId       String? // Staff member ID of head nurse
+  anesthetistId     String? // Primary anesthetist assigned
+  otTechnicianId    String? // OT technician
+  requiredStaffCount Int     @default(4) // Minimum staff required
+
+  // Scheduling
+  operatingHoursStart String? // Operating hours start time (HH:MM format)
+  operatingHoursEnd   String? // Operating hours end time (HH:MM format)
+  isAvailable24x7     Boolean @default(false) // Available 24x7
+  emergencyOT         Boolean @default(false) // Designated for emergencies
+
+  // Status
+  status          RecordStatus @default(ACTIVE)
+  isActive        Boolean      @default(true)
+  isBlocked       Boolean      @default(false) // Temporarily blocked (maintenance, cleaning, etc.)
+  blockReason     String? // Reason for blocking
+  blockedFrom     DateTime? // Block start date
+  blockedUntil    DateTime? // Block end date
+  isUnderCleaning Boolean      @default(false) // Currently being cleaned
+  isUnderRepair   Boolean      @default(false) // Currently under repair
+  isOccupied      Boolean      @default(false) // Currently in use
+
+  // Current Surgery
+  currentSurgeryId String? // Current surgery being performed
+  occupiedSince    DateTime? // When OT was occupied
+
+  // Maintenance
+  lastCleanedAt     DateTime?
+  lastMaintenanceAt DateTime?
+  nextMaintenanceAt DateTime?
+  sterilizationDate DateTime? // Last sterilization date
+
+  // Pricing
+  basePricePerHour Float? // Base price per hour for OT usage
+
+  // Notes
+  description String? @db.Text
+  notes       String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  surgeries        Surgery[]
+  surgerySchedules SurgerySchedule[]
+
+  @@unique([tenantId, otCode])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, otType])
+  @@index([tenantId, isActive])
+  @@index([tenantId, isOccupied])
+  @@index([otCode])
+  @@map("operation_theaters")
+}
+
+// ============================================================================
+// SURGERY MODEL
+// ============================================================================
+
+model Surgery {
+  id        String  @id @default(cuid())
+  tenantId  String
+  patientId String
+  otId      String?
+
+  // Surgery Information
+  surgeryNumber String   @unique // Unique surgery number (e.g., "SUR-2026-00123")
+  surgeryDate   DateTime
+  surgeryTime   String? // Scheduled time (HH:MM format)
+
+  // Surgery Type
+  surgeryType     String @default("elective") // elective, emergency, urgent, day_care
+  surgeryCategory String? // major, minor, intermediate
+  specialty       String? // general_surgery, orthopedic, cardiac, neuro, gynec, ent, ophthalmic, etc.
+
+  // Surgery Details
+  surgeryName        String // Name of the surgery/procedure
+  surgeryDescription String? @db.Text // Detailed description
+  procedureCode      String? // CPT/ICD procedure code
+  icdProcedureCode   String? // ICD-10-PCS code
+
+  // Diagnosis
+  preOpDiagnosis  String  @db.Text // Pre-operative diagnosis
+  postOpDiagnosis String? @db.Text // Post-operative diagnosis (after surgery)
+  indication      String? @db.Text // Indication for surgery
+
+  // Admission
+  admissionId     String? // Link to admission if inpatient
+  isInpatient     Boolean @default(true) // Inpatient or day care
+  isDayCare       Boolean @default(false) // Day care surgery
+  requiresAdmission Boolean @default(true) // Requires admission
+
+  // Scheduling
+  scheduledStartTime DateTime
+  scheduledEndTime   DateTime
+  estimatedDuration  Int? // Estimated duration in minutes
+
+  // Actual Timing
+  actualStartTime DateTime?
+  actualEndTime   DateTime?
+  actualDuration  Int? // Actual duration in minutes (calculated)
+  delayReason     String? @db.Text // Reason for delay if any
+
+  // Anesthesia
+  anesthesiaType   String? // general, spinal, epidural, local, regional, sedation
+  anesthetistId    String? // Anesthetist assigned
+  anesthesiaStart  DateTime?
+  anesthesiaEnd    DateTime?
+  anesthesiaNotes  String?   @db.Text
+  asaClassification String? // ASA I, II, III, IV, V, VI (American Society of Anesthesiologists)
+
+  // Pre-operative Assessment
+  preOpAssessment     String? @db.Text // Pre-operative assessment notes
+  preOpVitals         Json? // Pre-operative vital signs
+  preOpInvestigations String? @db.Text // Pre-op investigations done
+  preOpMedications    String? @db.Text // Pre-op medications given
+  preOpFasting        Boolean @default(false) // Patient fasted
+  fastingHours        Int? // Number of hours fasted
+  preOpConsent        Boolean @default(false) // Consent obtained
+  consentDate         DateTime?
+  consentBy           String? // Patient or guardian who gave consent
+
+  // Intra-operative Details
+  surgicalApproach   String? // open, laparoscopic, robotic, endoscopic, minimally_invasive
+  surgicalFindings   String? @db.Text // Findings during surgery
+  procedurePerformed String  @db.Text // Detailed procedure performed
+  complications      String? @db.Text // Intra-operative complications
+  bloodLoss          Float? // Blood loss in ml
+  bloodTransfusion   Boolean @default(false) // Blood transfusion given
+  unitsTransfused    Int? // Number of units transfused
+  fluidGiven         Float? // IV fluids given in ml
+  urineOutput        Float? // Urine output in ml
+  specimens          String? @db.Text // Specimens sent for histopathology
+  implants           String? @db.Text // Implants used (orthopedic, cardiac, etc.)
+  drains             String? @db.Text // Drains placed
+
+  // Post-operative Details
+  postOpInstructions String? @db.Text // Post-operative instructions
+  postOpMedications  String? @db.Text // Post-op medications
+  postOpDiet         String? @db.Text // Post-op diet instructions
+  postOpActivity     String? @db.Text // Activity restrictions
+  postOpCare         String? @db.Text // Post-op care instructions
+  postOpVitals       Json? // Post-operative vital signs
+  postOpCondition    String? // stable, critical, fair, good
+  recoveryNotes      String? @db.Text // Recovery room notes
+
+  // Discharge Planning
+  expectedDischargeDate DateTime?
+  dischargeInstructions String?   @db.Text
+  followUpDate          DateTime?
+  followUpInstructions  String?   @db.Text
+  stitchRemovalDate     DateTime? // Date for stitch/suture removal
+
+  // Status
+  status String @default("scheduled") // scheduled, in_progress, completed, cancelled, postponed
+
+  // Cancellation
+  cancelledAt     DateTime?
+  cancelledBy     String? // User ID who cancelled
+  cancellationReason String? @db.Text
+
+  // Postponement
+  postponedAt     DateTime?
+  postponedBy     String? // User ID who postponed
+  postponedReason String? @db.Text
+  newScheduledDate DateTime?
+
+  // Pricing
+  surgeryCharges      Float? // Surgery charges
+  anesthesiaCharges   Float? // Anesthesia charges
+  otCharges           Float? // OT charges
+  consumablesCharges  Float? // Consumables charges
+  equipmentCharges    Float? // Equipment charges
+  totalCharges        Float? // Total charges
+  estimatedCost       Float? // Estimated cost
+  actualCost          Float? // Actual cost
+
+  // Insurance and Payment
+  paymentMode        String  @default("self") // self, insurance, corporate, government_scheme
+  insurancePolicyId  String? // Reference to insurance policy
+  tpaProviderId      String? // Reference to TPA provider
+  preAuthRequired    Boolean @default(false)
+  preAuthNumber      String?
+  preAuthAmount      Float?
+  preAuthApproved    Boolean @default(false)
+
+  // Quality and Safety
+  timeOut            Boolean   @default(false) // Surgical time-out performed
+  timeOutTime        DateTime?
+  siteMarking        Boolean   @default(false) // Surgical site marked
+  siteMarkingBy      String? // Staff member who marked
+  wrongSiteProtocol  Boolean   @default(false) // Wrong site protocol followed
+  infectionControl   Boolean   @default(false) // Infection control measures followed
+  antibioticProphylaxis Boolean @default(false) // Prophylactic antibiotics given
+  dvtProphylaxis     Boolean   @default(false) // DVT prophylaxis given
+
+  // Documentation
+  operativeReport     String? @db.Text // Detailed operative report
+  operativeReportDate DateTime?
+  reportPreparedBy    String? // Doctor ID who prepared report
+  reportVerifiedBy    String? // Senior doctor who verified
+  reportVerifiedAt    DateTime?
+
+  // Attachments
+  attachments Json? // Array of document URLs (consent forms, reports, images)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the surgery record
+  updatedBy String? // User ID who last updated
+
+  // Relations
+  operationTheater   OperationTheater?  @relation(fields: [otId], references: [id], onDelete: SetNull)
+  surgeryTeam        SurgeryTeam[]
+  surgeryConsumables SurgeryConsumables[]
+
+  @@unique([tenantId, surgeryNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, patientId])
+  @@index([tenantId, surgeryDate])
+  @@index([tenantId, surgeryType])
+  @@index([patientId])
+  @@index([otId])
+  @@index([admissionId])
+  @@index([surgeryNumber])
+  @@index([surgeryDate])
+  @@index([status])
+  @@index([anesthetistId])
+  @@map("surgeries")
+}
+
+// ============================================================================
+// SURGERY SCHEDULE MODEL
+// ============================================================================
+
+model SurgerySchedule {
+  id        String @id @default(cuid())
+  tenantId  String
+  otId      String
+  surgeryId String?
+
+  // Schedule Information
+  scheduleNumber String   @unique // Unique schedule number (e.g., "SS-2026-00123")
+  scheduleDate   DateTime
+  startTime      DateTime
+  endTime        DateTime
+  duration       Int // Duration in minutes
+
+  // Surgery Details
+  patientId       String
+  patientName     String // Denormalized for quick access
+  surgeryName     String
+  surgeryType     String @default("elective") // elective, emergency, urgent
+  surgeryCategory String? // major, minor, intermediate
+
+  // Team
+  surgeonId      String // Primary surgeon
+  surgeonName    String? // Denormalized for quick access
+  anesthetistId  String? // Anesthetist assigned
+  assistantIds   String? // Comma-separated list of assistant IDs
+  nurseIds       String? // Comma-separated list of nurse IDs
+
+  // Status
+  status String @default("scheduled") // scheduled, confirmed, in_progress, completed, cancelled, postponed
+
+  // Confirmation
+  isConfirmed  Boolean   @default(false)
+  confirmedAt  DateTime?
+  confirmedBy  String? // User ID who confirmed
+
+  // Cancellation
+  cancelledAt     DateTime?
+  cancelledBy     String? // User ID who cancelled
+  cancellationReason String? @db.Text
+
+  // Postponement
+  postponedAt     DateTime?
+  postponedBy     String? // User ID who postponed
+  postponedReason String? @db.Text
+  newScheduleDate DateTime?
+
+  // Pre-operative Checklist
+  preOpChecklistComplete Boolean   @default(false)
+  preOpChecklistDate     DateTime?
+  preOpChecklistBy       String? // User ID who completed checklist
+  preOpChecklist         Json? // JSON checklist items
+
+  // Equipment and Consumables
+  requiredEquipment   String? @db.Text // Equipment required
+  requiredConsumables String? @db.Text // Consumables required
+  specialRequirements String? @db.Text // Special requirements
+
+  // Anesthesia
+  anesthesiaType String? // general, spinal, epidural, local, regional, sedation
+
+  // Priority
+  priority String @default("routine") // routine, urgent, emergency
+  isEmergency Boolean @default(false)
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the schedule
+  updatedBy String? // User ID who last updated
+
+  // Relations
+  operationTheater OperationTheater @relation(fields: [otId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, scheduleNumber])
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, otId])
+  @@index([tenantId, scheduleDate])
+  @@index([tenantId, patientId])
+  @@index([otId])
+  @@index([surgeryId])
+  @@index([patientId])
+  @@index([surgeonId])
+  @@index([scheduleNumber])
+  @@index([scheduleDate])
+  @@index([status])
+  @@map("surgery_schedules")
+}
+
+// ============================================================================
+// SURGERY TEAM MODEL
+// ============================================================================
+
+model SurgeryTeam {
+  id        String @id @default(cuid())
+  tenantId  String
+  surgeryId String
+
+  // Team Member Information
+  staffId   String // Staff member ID
+  staffName String // Staff member name (denormalized)
+
+  // Role
+  role String // surgeon, assistant_surgeon, anesthetist, scrub_nurse, circulating_nurse, ot_technician, other
+
+  // Role Details
+  isPrimary Boolean @default(false) // Primary surgeon or primary anesthetist
+  isAssistant Boolean @default(false) // Assistant role
+  roleSequence Int? // Sequence number for multiple assistants (1st assistant, 2nd assistant, etc.)
+
+  // Participation
+  participationStart DateTime?
+  participationEnd   DateTime?
+  participationHours Float? // Hours participated (calculated)
+
+  // Responsibilities
+  responsibilities String? @db.Text // Specific responsibilities during surgery
+
+  // Status
+  status String @default("assigned") // assigned, confirmed, present, absent, replaced
+
+  // Replacement
+  replacedBy     String? // Staff ID who replaced this member
+  replacedAt     DateTime?
+  replacementReason String? @db.Text
+
+  // Confirmation
+  isConfirmed Boolean   @default(false)
+  confirmedAt DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  assignedBy String? // User ID who assigned this team member
+
+  // Relations
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, surgeryId])
+  @@index([tenantId, staffId])
+  @@index([surgeryId])
+  @@index([staffId])
+  @@index([role])
+  @@index([status])
+  @@map("surgery_team")
+}
+
+// ============================================================================
+// SURGERY CONSUMABLES MODEL
+// ============================================================================
+
+model SurgeryConsumables {
+  id        String @id @default(cuid())
+  tenantId  String
+  surgeryId String
+
+  // Consumable Information
+  consumableId   String? // Link to consumable master
+  consumableName String // Name of the consumable
+  consumableCode String? // Code/SKU
+
+  // Category
+  category String // suture, gauze, gloves, drapes, syringes, needles, implant, prosthesis, medication, other
+
+  // Quantity
+  quantityUsed Float // Quantity used
+  unit         String // Unit of measurement (pieces, ml, grams, etc.)
+
+  // Batch Information
+  batchNumber    String? // Batch number
+  expiryDate     DateTime? // Expiry date
+  serialNumber   String? // Serial number (for implants, devices)
+  lotNumber      String? // Lot number
+
+  // Pricing
+  unitPrice  Float? // Price per unit
+  totalPrice Float? // Total price (quantityUsed * unitPrice)
+
+  // Implant/Device Details (if applicable)
+  isImplant       Boolean @default(false)
+  implantType     String? // orthopedic, cardiac, dental, etc.
+  manufacturer    String? // Manufacturer name
+  modelNumber     String? // Model number
+  size            String? // Size specification
+  material        String? // Material (titanium, stainless steel, etc.)
+  warrantyPeriod  Int? // Warranty period in months
+  warrantyExpiry  DateTime?
+
+  // Tracking
+  isTracked       Boolean @default(false) // Requires tracking (implants, expensive items)
+  trackingNumber  String? // Tracking number
+  isReturnable    Boolean @default(false) // Can be returned if unused
+  returnedQuantity Float? // Quantity returned
+  returnedAt      DateTime?
+
+  // Sterilization
+  isSterile           Boolean   @default(true)
+  sterilizationMethod String? // autoclave, ethylene_oxide, radiation, etc.
+  sterilizationDate   DateTime?
+  sterilizationBatch  String?
+
+  // Usage Details
+  usedBy    String? // Staff member ID who used the consumable
+  usedAt    DateTime  @default(now())
+  usageNotes String? @db.Text // Notes about usage
+
+  // Billing
+  isBillable Boolean @default(true)
+  billedTo   String? // patient, insurance, corporate, hospital
+  invoiceId  String? // Link to invoice if billed
+
+  // Status
+  status String @default("used") // used, returned, wasted, expired
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  recordedBy String? // User ID who recorded the usage
+
+  // Relations
+  surgery Surgery @relation(fields: [surgeryId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([tenantId, surgeryId])
+  @@index([tenantId, consumableId])
+  @@index([tenantId, category])
+  @@index([surgeryId])
+  @@index([consumableId])
+  @@index([category])
+  @@index([batchNumber])
+  @@index([serialNumber])
+  @@index([status])
+  @@map("surgery_consumables")
+}

@@ -126,14 +126,20 @@ export class TenantCreationService {
         },
       });
 
-      // Log audit action
-      await AuditService.logAction(performedBy, "create", "tenant", tenant.id, {
+      // Log audit action (non-blocking - tenant creation should succeed even if audit fails)
+      AuditService.logAction(performedBy, "create", "tenant", tenant.id, {
         afterState: {
           name: tenant.name,
           type: tenant.type,
           status: derivedProperties.status,
           subscriptionPlan: subscriptionPlan?.name,
         },
+      }).catch((error) => {
+        TenantOperationLogger.logWarning(
+          "audit_log",
+          "Failed to create audit log for tenant creation",
+          { tenantId: tenant.id, error: error.message },
+        );
       });
 
       // Trigger campaign events (non-blocking)

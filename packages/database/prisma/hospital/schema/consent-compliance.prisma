@@ -1,0 +1,135 @@
+// Consent Management Models
+// This file contains consent-related models for DPDP Act 2023 compliance
+//
+// Models:
+// - ConsentFormTemplate: Admin-defined templates with trigger rules, signature methods, data scope
+// - PatientConsent: Actual consent records granted by patients
+
+// ============================================================================
+// CONSENT FORM TEMPLATE MODEL (Admin-defined templates)
+// ============================================================================
+
+model ConsentFormTemplate {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Identity
+  code    String // CONSENT_TREATMENT_GENERAL
+  name    String // "General Treatment Consent"
+  version String // "2.1"
+
+  // Classification
+  consentType ConsentType // treatment, procedure, insurance, research, marketing, sensitive
+  category    String? // general, surgical, diagnostic
+
+  // Trigger Rules
+  triggerEvent String // registration, admission, pre_surgery, on_demand
+  isRequired   Boolean  @default(false)
+  departments  String[] // ["all"] or specific department IDs
+
+  // Validity
+  defaultDurationDays Int? // null = indefinite
+  isRenewable         Boolean @default(true)
+
+  // Signature Rules
+  allowedSignatories String[] // ["patient", "guardian", "legal_rep"]
+  witnessRequired    Boolean  @default(false)
+  signatureMethods   String[] // ["digital", "physical", "aadhaar_esign"]
+
+  // Data Scope
+  dataScope String[] // ["medical_records", "lab_results", "prescriptions"]
+
+  // Content (multi-language)
+  content Json // { "en": { "title": "...", "body": "..." }, "hi": {...} }
+
+  // Status
+  isActive      Boolean   @default(true)
+  effectiveFrom DateTime  @default(now())
+  effectiveTo   DateTime?
+
+  // Audit
+  createdBy String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  consents PatientConsent[]
+
+  @@unique([tenantId, code, version])
+  @@index([tenantId, isActive])
+  @@index([tenantId, triggerEvent])
+  @@index([tenantId, consentType])
+  @@map("consent_form_templates")
+}
+
+// ============================================================================
+// PATIENT CONSENT MODEL (Actual consent records)
+// ============================================================================
+
+model PatientConsent {
+  id         String @id @default(cuid())
+  tenantId   String
+  patientId  String
+  templateId String
+
+  // Consent Details (denormalized for quick access)
+  templateCode    String
+  templateVersion String
+  purpose         String   // Consent type from template
+  dataScope       String[] // What data this consent covers
+
+  // Validity
+  grantedAt       DateTime  @default(now())
+  expiresAt       DateTime?
+  withdrawnAt     DateTime?
+  withdrawnReason String?
+  withdrawnBy     String? // User who processed withdrawal
+
+  // Signatory Info
+  signatoryType     String // patient, guardian, legal_rep
+  signatoryName     String? // Name if not patient
+  signatoryRelation String? // parent, spouse, legal_guardian
+  signatoryIdType   String? // aadhaar, pan, passport
+  signatoryIdNumber String? // Encrypted
+
+  // Signature
+  signatureMethod   String // digital, physical, aadhaar_esign
+  signatureData     String? @db.Text // Base64 of digital signature image
+  signedDocumentUrl String? // S3 URL for uploaded physical form
+  signedDocumentKey String? // S3 key for deletion
+
+  // Witness (if required)
+  witnessName        String?
+  witnessDesignation String?
+  witnessSignature   String? @db.Text // Base64 of witness signature
+
+  // Procedure Link (for procedure-specific consents)
+  linkedProcedureId   String?
+  linkedProcedureType String? // surgery, anesthesia, transfusion
+  procedureNotes      String? @db.Text
+
+  // Verification (for physical uploads)
+  verifiedBy String? // Staff who verified physical signature
+  verifiedAt DateTime?
+
+  // Collection Context
+  collectedBy String // Staff who collected consent
+  collectedAt String? // Location/department
+  ipAddress   String?
+  userAgent   String? @db.Text
+
+  // Audit
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  template ConsentFormTemplate @relation(fields: [templateId], references: [id])
+
+  @@index([tenantId, patientId])
+  @@index([tenantId, purpose])
+  @@index([tenantId, templateCode])
+  @@index([patientId, purpose])
+  @@index([expiresAt])
+  @@index([withdrawnAt])
+  @@map("patient_consents")
+}

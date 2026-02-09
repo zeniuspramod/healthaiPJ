@@ -1,0 +1,357 @@
+// Base configuration for India Hospital Schema
+// This file contains generator, datasource, and common enums
+
+generator client {
+  provider        = "prisma-client-js"
+  output          = "../../../src/generated/hospital-client"
+  previewFeatures = ["prismaSchemaFolder"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("HOSPITAL_DATABASE_URL")
+}
+
+// ============================================================================
+// COMMON ENUMS
+// ============================================================================
+
+// Appointment Management
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  CHECKED_IN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  RESCHEDULED
+}
+
+enum ConsultationType {
+  FIRST_VISIT
+  FOLLOW_UP
+  TELECONSULT
+  EMERGENCY
+  ROUTINE_CHECKUP
+}
+
+// Admission Management
+enum AdmissionStatus {
+  ADMITTED
+  DISCHARGED
+  TRANSFERRED
+  ABSCONDED
+  DECEASED
+}
+
+enum RoomCategory {
+  GENERAL
+  SEMI_PRIVATE
+  PRIVATE
+  DELUXE
+  SUPER_DELUXE
+  ICU
+  NICU
+  PICU
+}
+
+// Payment Management
+enum PaymentMethod {
+  CASH
+  CARD
+  UPI
+  NET_BANKING
+  CHEQUE
+  INSURANCE
+  CORPORATE
+  GOVERNMENT_SCHEME
+  WALLET
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+// Insurance and Claims
+enum PolicyType {
+  CASHLESS
+  REIMBURSEMENT
+  HYBRID
+}
+
+enum ClaimStatus {
+  INITIATED
+  PRE_AUTH_PENDING
+  PRE_AUTH_APPROVED
+  PRE_AUTH_REJECTED
+  CLAIM_SUBMITTED
+  CLAIM_APPROVED
+  CLAIM_REJECTED
+  SETTLED
+  PARTIALLY_SETTLED
+}
+
+// Government Schemes
+enum GovernmentSchemeType {
+  CGHS
+  ECHS
+  ESIC
+  PMJAY
+  STATE_SCHEME
+}
+
+// Consent Management
+enum ConsentType {
+  TREATMENT
+  DATA_SHARING
+  TELEMEDICINE
+  RESEARCH
+  INSURANCE
+  MARKETING
+  SENSITIVE
+  SURGERY
+  ANESTHESIA
+  BLOOD_TRANSFUSION
+  PROCEDURE
+}
+
+enum ConsentStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  PENDING
+}
+
+// Laboratory
+enum SampleStatus {
+  COLLECTED
+  PROCESSING
+  COMPLETED
+  REJECTED
+  CANCELLED
+}
+
+enum TestStatus {
+  ORDERED
+  SAMPLE_COLLECTED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  REJECTED
+}
+
+// Pharmacy
+enum DrugSchedule {
+  H
+  H1
+  X
+  GENERAL
+}
+
+enum StockMovementType {
+  PURCHASE
+  SALE
+  RETURN
+  WASTAGE
+  ADJUSTMENT
+  TRANSFER
+}
+
+// Feedback and Quality
+enum ComplaintSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ComplaintStatus {
+  OPEN
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+  REOPENED
+}
+
+enum ComplaintCategory {
+  BILLING
+  STAFF_BEHAVIOR
+  CLEANLINESS
+  MEDICAL_CARE
+  FACILITY
+  FOOD
+  OTHER
+}
+
+enum NPSCategory {
+  DETRACTOR
+  PASSIVE
+  PROMOTER
+}
+
+enum SentinelEventType {
+  MEDICATION_ERROR
+  FALL
+  INFECTION
+  NEAR_MISS
+  EQUIPMENT_FAILURE
+  SURGICAL_COMPLICATION
+  ADVERSE_DRUG_REACTION
+  OTHER
+}
+
+enum SentinelEventSeverity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+// Staff and HR
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  VISITING
+  CONSULTANT
+  CONTRACT
+  INTERN
+}
+
+enum StaffStatus {
+  ACTIVE
+  INACTIVE
+  ON_LEAVE
+  SUSPENDED
+  TERMINATED
+}
+
+// Ambulance
+enum AmbulanceType {
+  BASIC
+  ADVANCED
+  ICU
+  NEONATAL
+}
+
+enum AmbulanceStatus {
+  AVAILABLE
+  ON_TRIP
+  MAINTENANCE
+  OUT_OF_SERVICE
+}
+
+enum TripType {
+  PICKUP
+  DROP
+  TRANSFER
+  EMERGENCY
+}
+
+// General Status
+enum RecordStatus {
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+  DELETED
+  ANONYMIZED
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+  PREFER_NOT_TO_SAY
+}
+
+// Triage Levels
+enum TriageLevel {
+  IMMEDIATE
+  VERY_URGENT
+  URGENT
+  STANDARD
+  NON_URGENT
+}
+
+// Invoice and Billing
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  PARTIALLY_PAID
+  OVERDUE
+  CANCELLED
+  REFUNDED
+}
+
+enum BillingCycle {
+  MONTHLY
+  QUARTERLY
+  HALF_YEARLY
+  YEARLY
+}
+
+// Communication
+enum MessageStatus {
+  SENT
+  DELIVERED
+  READ
+  FAILED
+}
+
+enum TemplateCategory {
+  APPOINTMENT
+  REPORT
+  PAYMENT
+  FOLLOW_UP
+  REMINDER
+  MARKETING
+  EMERGENCY
+}
+
+enum TemplateStatus {
+  DRAFT
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+  ARCHIVED
+}
+
+// Advance Deposit
+enum AdvanceDepositStatus {
+  ACTIVE
+  FULLY_USED
+  REFUNDED
+  EXPIRED
+}
+
+// OCR and AI
+enum OCRStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  VERIFIED
+  REJECTED
+  FAILED
+}
+
+// POSH Compliance
+enum POSHComplaintStatus {
+  FILED
+  UNDER_INVESTIGATION
+  RESOLVED
+  CLOSED
+}
+
+// Attendant Pass
+enum AttendantPassStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  SUSPENDED
+}

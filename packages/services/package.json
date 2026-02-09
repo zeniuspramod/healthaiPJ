@@ -11,6 +11,10 @@
     "./client": {
       "types": "./src/client.ts",
       "default": "./src/client.ts"
+    },
+    "./hospital/*": {
+      "types": "./src/hospital/*/index.ts",
+      "default": "./src/hospital/*/index.ts"
     }
   },
   "license": "MIT",

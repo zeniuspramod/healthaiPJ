@@ -96,24 +96,33 @@ async function loginHandler(req: NextRequest): Promise<NextResponse> {
     // ═══════════════════════════════════════════════════════════
     // 4. CREATE CROSS-PORTAL SESSION
     // ═══════════════════════════════════════════════════════════
-    const session = await CrossPortalSessionService.createSession({
-      userId: resolution.userId,
-      email: resolution.email,
-      role: resolution.role,
-      tenantId: resolution.tenantId,
-      tenantType: resolution.tenantType,
-      deploymentModel: resolution.deploymentModel,
-      databaseUrl: resolution.databaseUrl,
-      targetPortal: resolution.targetPortal,
-      firstName: resolution.firstName,
-      lastName: resolution.lastName,
-      tenantName: resolution.tenantName,
-      ipAddress:
-        req.headers.get("x-forwarded-for") ||
-        req.headers.get("x-real-ip") ||
-        undefined,
-      userAgent: req.headers.get("user-agent") || undefined,
-    });
+    console.log(`[Auth Gateway] Creating cross-portal session for ${resolution.email}...`);
+    
+    let session;
+    try {
+      session = await CrossPortalSessionService.createSession({
+        userId: resolution.userId,
+        email: resolution.email,
+        role: resolution.role,
+        tenantId: resolution.tenantId,
+        tenantType: resolution.tenantType,
+        deploymentModel: resolution.deploymentModel,
+        databaseUrl: resolution.databaseUrl,
+        targetPortal: resolution.targetPortal,
+        firstName: resolution.firstName,
+        lastName: resolution.lastName,
+        tenantName: resolution.tenantName,
+        ipAddress:
+          req.headers.get("x-forwarded-for") ||
+          req.headers.get("x-real-ip") ||
+          undefined,
+        userAgent: req.headers.get("user-agent") || undefined,
+      });
+      console.log(`[Auth Gateway] Session created successfully: ${session.id}`);
+    } catch (sessionError: any) {
+      console.error(`[Auth Gateway] Failed to create session:`, sessionError);
+      throw sessionError;
+    }
 
     // ═══════════════════════════════════════════════════════════
     // 5. GENERATE EXCHANGE CODE AND REDIRECT URL
@@ -151,7 +160,8 @@ async function loginHandler(req: NextRequest): Promise<NextResponse> {
     return response;
   } catch (error: any) {
     // Log error for debugging (consider using a proper logger in production)
-    // console.error('[Auth Gateway] Login error:', error)
+    console.error('[Auth Gateway] Login error:', error);
+    console.error('[Auth Gateway] Error stack:', error.stack);
 
     return NextResponse.json(
       {

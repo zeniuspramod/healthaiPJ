@@ -1,0 +1,164 @@
+// Integration Management Models
+// This file contains Integration and IntegrationLog models
+// for managing third-party integrations at the tenant level
+
+// ============================================================================
+// INTEGRATION MODEL
+// ============================================================================
+
+model Integration {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Integration Identity
+  name     String // Display name (e.g., "Razorpay Payment Gateway")
+  provider String // Provider identifier (e.g., "razorpay", "twilio", "daily_co")
+  category String // Category (e.g., "payment", "communication", "telehealth", "lab", "imaging")
+
+  // Status
+  status    String  @default("inactive") // inactive, active, suspended, error
+  isEnabled Boolean @default(false) // Whether integration is currently enabled
+
+  // Priority and Primary
+  isPrimary Boolean @default(false) // Is this the primary integration for this category
+  priority  Int     @default(0) // Priority order (higher = more priority)
+
+  // Configuration
+  config Json // Integration-specific configuration (API keys, endpoints, etc.)
+  // Example: { "apiKey": "...", "apiSecret": "...", "webhookUrl": "...", "environment": "production" }
+
+  // Assignment Reference
+  assignmentId String? // Reference to IntegrationAssignment in management schema
+
+  // Override Mechanism
+  isOverride             Boolean @default(false) // Is this an override of a shared integration
+  overridesIntegrationId String? // ID of the shared integration being overridden
+
+  // Health Monitoring
+  healthStatus    String? // healthy, degraded, down, unknown
+  lastHealthCheck DateTime? // Last time health was checked
+  lastSuccessAt   DateTime? // Last successful API call
+  lastErrorAt     DateTime? // Last error encountered
+  errorCount      Int       @default(0) // Count of consecutive errors
+  errorMessage    String? // Last error message
+
+  // Usage Statistics
+  usageStats Json? // Usage statistics
+  // Example: { "totalCalls": 1000, "successfulCalls": 950, "failedCalls": 50, "avgResponseTime": 250 }
+
+  // Rate Limiting
+  requestsPerDay   Int? // Daily request limit
+  requestsPerMonth Int? // Monthly request limit
+  rateLimit        Int? // Requests per second/minute
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  // Example: { "supportEmail": "...", "documentationUrl": "...", "version": "v2" }
+
+  // Notifications
+  notifyOnError   Boolean @default(true) // Send notifications on errors
+  notifyOnSuccess Boolean @default(false) // Send notifications on success
+  notificationEmails String[] // Email addresses for notifications
+
+  // Webhooks
+  webhookUrl    String? // Webhook URL for receiving events from integration
+  webhookSecret String? // Secret for webhook signature verification
+
+  // Testing
+  testMode    Boolean @default(false) // Is integration in test mode
+  testConfig  Json? // Test mode configuration
+  lastTestedAt DateTime? // Last time integration was tested
+
+  // Deprecation
+  isDeprecated      Boolean   @default(false)
+  deprecatedAt      DateTime?
+  deprecationReason String?
+  replacementId     String? // ID of replacement integration
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the integration
+  updatedBy String? // User ID who last updated the integration
+
+  // Relations
+  logs IntegrationLog[]
+
+  @@unique([tenantId, provider, name])
+  @@index([tenantId])
+  @@index([tenantId, category])
+  @@index([tenantId, status])
+  @@index([tenantId, isPrimary])
+  @@index([tenantId, isEnabled])
+  @@index([provider])
+  @@index([category])
+  @@index([status])
+  @@index([assignmentId])
+  @@index([isOverride])
+  @@index([healthStatus])
+  @@map("integrations")
+}
+
+// ============================================================================
+// INTEGRATION LOG MODEL
+// ============================================================================
+
+model IntegrationLog {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Integration Reference
+  integrationId String?
+  provider      String // Provider identifier
+  category      String // Category
+
+  // Action Details
+  action      String // Action performed (e.g., "send_sms", "process_payment", "create_meeting")
+  method      String? // HTTP method (GET, POST, PUT, DELETE)
+  endpoint    String? // API endpoint called
+  status      String // success, failure, timeout, rate_limited
+
+  // Request/Response
+  requestData  Json? // Request payload (sanitized - no sensitive data)
+  responseData Json? // Response data (sanitized)
+  statusCode   Int? // HTTP status code
+
+  // Error Handling
+  errorMessage String? // Error message if failed
+  errorCode    String? // Error code from integration
+  errorDetails Json? // Detailed error information
+
+  // Performance
+  duration Int? // Duration in milliseconds
+  retries  Int   @default(0) // Number of retries attempted
+
+  // Context
+  userId    String? // User who triggered the action
+  patientId String? // Related patient ID
+  orderId   String? // Related order ID
+  invoiceId String? // Related invoice ID
+  metadata  Json? // Additional context
+
+  // IP and User Agent
+  ipAddress String? // IP address of the request
+  userAgent String? // User agent
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  // Relations
+  integration Integration? @relation(fields: [integrationId], references: [id], onDelete: SetNull)
+
+  @@index([tenantId])
+  @@index([tenantId, provider])
+  @@index([tenantId, category])
+  @@index([tenantId, status])
+  @@index([integrationId])
+  @@index([provider])
+  @@index([category])
+  @@index([status])
+  @@index([createdAt])
+  @@index([userId])
+  @@index([patientId])
+  @@map("integration_logs")
+}

@@ -1,0 +1,68 @@
+// =============================================================================
+// USER PREFERENCES MODEL
+// =============================================================================
+// 
+// Add this model to packages/database/prisma/hospital/schema/core-auth.prisma
+// This stores user-specific preferences like theme, font size, and density.
+//
+// After adding, run:
+//   npm run db:generate
+//   npm run db:push
+//
+
+model UserPreferences {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String @unique
+
+  // Theme Settings
+  themeMode       String @default("clinical-light") // clinical-light, clinical-dark, futuristic, high-contrast
+  fontSize        String @default("medium")         // small, medium, large, extra-large
+  density         String @default("comfortable")    // compact, comfortable, spacious
+  reducedMotion   Boolean @default(false)
+  highContrastText Boolean @default(false)
+
+  // Navigation Preferences
+  sidebarCollapsed Boolean @default(false)
+  defaultModule    String? // Default module to show on login
+
+  // Notification Preferences
+  emailNotifications    Boolean @default(true)
+  pushNotifications     Boolean @default(true)
+  smsNotifications      Boolean @default(false)
+  notificationSound     Boolean @default(true)
+
+  // Dashboard Preferences
+  dashboardLayout  Json?   // Custom widget arrangement
+  favoriteModules  Json?   // Array of module IDs
+  recentItems      Json?   // Array of recent navigation items
+
+  // Locale Preferences (override tenant defaults)
+  language         String? // Override tenant language
+  timezone         String? // Override tenant timezone
+  dateFormat       String? // Override tenant date format
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@map("user_preferences")
+}
+
+// =============================================================================
+// UPDATE USER MODEL
+// =============================================================================
+//
+// Add this relation to the existing User model in core-auth.prisma:
+//
+// model User {
+//   ...existing fields...
+//   
+//   // Add this relation
+//   preferences UserPreferences?
+// }

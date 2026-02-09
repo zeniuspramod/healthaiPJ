@@ -20,5 +20,14 @@ export { TenantModificationService } from "./tenant-modification.service";
 export { TenantOperationLogger } from "./tenant-logger";
 export * from "./tenant-utils";
 
+// Tenant Routing (schema selection by tenant type)
+export {
+  isHospital,
+  isDiagnosticCenter,
+  isDentalClinic,
+  getSchemaType,
+  getSchemaTypeFromTenant,
+} from "./tenant-routing";
+
 // Types
 export * from "./tenant-types";

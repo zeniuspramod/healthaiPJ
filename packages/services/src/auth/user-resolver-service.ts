@@ -5,13 +5,12 @@
 
 import {
   managementDb,
-  ApplicationClient,
   getTenantContext,
   getDiagnosticTenantContext,
   getDentalTenantContext,
+  getHospitalTenantContext,
   ManagementTypes,
 } from "@healthai/database";
-import { DatabaseIsolationService } from "../infrastructure/database-isolation-service";
 import { AuthIdentityService } from "./auth-identity-service";
 import { ServiceURLs } from "@healthai/config";
 
@@ -26,7 +25,7 @@ export interface UserResolution {
   tenantType: string | null;
   deploymentModel: string | null;
   databaseUrl: string | null;
-  targetPortal: string; // 'super_admin' | 'tenant' | 'patient' | 'diagnostic'
+  targetPortal: string; // 'super_admin' | 'tenant' | 'hospital' | 'patient' | 'diagnostic'
   redirectUrl: string;
   identityId: string;
   // Security fields
@@ -44,6 +43,8 @@ export class UserResolverService {
     email: string,
     password?: string,
   ): Promise<UserResolution | null> {
+    console.log(`[UserResolverService] Starting resolveUser for email: ${email}`);
+    
     // 1. Find Identity
     const identity = await AuthIdentityService.findIdentity(email);
 
@@ -52,6 +53,8 @@ export class UserResolverService {
       return null;
     }
 
+    console.log(`[UserResolverService] Found identity: portal=${identity.portal}, tenantId=${identity.tenantId}, userId=${identity.userId}`);
+
     if (!identity.isActive) {
       console.warn(`[AUTH] Login failed: Account disabled for ${email}`);
       throw new Error("Account is disabled");
@@ -59,6 +62,7 @@ export class UserResolverService {
 
     // 2. Verify Password (if provided)
     if (password) {
+      console.log(`[UserResolverService] Verifying password...`);
       const isValid = await AuthIdentityService.verifyPassword(
         identity,
         password,
@@ -67,6 +71,7 @@ export class UserResolverService {
         console.warn(`[AUTH] Login failed: Invalid password for ${email}`);
         return null;
       }
+      console.log(`[UserResolverService] Password verified successfully`);
     }
 
     // 3. Resolve Tenant Context (if applicable)
@@ -177,6 +182,17 @@ export class UserResolverService {
   }
 
   /**
+   * Check if a tenant is a hospital
+   */
+  private static async isHospital(tenantId: string): Promise<boolean> {
+    const tenant = await managementDb.tenant.findUnique({
+      where: { id: tenantId },
+      select: { type: true },
+    });
+    return tenant?.type === "hospital";
+  }
+
+  /**
    * Check if a tenant is a dental clinic
    */
   private static async isDentalClinic(tenantId: string): Promise<boolean> {
@@ -242,13 +258,18 @@ export class UserResolverService {
         }
       }
 
-      // 3. Application/Diagnostic/Dental User - ✅ OPTIMIZED: Use connection pooling
+      // 3. Application/Diagnostic/Dental/Hospital User - ✅ OPTIMIZED: Use connection pooling
       if (tenantId) {
         // ✅ Use existing pooled connection instead of creating new client
         let context: any;
 
         if (portal === "diagnostic" || portal === "diagnostic_center") {
           context = await getDiagnosticTenantContext(tenantId);
+        } else if (portal === "hospital" || await this.isHospital(tenantId)) {
+          console.log(
+            `[UserResolverService] Fetching user details from HOSPITAL database for tenant: ${tenantId}`,
+          );
+          context = await getHospitalTenantContext(tenantId);
         } else if (await this.isDentalClinic(tenantId)) {
           console.log(
             `[UserResolverService] Fetching user details from DENTAL database for tenant: ${tenantId}`,
@@ -258,14 +279,20 @@ export class UserResolverService {
           context = await getTenantContext(tenantId);
         }
 
+        console.log(`[UserResolverService] Got database context, querying user with id: ${userId}`);
+        
         const user = await context.db.user.findUnique({
           where: { id: userId },
           select: { firstName: true, lastName: true },
         });
 
+        console.log(`[UserResolverService] User query result:`, user);
+
         if (user) {
           result.firstName = user.firstName;
           result.lastName = user.lastName;
+        } else {
+          console.warn(`[UserResolverService] User not found in database for userId: ${userId}`);
         }
 
         // ✅ No disconnect needed - connection pool handles it
@@ -277,6 +304,7 @@ export class UserResolverService {
         "[UserResolverService] Error fetching user details:",
         error,
       );
+      console.error("[UserResolverService] Error stack:", (error as Error).stack);
       return result;
     }
   }
@@ -285,15 +313,36 @@ export class UserResolverService {
    * Build redirect URL based on target portal
    */
   private static buildRedirectUrl(portal: string): string {
-    // ✅ Use ServiceURLs from config instead of hardcoded URLs
-    const baseUrls: Record<string, string> = {
-      super_admin: ServiceURLs.superAdmin.public,
-      tenant: ServiceURLs.tenant.public,
-      patient: ServiceURLs.patient.public,
-      diagnostic: ServiceURLs.diagnostic.public,
-      diagnostic_center: ServiceURLs.diagnostic.public,
-    };
+    // ✅ Use ServiceURLs from config - access lazily to avoid missing env var errors
+    let baseUrl: string;
+    
+    switch (portal) {
+      case 'super_admin':
+        baseUrl = ServiceURLs.superAdmin.public;
+        break;
+      case 'tenant':
+        baseUrl = ServiceURLs.tenant.public;
+        break;
+      case 'hospital':
+        // Hospital portal URL - fallback to tenant if not configured
+        try {
+          baseUrl = ServiceURLs.hospital.public;
+        } catch {
+          console.warn('[UserResolverService] NEXT_PUBLIC_HOSPITAL_URL not configured, falling back to tenant URL');
+          baseUrl = ServiceURLs.tenant.public;
+        }
+        break;
+      case 'patient':
+        baseUrl = ServiceURLs.patient.public;
+        break;
+      case 'diagnostic':
+      case 'diagnostic_center':
+        baseUrl = ServiceURLs.diagnostic.public;
+        break;
+      default:
+        baseUrl = ServiceURLs.tenant.public;
+    }
 
-    return `${baseUrls[portal]}/api/auth/callback`;
+    return `${baseUrl}/api/auth/callback`;
   }
 }

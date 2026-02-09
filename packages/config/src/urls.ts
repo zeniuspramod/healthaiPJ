@@ -115,6 +115,22 @@ export class ServiceURLs {
   }
 
   // ═══════════════════════════════════════════════════════════
+  // HOSPITAL PORTAL URLs
+  // ═══════════════════════════════════════════════════════════
+
+  /**
+   * Hospital Portal URLs
+   * @returns {object} Public URL for hospital portal
+   */
+  static get hospital() {
+    return {
+      get public() {
+        return ServiceURLs.getRequired("NEXT_PUBLIC_HOSPITAL_URL");
+      },
+    };
+  }
+
+  // ═══════════════════════════════════════════════════════════
   // HEALTHAI PORTAL URLs
   // ═══════════════════════════════════════════════════════════
 
@@ -164,6 +180,8 @@ export class ServiceURLs {
         return process.env.NEXT_PUBLIC_DENTAL_PORTAL_URL;
       case "NEXT_PUBLIC_SITE_URL":
         return process.env.NEXT_PUBLIC_SITE_URL;
+      case "NEXT_PUBLIC_HOSPITAL_URL":
+        return process.env.NEXT_PUBLIC_HOSPITAL_URL;
       default:
         return undefined;
     }
@@ -238,6 +256,7 @@ export class ServiceURLs {
       this.tenant;
       this.patient;
       this.dental;
+      this.hospital;
       this.healthai;
       // eslint-disable-next-line no-console
       console.log("✅ All service URLs configured correctly");

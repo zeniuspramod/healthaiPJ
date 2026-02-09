@@ -1,0 +1,51 @@
+// User Preferences Model
+// This file contains the UserPreferences model for storing user-specific settings
+// including theme, font size, density, and other UI preferences
+
+// ============================================================================
+// USER PREFERENCES MODEL
+// ============================================================================
+
+model UserPreferences {
+  id       String @id @default(cuid())
+  tenantId String
+  userId   String @unique
+
+  // Theme Settings
+  themeMode        String  @default("clinical-light") // clinical-light, clinical-dark, futuristic, high-contrast, zenius
+  fontSize         String  @default("medium") // small, medium, large, extra-large
+  density          String  @default("comfortable") // compact, comfortable, spacious
+  reducedMotion    Boolean @default(false)
+  highContrastText Boolean @default(false)
+
+  // Navigation Settings
+  sidebarCollapsed Boolean @default(false)
+  defaultModule    String? // Dashboard, Patients, OPD, IPD, Emergency, Billing, Reports, Settings
+
+  // Notification Settings
+  emailNotifications Boolean @default(true)
+  pushNotifications  Boolean @default(true)
+  smsNotifications   Boolean @default(false)
+  notificationSound  Boolean @default(true)
+
+  // Dashboard Settings
+  dashboardLayout Json? // Custom widget layout configuration
+  favoriteModules Json? // Array of favorite module IDs
+  recentItems     Json? // Array of recently accessed items
+
+  // Locale Settings
+  language   String @default("en-IN")
+  timezone   String @default("Asia/Kolkata")
+  dateFormat String @default("DD/MM/YYYY")
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([userId])
+  @@map("user_preferences")
+}

@@ -20,6 +20,13 @@ export const SESSION_CONFIGS: Record<PortalType, SessionConfig> = {
         enableDeviceTracking: true,
         enableIpValidation: false      // Staff may work from different locations
     },
+    hospital: {
+        accessTokenExpiry: 1800,       // 30 minutes
+        refreshTokenExpiry: 604800,    // 7 days
+        maxConcurrentSessions: 5,
+        enableDeviceTracking: true,
+        enableIpValidation: false      // Hospital staff may work from different locations
+    },
     patient: {
         accessTokenExpiry: 3600,       // 1 hour
         refreshTokenExpiry: 2592000,   // 30 days

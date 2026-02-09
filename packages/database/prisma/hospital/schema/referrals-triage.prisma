@@ -1,0 +1,677 @@
+// Referrals and Triage Management Models
+// This file contains ReferringProvider, ReferringHospital, Referral, Triage, and Commission models
+// for the India Hospital Schema with bidirectional referral tracking and emergency triage workflow
+
+// ============================================================================
+// REFERRING PROVIDER MODEL (External Doctors/Clinics)
+// ============================================================================
+
+model ReferringProvider {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Basic Information
+  name          String // Dr. Rajesh Kumar
+  title         String? // Dr., Prof., etc.
+  qualification String? // MBBS, MD, MS, etc.
+  specialization String? // Cardiologist, Orthopedic, General Physician, etc.
+
+  // Contact Information
+  phone         String
+  alternatePhone String?
+  email         String?
+  whatsappNumber String?
+
+  // Clinic/Practice Information
+  clinicName    String? // Kumar Clinic
+  clinicAddress String? @db.Text
+  city          String?
+  state         String?
+  pincode       String?
+  landmark      String?
+
+  // Professional Details
+  registrationNumber String? // Medical Council registration number
+  registrationCouncil String? // State Medical Council, MCI, etc.
+  yearsOfExperience  Int?
+  
+  // Practice Type
+  practiceType String? // solo_practice, group_practice, hospital, clinic, nursing_home
+
+  // Commission Structure
+  commissionType  String? // percentage, fixed_per_patient, fixed_per_service, tiered
+  commissionValue Float? // 10 (for 10%) or 500 (for ₹500)
+  commissionNotes String? @db.Text // Special commission terms
+
+  // Banking Details (for commission payment)
+  bankName       String?
+  accountNumber  String?
+  ifscCode       String?
+  accountHolder  String?
+  panNumber      String? // For TDS deduction
+  gstNumber      String? // If registered
+
+  // Referral Statistics
+  totalReferrals     Int   @default(0) // Total patients referred
+  activeReferrals    Int   @default(0) // Currently active referrals
+  totalCommission    Float @default(0) // Total commission earned
+  pendingCommission  Float @default(0) // Commission pending payment
+  lastReferralDate   DateTime?
+
+  // Relationship Management
+  relationshipManager String? // Staff member managing this relationship
+  accountStatus       String  @default("active") // active, inactive, suspended, blacklisted
+  preferredContact    String  @default("phone") // phone, email, whatsapp
+  
+  // Notes and Tags
+  notes String? @db.Text // Internal notes about the provider
+  tags  String[] // Tags for categorization (vip, high_volume, specialty_specific)
+
+  // Status
+  isActive      Boolean @default(true)
+  isVerified    Boolean @default(false) // Verified credentials
+  verifiedBy    String?
+  verifiedAt    DateTime?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who added the provider
+
+  // Relations
+  referrals        Referral[]
+  commissionRules  CommissionRule[]
+  commissionLedger CommissionLedger[]
+
+  @@unique([tenantId, phone])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, specialization])
+  @@index([phone])
+  @@index([email])
+  @@index([accountStatus])
+  @@map("referring_providers")
+}
+
+// ============================================================================
+// REFERRING HOSPITAL MODEL (External Hospitals for Bidirectional Referrals)
+// ============================================================================
+
+model ReferringHospital {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Hospital Information
+  hospitalName String
+  hospitalType String? // general, specialty, multi_specialty, teaching, government, private
+
+  // Contact Information
+  phone         String
+  alternatePhone String?
+  email         String?
+  website       String?
+
+  // Address
+  address  String @db.Text
+  city     String
+  state    String
+  pincode  String
+  landmark String?
+
+  // Facilities and Specialties
+  specialties      String[] // List of specialties available
+  hasCathLab       Boolean  @default(false)
+  hasICU           Boolean  @default(false)
+  hasNICU          Boolean  @default(false)
+  hasBurnUnit      Boolean  @default(false)
+  hasTraumaCenter  Boolean  @default(false)
+  hasDialysis      Boolean  @default(false)
+  bedCapacity      Int?
+  icuBeds          Int?
+
+  // Accreditation
+  isNABHAccredited Boolean @default(false)
+  isNABLAccredited Boolean @default(false)
+  isJCIAccredited  Boolean @default(false)
+  accreditationDetails String? @db.Text
+
+  // Contact Person
+  contactPersonName  String?
+  contactPersonRole  String? // Medical Director, Administrator, etc.
+  contactPersonPhone String?
+  contactPersonEmail String?
+
+  // Referral Agreement
+  hasReferralAgreement Boolean   @default(false)
+  agreementStartDate   DateTime?
+  agreementEndDate     DateTime?
+  agreementDocument    String? // URL to agreement document
+
+  // Referral Statistics
+  totalReferralsTo     Int @default(0) // Patients we sent to them
+  totalReferralsFrom   Int @default(0) // Patients they sent to us
+  lastReferralDate     DateTime?
+
+  // Status
+  isActive   Boolean @default(true)
+  isVerified Boolean @default(false)
+  verifiedBy String?
+  verifiedAt DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+
+  // Relations
+  outgoingReferrals Referral[] @relation("OutgoingReferrals")
+  incomingReferrals Referral[] @relation("IncomingReferrals")
+
+  @@unique([tenantId, hospitalName])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([city])
+  @@index([phone])
+  @@map("referring_hospitals")
+}
+
+// ============================================================================
+// REFERRAL MODEL (Bidirectional: Incoming and Outgoing)
+// ============================================================================
+
+model Referral {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Referral Direction
+  referralDirection String // incoming (patient referred TO us), outgoing (patient referred FROM us to another facility)
+
+  // Patient Information
+  patientId   String
+  patientName String // Cached for quick display
+
+  // Incoming Referral (Patient referred TO us)
+  referringProviderId String? // External doctor who referred
+  referringHospitalId String? // External hospital that referred (if applicable)
+  referringDoctorName String? // Name of referring doctor (if not in our system)
+  referringFacility   String? // Name of referring facility (free text)
+
+  // Outgoing Referral (Patient referred FROM us)
+  referredToHospitalId String? // Hospital we're referring to
+  referredToFacility   String? // Facility name (free text if not in system)
+  referredToDoctor     String? // Doctor name at receiving facility
+  referredToSpecialty  String? // Specialty required
+  referredByDoctorId   String? // Our doctor who made the referral
+
+  // Referral Details
+  referralNumber String   @unique // Unique referral number (REF-2026-001)
+  referralDate   DateTime @default(now())
+  referralReason String   @db.Text // Reason for referral
+  clinicalSummary String? @db.Text // Clinical summary for receiving facility
+
+  // Specialty and Urgency
+  specialtyRequired String // Cardiology, Neurology, Oncology, etc.
+  urgency           String  @default("routine") // routine, urgent, emergency
+  isEmergency       Boolean @default(false)
+
+  // Diagnosis
+  provisionalDiagnosis String? @db.Text
+  icd10Codes           String[] // Array of ICD-10 codes
+
+  // Investigations Done
+  investigationsDone String? @db.Text // Tests already performed
+  investigationResults String? @db.Text // Results summary
+
+  // Treatment Given
+  treatmentGiven String? @db.Text // Treatment provided before referral
+
+  // Documents
+  referralLetter    String? // URL to referral letter
+  medicalRecords    String[] // URLs to medical records
+  labReports        String[] // URLs to lab reports
+  imagingReports    String[] // URLs to imaging reports
+  prescriptions     String[] // URLs to prescriptions
+
+  // Appointment Details (for outgoing referrals)
+  appointmentDate     DateTime?
+  appointmentTime     String? // HH:MM format
+  appointmentConfirmed Boolean @default(false)
+  appointmentNotes    String? @db.Text
+
+  // Follow-up (for incoming referrals)
+  followUpRequired Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpNotes    String?   @db.Text
+
+  // Status Tracking
+  status String @default("pending") // pending, accepted, in_progress, completed, rejected, cancelled
+
+  // Acceptance (for incoming referrals)
+  acceptedBy String? // Doctor ID who accepted the referral
+  acceptedAt DateTime?
+  rejectedBy String? // Doctor ID who rejected
+  rejectedAt DateTime?
+  rejectionReason String? @db.Text
+
+  // Completion
+  completedAt DateTime?
+  completedBy String? // Doctor ID who completed
+  outcome     String? @db.Text // Outcome of the referral
+  feedbackToReferrer String? @db.Text // Feedback to send back to referring doctor
+
+  // Commission Tracking (for incoming referrals)
+  commissionApplicable Boolean @default(false)
+  commissionAmount     Float?  @default(0)
+  commissionPaid       Boolean @default(false)
+  commissionPaidDate   DateTime?
+
+  // Communication
+  referrerNotified Boolean   @default(false)
+  notificationSentAt DateTime?
+  notificationMethod String? // email, whatsapp, phone, letter
+
+  // Priority and Tags
+  priority String  @default("normal") // low, normal, high, critical
+  tags     String[] // Tags for categorization
+
+  // Notes
+  internalNotes String? @db.Text // Internal notes (not shared with referrer)
+  publicNotes   String? @db.Text // Notes that can be shared
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+
+  // Relations
+  referringProvider ReferringProvider?  @relation(fields: [referringProviderId], references: [id], onDelete: SetNull)
+  referringHospital ReferringHospital?  @relation("IncomingReferrals", fields: [referringHospitalId], references: [id], onDelete: SetNull)
+  referredToHospital ReferringHospital? @relation("OutgoingReferrals", fields: [referredToHospitalId], references: [id], onDelete: SetNull)
+
+  @@unique([tenantId, referralNumber])
+  @@index([tenantId])
+  @@index([tenantId, referralDirection])
+  @@index([tenantId, status])
+  @@index([patientId])
+  @@index([referringProviderId])
+  @@index([referringHospitalId])
+  @@index([referredToHospitalId])
+  @@index([referralDate])
+  @@index([specialtyRequired])
+  @@index([urgency])
+  @@index([status])
+  @@map("referrals")
+}
+
+// ============================================================================
+// COMMISSION RULE MODEL
+// ============================================================================
+
+model CommissionRule {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Rule Scope
+  referringProviderId String? // If null, this is a global/tenant-level rule
+  ruleType            String // global, provider_specific, specialty_specific, service_specific
+
+  // Applicability
+  specialtyCode  String? // If rule applies to specific specialty
+  serviceCode    String? // If rule applies to specific service
+  serviceName    String? // Service name for display
+  departmentCode String? // If rule applies to specific department
+
+  // Commission Structure
+  commissionType  String // percentage, fixed_per_patient, fixed_per_service, tiered
+  commissionValue Float // 10 (for 10%) or 500 (for ₹500)
+
+  // Tiered Commission (if applicable)
+  tier1Threshold Int? // Number of referrals for tier 1
+  tier1Value     Float? // Commission value for tier 1
+  tier2Threshold Int?
+  tier2Value     Float?
+  tier3Threshold Int?
+  tier3Value     Float?
+
+  // Conditions
+  minimumBillAmount Float? // Minimum bill amount for commission
+  maximumCommission Float? // Cap on commission amount
+  excludedServices  String[] // Services excluded from commission
+
+  // Validity
+  effectiveFrom DateTime
+  effectiveTo   DateTime?
+  isActive      Boolean  @default(true)
+
+  // Approval
+  approvedBy String? // User ID who approved the rule
+  approvedAt DateTime?
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+
+  // Relations
+  referringProvider ReferringProvider? @relation(fields: [referringProviderId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([referringProviderId])
+  @@index([tenantId, ruleType])
+  @@index([effectiveFrom, effectiveTo])
+  @@index([isActive])
+  @@map("commission_rules")
+}
+
+// ============================================================================
+// COMMISSION LEDGER MODEL
+// ============================================================================
+
+model CommissionLedger {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Provider Information
+  referringProviderId String
+  providerName        String // Cached for quick display
+
+  // Transaction Details
+  transactionType String // earned, paid, adjusted, reversed
+  transactionDate DateTime @default(now())
+
+  // Referral/Invoice Link
+  referralId String? // Link to referral
+  invoiceId  String? // Link to invoice/bill
+  patientId  String? // Link to patient
+
+  // Amount Details
+  billAmount       Float // Total bill amount
+  commissionRate   Float // Commission rate applied (percentage or fixed)
+  commissionAmount Float // Commission amount calculated
+  tdsAmount        Float  @default(0) // TDS deducted (if applicable)
+  netAmount        Float // Net amount payable (commission - TDS)
+
+  // Payment Details
+  paymentStatus String    @default("pending") // pending, paid, cancelled, on_hold
+  paymentDate   DateTime?
+  paymentMethod String? // bank_transfer, cheque, cash, upi
+  paymentReference String? // Transaction ID, Cheque number, etc.
+  paidBy        String? // User ID who processed payment
+
+  // Banking Details (at time of payment)
+  bankName      String?
+  accountNumber String?
+  ifscCode      String?
+
+  // Period
+  periodMonth Int // 1-12
+  periodYear  Int // 2024, 2025, etc.
+
+  // Reconciliation
+  isReconciled   Boolean   @default(false)
+  reconciledBy   String?
+  reconciledAt   DateTime?
+  reconciledWith String? // Bank statement reference
+
+  // Notes
+  notes String? @db.Text
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String?
+
+  // Relations
+  referringProvider ReferringProvider @relation(fields: [referringProviderId], references: [id], onDelete: Restrict)
+
+  @@index([tenantId])
+  @@index([referringProviderId])
+  @@index([tenantId, referringProviderId])
+  @@index([transactionDate])
+  @@index([paymentStatus])
+  @@index([periodMonth, periodYear])
+  @@index([referralId])
+  @@index([invoiceId])
+  @@map("commission_ledger")
+}
+
+// ============================================================================
+// TRIAGE MODEL (Emergency Department Triage with Workflow)
+// ============================================================================
+
+model Triage {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Patient Information
+  patientId   String
+  patientName String // Cached for quick display
+  age         Int?
+  gender      String?
+
+  // Triage Details
+  triageNumber String   @unique // Unique triage number (TRI-2026-001)
+  triageDate   DateTime @default(now())
+  triageTime   String // HH:MM:SS format
+
+  // Arrival Information
+  arrivalMode   String // walk_in, ambulance, police, referral
+  arrivalTime   DateTime @default(now())
+  accompaniedBy String? // Name of accompanying person
+  accompaniedByRelation String? // Relationship
+
+  // Chief Complaint
+  chiefComplaint String @db.Text // Primary complaint
+  complaintDuration String? // How long patient has had the complaint
+  
+  // Triage Assessment (Initial)
+  triageLevel TriageLevel // IMMEDIATE, VERY_URGENT, URGENT, STANDARD, NON_URGENT
+  triageColor String // red, orange, yellow, green, blue (visual indicator)
+  
+  // Vital Signs at Triage
+  temperature            Float? // Celsius
+  bloodPressureSystolic  Int?
+  bloodPressureDiastolic Int?
+  heartRate              Int? // bpm
+  respiratoryRate        Int? // breaths per minute
+  oxygenSaturation       Float? // SpO2 percentage
+  painScore              Int? // 0-10 scale
+  consciousness          String? // alert, drowsy, unconscious, confused
+  glasgowComaScale       Int? // GCS score (3-15)
+
+  // Triage Assessment Details
+  airwayStatus     String? // patent, compromised, obstructed
+  breathingStatus  String? // normal, labored, absent
+  circulationStatus String? // normal, weak_pulse, no_pulse, bleeding
+  disability       String? // alert, voice, pain, unresponsive (AVPU scale)
+  exposure         String? // Any visible injuries, rashes, etc.
+
+  // Medical History (Quick Assessment)
+  knownAllergies      String? @db.Text
+  currentMedications  String? @db.Text
+  chronicConditions   String? @db.Text
+  recentSurgery       Boolean @default(false)
+  recentSurgeryDetails String?
+  isPregnant          Boolean?
+  lastMenstrualPeriod DateTime?
+
+  // Risk Factors
+  isHighRisk       Boolean @default(false)
+  riskFactors      String[] // elderly, pediatric, pregnant, immunocompromised, cardiac_history, etc.
+  infectiousRisk   Boolean  @default(false)
+  isolationRequired Boolean @default(false)
+
+  // Triage Nurse Assessment
+  triageNurseId   String // Staff member who performed triage
+  triageNurseName String // Cached name
+  triageAssessmentNotes String? @db.Text // Nurse's assessment notes
+  
+  // Immediate Interventions (at triage)
+  oxygenGiven       Boolean @default(false)
+  oxygenFlowRate    Float? // Liters per minute
+  ivLineStarted     Boolean @default(false)
+  medicationsGiven  String? @db.Text // Emergency medications given
+  interventionsNotes String? @db.Text
+
+  // Disposition from Triage
+  disposition String @default("waiting") // waiting, to_resuscitation, to_treatment, to_observation, to_fast_track, admitted, discharged, left_without_treatment
+
+  // Workflow Status
+  status String @default("triaged") // triaged, in_treatment, under_observation, admitted, discharged, left_ama, deceased
+
+  // Assignment
+  assignedDoctorId   String? // Doctor assigned to see the patient
+  assignedDoctorName String?
+  assignedAt         DateTime?
+  assignedArea       String? // resuscitation_room, treatment_room_1, observation_bay_2, etc.
+
+  // Treatment Start
+  treatmentStartedAt DateTime?
+  treatmentStartedBy String? // Doctor ID
+
+  // Re-triage (if condition changes)
+  retriageRequired Boolean   @default(false)
+  retriagedAt      DateTime?
+  retriagedBy      String? // Staff ID
+  retriageLevel    TriageLevel?
+  retriageReason   String?   @db.Text
+
+  // Waiting Time Tracking
+  waitingTimeMinutes Int? // Time from triage to doctor assessment
+  totalTimeMinutes   Int? // Total time in emergency department
+
+  // Outcome
+  finalDisposition String? // admitted_ipd, admitted_icu, discharged, referred, left_ama, deceased, absconded
+  dischargeTime    DateTime?
+  dischargedBy     String? // Doctor ID
+  admissionId      String? // If admitted
+  referralId       String? // If referred to another facility
+
+  // Quality Metrics
+  doorToTriageMinutes   Int? // Time from arrival to triage
+  triageToDoctorMinutes Int? // Time from triage to doctor assessment
+  doorToDoctorMinutes   Int? // Total time from arrival to doctor
+  
+  // Compliance
+  triageCompletedWithin15Min Boolean @default(false) // Standard: triage within 15 minutes
+  criticalSeenImmediately    Boolean @default(false) // Critical patients seen immediately
+
+  // Follow-up
+  followUpRequired Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpNotes    String?   @db.Text
+
+  // Documents
+  triageFormUrl String? // URL to triage form/assessment sheet
+  consentFormUrl String? // URL to consent form
+  documents      String[] // Additional documents
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  triageVitals TriageVital[]
+  triageNotes  TriageNote[]
+
+  @@index([tenantId])
+  @@index([patientId])
+  @@index([tenantId, patientId])
+  @@index([triageNumber])
+  @@index([triageDate])
+  @@index([status])
+  @@index([disposition])
+  @@index([assignedDoctorId])
+  @@index([triageNurseId])
+  @@map("triages")
+}
+
+// ============================================================================
+// TRIAGE VITAL MODEL (Serial Vitals During Emergency Stay)
+// ============================================================================
+
+model TriageVital {
+  id        String @id @default(cuid())
+  tenantId  String
+  triageId  String
+  patientId String
+
+  // Vital Signs
+  temperature            Float?
+  bloodPressureSystolic  Int?
+  bloodPressureDiastolic Int?
+  heartRate              Int?
+  respiratoryRate        Int?
+  oxygenSaturation       Float?
+  painScore              Int?
+  consciousness          String?
+  glasgowComaScale       Int?
+  bloodGlucose           Float?
+
+  // Measurement Details
+  measuredAt DateTime @default(now())
+  measuredBy String // Staff ID
+  location   String? // resuscitation_room, treatment_area, etc.
+  notes      String? @db.Text
+
+  // Alerts
+  isAbnormal Boolean  @default(false)
+  alertFlags String[] // high_bp, low_spo2, tachycardia, etc.
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  // Relations
+  triage Triage @relation(fields: [triageId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([triageId])
+  @@index([patientId])
+  @@index([measuredAt])
+  @@map("triage_vitals")
+}
+
+// ============================================================================
+// TRIAGE NOTE MODEL (Progress Notes During Emergency Stay)
+// ============================================================================
+
+model TriageNote {
+  id        String @id @default(cuid())
+  tenantId  String
+  triageId  String
+  patientId String
+
+  // Note Details
+  noteType String // assessment, intervention, observation, handover, discharge
+  noteTime DateTime @default(now())
+  noteText String   @db.Text
+
+  // Author
+  authorId   String // Staff ID (doctor, nurse, etc.)
+  authorName String // Cached name
+  authorRole String // doctor, nurse, paramedic, etc.
+
+  // Clinical Details
+  patientCondition String? // stable, improving, deteriorating, critical
+  interventions    String? @db.Text // Interventions performed
+  response         String? @db.Text // Patient response to interventions
+
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  // Relations
+  triage Triage @relation(fields: [triageId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([triageId])
+  @@index([patientId])
+  @@index([noteTime])
+  @@index([noteType])
+  @@map("triage_notes")
+}

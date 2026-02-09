@@ -1,0 +1,646 @@
+// Surveys and Feedback Models
+// This file contains Survey, SurveyQuestion, SurveyResponse, NPSScore, DoctorRating, and Complaint models
+// for the India Hospital Schema with comprehensive feedback management
+
+// ============================================================================
+// SURVEY MODEL
+// ============================================================================
+
+model Survey {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Survey Identification
+  name        String // Survey name
+  code        String // Internal code for easy reference
+  title       String @db.Text // Survey title shown to respondents
+  description String? @db.Text // Survey description
+
+  // Survey Type
+  surveyType String // post_discharge, post_opd, general, nps, doctor_rating, service_quality, facility, food
+
+  // Target Audience
+  targetAudience String? // all_patients, opd_patients, ipd_patients, specific_department, specific_doctor
+  departmentId   String? // Target specific department
+  doctorId       String? // Target specific doctor
+
+  // Survey Settings
+  isActive          Boolean @default(true)
+  isAnonymous       Boolean @default(false) // Allow anonymous responses
+  allowMultipleResponses Boolean @default(false) // Allow same patient to respond multiple times
+  requiresAuthentication Boolean @default(true) // Requires patient login
+
+  // Display Settings
+  displayOrder  Int     @default(0) // Order in which survey appears
+  showProgress  Boolean @default(true) // Show progress bar
+  showQuestionNumbers Boolean @default(true)
+
+  // Scheduling
+  startDate DateTime? // When survey becomes active
+  endDate   DateTime? // When survey expires
+  
+  // Auto-trigger Settings
+  autoTrigger         Boolean @default(false) // Automatically send to patients
+  triggerEvent        String? // discharge, appointment_complete, lab_result_ready, payment_complete
+  triggerDelayHours   Int?    @default(24) // Hours after trigger event to send survey
+  
+  // Completion Settings
+  estimatedMinutes Int? @default(5) // Estimated time to complete
+  completionMessage String? @db.Text // Message shown after completion
+  redirectUrl       String? // URL to redirect after completion
+
+  // Response Tracking
+  totalResponses     Int @default(0) // Total number of responses
+  completedResponses Int @default(0) // Number of completed responses
+  averageRating      Float? // Average rating (if applicable)
+  completionRate     Float? @default(0) // Percentage of started surveys that were completed
+
+  // Incentives
+  hasIncentive       Boolean @default(false)
+  incentiveType      String? // discount, cashback, points, gift
+  incentiveValue     Float?
+  incentiveDescription String? @db.Text
+
+  // Multi-lingual Support
+  language     String  @default("en") // Primary language
+  translations Json? // Translations in other languages
+
+  // Version Control
+  version         Int     @default(1)
+  previousVersion String? // ID of previous version
+  isLatestVersion Boolean @default(true)
+
+  // Status
+  status String @default("draft") // draft, active, paused, completed, archived
+
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the survey
+  updatedBy String? // User ID who last updated the survey
+
+  // Relations
+  questions SurveyQuestion[]
+  responses SurveyResponse[]
+
+  @@unique([tenantId, code])
+  @@index([tenantId])
+  @@index([tenantId, isActive])
+  @@index([tenantId, surveyType])
+  @@index([tenantId, status])
+  @@index([surveyType])
+  @@index([isActive])
+  @@index([status])
+  @@index([departmentId])
+  @@index([doctorId])
+  @@index([startDate])
+  @@index([endDate])
+  @@map("surveys")
+}
+
+// ============================================================================
+// SURVEY QUESTION MODEL
+// ============================================================================
+
+model SurveyQuestion {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Survey Reference
+  surveyId String
+
+  // Question Details
+  questionText String @db.Text // Question text
+  questionType String // text, textarea, rating, multiple_choice, single_choice, yes_no, nps, scale, date, email, phone
+
+  // Display Settings
+  displayOrder Int     @default(0) // Order in which question appears
+  isRequired   Boolean @default(false) // Is this question required
+  isVisible    Boolean @default(true) // Is this question visible
+
+  // Options (for multiple choice, single choice, etc.)
+  options Json? // Array of options: ["Option 1", "Option 2", "Option 3"]
+  
+  // Rating Settings (for rating questions)
+  ratingMin   Int? @default(1) // Minimum rating value
+  ratingMax   Int? @default(5) // Maximum rating value
+  ratingStep  Int? @default(1) // Rating step
+  ratingLabels Json? // Labels for rating values: { "1": "Poor", "5": "Excellent" }
+
+  // Scale Settings (for scale questions)
+  scaleMin    Int? @default(0)
+  scaleMax    Int? @default(10)
+  scaleStep   Int? @default(1)
+  scaleLabels Json? // Labels for scale endpoints: { "min": "Not at all likely", "max": "Extremely likely" }
+
+  // Validation
+  validationRules Json? // Validation rules: { "minLength": 10, "maxLength": 500, "pattern": "regex" }
+  errorMessage    String? @db.Text // Custom error message for validation
+
+  // Conditional Logic
+  dependsOn       String? // ID of question this depends on
+  showIfCondition Json? // Condition to show this question: { "questionId": "q1", "operator": "equals", "value": "Yes" }
+
+  // Help Text
+  helpText    String? @db.Text // Help text shown below question
+  placeholder String? // Placeholder text for input fields
+
+  // Multi-lingual Support
+  translations Json? // Translations in other languages
+
+  // Metadata
+  metadata Json?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  survey Survey @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  answers SurveyAnswer[]
+
+  @@index([tenantId])
+  @@index([surveyId])
+  @@index([surveyId, displayOrder])
+  @@index([questionType])
+  @@map("survey_questions")
+}
+
+// ============================================================================
+// SURVEY RESPONSE MODEL
+// ============================================================================
+
+model SurveyResponse {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Survey Reference
+  surveyId String
+
+  // Respondent Information
+  patientId String? // Patient who responded (null if anonymous)
+  userId    String? // User who responded (staff, doctor, etc.)
+  
+  // Anonymous Response
+  isAnonymous Boolean @default(false)
+  
+  // Response Details
+  responseToken String  @unique // Unique token for this response
+  ipAddress     String? // IP address of respondent
+  userAgent     String? @db.Text // Browser user agent
+  
+  // Completion Status
+  isStarted   Boolean   @default(true)
+  isCompleted Boolean   @default(false)
+  startedAt   DateTime  @default(now())
+  completedAt DateTime?
+  
+  // Time Tracking
+  timeSpentSeconds Int? // Total time spent on survey in seconds
+  
+  // Overall Rating (if applicable)
+  overallRating Float? // Overall rating given in survey
+  
+  // Related Records
+  appointmentId String? // Link to appointment if survey is appointment-related
+  admissionId   String? // Link to admission if survey is discharge-related
+  invoiceId     String? // Link to invoice if survey is payment-related
+  
+  // Source
+  source String? // email, sms, whatsapp, in_app, web, qr_code
+  
+  // Device Information
+  deviceType String? // mobile, tablet, desktop
+  platform   String? // ios, android, web
+  
+  // Metadata
+  metadata Json? // Additional flexible data
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  survey  Survey         @relation(fields: [surveyId], references: [id], onDelete: Cascade)
+  answers SurveyAnswer[]
+
+  @@index([tenantId])
+  @@index([surveyId])
+  @@index([tenantId, surveyId])
+  @@index([patientId])
+  @@index([userId])
+  @@index([isCompleted])
+  @@index([startedAt])
+  @@index([completedAt])
+  @@index([appointmentId])
+  @@index([admissionId])
+  @@map("survey_responses")
+}
+
+// ============================================================================
+// SURVEY ANSWER MODEL
+// ============================================================================
+
+model SurveyAnswer {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Response and Question Reference
+  responseId String
+  questionId String
+
+  // Answer Value
+  answerText   String? @db.Text // Text answer
+  answerNumber Float? // Numeric answer (rating, scale, etc.)
+  answerDate   DateTime? // Date answer
+  answerJson   Json? // Complex answer (multiple choice, etc.)
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  response SurveyResponse @relation(fields: [responseId], references: [id], onDelete: Cascade)
+  question SurveyQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([responseId, questionId])
+  @@index([tenantId])
+  @@index([responseId])
+  @@index([questionId])
+  @@map("survey_answers")
+}
+
+// ============================================================================
+// NPS SCORE MODEL
+// ============================================================================
+
+model NPSScore {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Patient Information
+  patientId String? // Patient who gave the score (null if anonymous)
+  
+  // NPS Score
+  score    Int // NPS score (0-10)
+  category NPSCategory // DETRACTOR (0-6), PASSIVE (7-8), PROMOTER (9-10)
+  
+  // Survey Context
+  surveyType String // post_discharge, post_opd, general, follow_up
+  surveyId   String? // Link to survey if part of a survey
+  
+  // Related Records
+  appointmentId String? // Link to appointment if OPD-related
+  admissionId   String? // Link to admission if discharge-related
+  doctorId      String? // Link to doctor being rated
+  departmentId  String? // Link to department
+  
+  // Feedback
+  feedback String? @db.Text // Optional feedback text
+  
+  // Anonymous Response
+  isAnonymous Boolean @default(false)
+  
+  // Response Details
+  responseToken String? // Unique token for this response
+  ipAddress     String? // IP address of respondent
+  
+  // Source
+  source String? // email, sms, whatsapp, in_app, web, qr_code
+  
+  // Follow-up
+  willingToProvideMoreFeedback Boolean @default(false)
+  contactedForFollowUp         Boolean @default(false)
+  followUpDate                 DateTime?
+  followUpNotes                String?  @db.Text
+  
+  // Resolution (for detractors)
+  isResolved       Boolean   @default(false)
+  resolvedAt       DateTime?
+  resolvedBy       String? // User ID who resolved the issue
+  resolutionNotes  String?   @db.Text
+  
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, category])
+  @@index([tenantId, surveyType])
+  @@index([patientId])
+  @@index([score])
+  @@index([category])
+  @@index([surveyType])
+  @@index([surveyId])
+  @@index([appointmentId])
+  @@index([admissionId])
+  @@index([doctorId])
+  @@index([departmentId])
+  @@index([createdAt])
+  @@index([isResolved])
+  @@map("nps_scores")
+}
+
+// ============================================================================
+// DOCTOR RATING MODEL
+// ============================================================================
+
+model DoctorRating {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Doctor and Patient Information
+  doctorId  String
+  patientId String? // Patient who gave the rating (null if anonymous)
+  
+  // Rating Dimensions
+  overallRating       Float // Overall rating (1-5)
+  bedsideMannerRating Float? // Bedside manner rating (1-5)
+  timeSpentRating     Float? // Time spent with patient rating (1-5)
+  explanationRating   Float? // Quality of explanation rating (1-5)
+  listeningRating     Float? // Listening skills rating (1-5)
+  professionalismRating Float? // Professionalism rating (1-5)
+  
+  // Feedback
+  positiveComments String? @db.Text // What did you like
+  negativeComments String? @db.Text // What could be improved
+  generalFeedback  String? @db.Text // General feedback
+  
+  // Context
+  appointmentId String? // Link to appointment
+  admissionId   String? // Link to admission if IPD
+  visitType     String? // opd, ipd, emergency, teleconsult
+  
+  // Anonymous Response
+  isAnonymous Boolean @default(false)
+  
+  // Response Details
+  responseToken String? // Unique token for this response
+  surveyId      String? // Link to survey if part of a survey
+  
+  // Source
+  source String? // email, sms, whatsapp, in_app, web, qr_code
+  
+  // Verification
+  isVerified       Boolean   @default(false) // Verified as genuine patient
+  verifiedAt       DateTime?
+  verifiedBy       String? // User ID who verified
+  
+  // Visibility
+  isPublic         Boolean @default(false) // Show on public doctor profile
+  isApproved       Boolean @default(false) // Approved for public display
+  approvedAt       DateTime?
+  approvedBy       String? // User ID who approved
+  
+  // Doctor Response
+  doctorResponse   String?   @db.Text // Doctor's response to the rating
+  doctorRespondedAt DateTime?
+  
+  // Follow-up
+  requiresFollowUp Boolean   @default(false)
+  followedUpAt     DateTime?
+  followUpNotes    String?   @db.Text
+  
+  // Flagging
+  isFlagged        Boolean   @default(false) // Flagged for review
+  flaggedAt        DateTime?
+  flaggedBy        String? // User ID who flagged
+  flagReason       String?   @db.Text
+  
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([tenantId])
+  @@index([tenantId, doctorId])
+  @@index([doctorId])
+  @@index([patientId])
+  @@index([overallRating])
+  @@index([appointmentId])
+  @@index([admissionId])
+  @@index([visitType])
+  @@index([isPublic])
+  @@index([isApproved])
+  @@index([isVerified])
+  @@index([isFlagged])
+  @@index([createdAt])
+  @@map("doctor_ratings")
+}
+
+// ============================================================================
+// COMPLAINT MODEL
+// ============================================================================
+
+model Complaint {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Complaint Identification
+  complaintNumber String @unique // Unique complaint number (e.g., CMP-2026-001)
+  
+  // Complainant Information
+  patientId String? // Patient who filed the complaint (null if anonymous)
+  userId    String? // User who filed the complaint (staff, doctor, etc.)
+  
+  // Anonymous Complaint
+  isAnonymous Boolean @default(false)
+  
+  // Contact Information (for anonymous complaints)
+  contactName  String? // Name of complainant
+  contactPhone String? // Phone number
+  contactEmail String? // Email address
+  
+  // Complaint Details
+  category    ComplaintCategory // billing, staff_behavior, cleanliness, medical_care, facility, food, other
+  severity    ComplaintSeverity @default(MEDIUM) // low, medium, high, critical
+  subject     String            @db.Text // Brief subject/title
+  description String            @db.Text // Detailed description
+  
+  // Related Records
+  appointmentId String? // Link to appointment
+  admissionId   String? // Link to admission
+  invoiceId     String? // Link to invoice if billing-related
+  departmentId  String? // Department involved
+  doctorId      String? // Doctor involved
+  staffId       String? // Staff member involved
+  
+  // Location
+  location String? // Where the incident occurred
+  
+  // Date and Time of Incident
+  incidentDate DateTime? // When the incident occurred
+  
+  // Status Tracking
+  status ComplaintStatus @default(OPEN) // open, assigned, in_progress, resolved, closed, reopened
+  
+  // Assignment
+  assignedTo   String? // User ID of person assigned to handle complaint
+  assignedAt   DateTime?
+  assignedBy   String? // User ID who assigned the complaint
+  
+  // Priority
+  priority String @default("normal") // low, normal, high, urgent
+  
+  // SLA Tracking
+  slaHours         Int       @default(48) // SLA in hours based on severity
+  slaDueDate       DateTime? // When SLA expires
+  isSLABreached    Boolean   @default(false)
+  slaBreachedAt    DateTime?
+  responseTime     Int? // Time to first response in minutes
+  resolutionTime   Int? // Time to resolution in minutes
+  
+  // Investigation
+  investigationNotes String? @db.Text // Investigation notes
+  investigatedBy     String? // User ID who investigated
+  investigatedAt     DateTime?
+  
+  // Root Cause
+  rootCause String? @db.Text // Root cause analysis
+  
+  // Resolution
+  resolution       String?   @db.Text // How the complaint was resolved
+  resolvedAt       DateTime?
+  resolvedBy       String? // User ID who resolved
+  resolutionSatisfactory Boolean? // Was complainant satisfied with resolution
+  
+  // Closure
+  closedAt       DateTime?
+  closedBy       String? // User ID who closed
+  closureNotes   String?   @db.Text
+  
+  // Reopening
+  reopenedAt     DateTime?
+  reopenedBy     String? // User ID who reopened
+  reopenReason   String?   @db.Text
+  reopenCount    Int       @default(0)
+  
+  // Corrective Actions
+  correctiveActions String? @db.Text // Actions taken to prevent recurrence
+  preventiveMeasures String? @db.Text // Preventive measures implemented
+  
+  // Follow-up
+  requiresFollowUp Boolean   @default(false)
+  followUpDate     DateTime?
+  followUpNotes    String?   @db.Text
+  followedUpAt     DateTime?
+  followedUpBy     String? // User ID who followed up
+  
+  // Escalation
+  isEscalated      Boolean   @default(false)
+  escalatedAt      DateTime?
+  escalatedTo      String? // User ID escalated to
+  escalationReason String?   @db.Text
+  escalationLevel  Int       @default(0) // 0 = not escalated, 1 = first level, 2 = second level, etc.
+  
+  // Attachments
+  attachments Json? // Array of attachment URLs
+  
+  // Communication
+  lastContactedAt DateTime?
+  contactCount    Int       @default(0)
+  
+  // Satisfaction
+  satisfactionRating Float? // Rating given by complainant after resolution (1-5)
+  satisfactionFeedback String? @db.Text
+  
+  // Compensation
+  compensationOffered Boolean @default(false)
+  compensationType    String? // refund, discount, free_service, apology, other
+  compensationAmount  Float?
+  compensationNotes   String? @db.Text
+  
+  // Visibility
+  isPublic Boolean @default(false) // Show in public complaint tracking
+  
+  // Metadata
+  metadata Json? // Additional flexible data
+  tags     String[] // Tags for categorization
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  createdBy String? // User ID who created the complaint
+
+  @@index([tenantId])
+  @@index([tenantId, status])
+  @@index([tenantId, category])
+  @@index([tenantId, severity])
+  @@index([complaintNumber])
+  @@index([patientId])
+  @@index([userId])
+  @@index([status])
+  @@index([category])
+  @@index([severity])
+  @@index([priority])
+  @@index([assignedTo])
+  @@index([appointmentId])
+  @@index([admissionId])
+  @@index([invoiceId])
+  @@index([departmentId])
+  @@index([doctorId])
+  @@index([staffId])
+  @@index([slaDueDate])
+  @@index([isSLABreached])
+  @@index([isEscalated])
+  @@index([createdAt])
+  @@index([resolvedAt])
+  @@map("complaints")
+}
+
+// ============================================================================
+// COMPLAINT ACTIVITY MODEL
+// ============================================================================
+
+model ComplaintActivity {
+  id       String @id @default(cuid())
+  tenantId String
+
+  // Complaint Reference
+  complaintId String
+
+  // Activity Details
+  activityType String // status_change, assignment, comment, escalation, resolution, closure, reopening
+  description  String @db.Text // Description of the activity
+  
+  // Status Change
+  oldStatus String? // Previous status
+  newStatus String? // New status
+  
+  // Assignment Change
+  oldAssignee String? // Previous assignee user ID
+  newAssignee String? // New assignee user ID
+  
+  // User Information
+  performedBy String // User ID who performed the activity
+  
+  // Visibility
+  isInternal Boolean @default(false) // Internal note (not visible to complainant)
+  
+  // Attachments
+  attachments Json? // Array of attachment URLs
+  
+  // Metadata
+  metadata Json?
+  
+  // Timestamps
+  createdAt DateTime @default(now())
+
+  @@index([tenantId])
+  @@index([complaintId])
+  @@index([complaintId, createdAt])
+  @@index([activityType])
+  @@index([performedBy])
+  @@map("complaint_activities")
+}

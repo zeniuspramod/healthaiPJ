@@ -10,6 +10,7 @@ import {
   getTenantContext,
   getDiagnosticTenantContext,
   getDentalTenantContext,
+  getHospitalTenantContext,
 } from "@healthai/database";
 import type {
   DatabaseTarget,
@@ -71,7 +72,7 @@ export async function isDentalClinic(tenantId: string): Promise<boolean> {
 /**
  * Get user from appropriate database
  *
- * Note: getTenantContext, getDiagnosticTenantContext, and getDentalTenantContext
+ * Note: getTenantContext, getDiagnosticTenantContext, getDentalTenantContext, and getHospitalTenantContext
  * already handle isolated databases internally.
  */
 export async function getUserFromDatabase(
@@ -79,6 +80,14 @@ export async function getUserFromDatabase(
   userId: string,
 ): Promise<Administrator | null> {
   const target = await determineTargetDatabase(tenantId);
+
+  // Hospital (shared or isolated - context handles both)
+  if (target.organizationType === "hospital") {
+    const { db } = await getHospitalTenantContext(tenantId);
+    return db.user.findUnique({
+      where: { id: userId },
+    }) as unknown as Promise<Administrator | null>;
+  }
 
   // Diagnostic center (shared or isolated - context handles both)
   if (target.organizationType === "diagnostic_center") {
@@ -96,7 +105,7 @@ export async function getUserFromDatabase(
     }) as Promise<Administrator | null>;
   }
 
-  // Application database - hospital/clinic/practice (shared or isolated - context handles both)
+  // Application database - clinic/practice (shared or isolated - context handles both)
   const { db } = await getTenantContext(tenantId);
   return db.user.findUnique({
     where: { id: userId, tenantId },
@@ -113,6 +122,15 @@ export async function updateUserInDatabase(
 ): Promise<Administrator> {
   const target = await determineTargetDatabase(tenantId);
 
+  // Hospital (shared or isolated - context handles both)
+  if (target.organizationType === "hospital") {
+    const { db } = await getHospitalTenantContext(tenantId);
+    return db.user.update({
+      where: { id: userId },
+      data,
+    }) as unknown as Promise<Administrator>;
+  }
+
   // Diagnostic center (shared or isolated - context handles both)
   if (target.organizationType === "diagnostic_center") {
     const { db } = await getDiagnosticTenantContext(tenantId);
@@ -131,7 +149,7 @@ export async function updateUserInDatabase(
     }) as Promise<Administrator>;
   }
 
-  // Application database - hospital/clinic/practice (shared or isolated - context handles both)
+  // Application database - clinic/practice (shared or isolated - context handles both)
   const { db } = await getTenantContext(tenantId);
   return db.user.update({
     where: { id: userId, tenantId },
@@ -147,6 +165,15 @@ export async function deleteUserFromDatabase(
   userId: string,
 ): Promise<void> {
   const target = await determineTargetDatabase(tenantId);
+
+  // Hospital
+  if (target.organizationType === "hospital") {
+    const { db } = await getHospitalTenantContext(tenantId);
+    await db.user.delete({
+      where: { id: userId },
+    });
+    return;
+  }
 
   // Diagnostic center
   if (target.organizationType === "diagnostic_center") {
@@ -190,6 +217,12 @@ export async function listUsersFromDatabase(
     where.isActive = filters.isActive;
   }
 
+  // Hospital
+  if (target.organizationType === "hospital") {
+    const { db } = await getHospitalTenantContext(tenantId);
+    return db.user.findMany({ where }) as unknown as Promise<Administrator[]>;
+  }
+
   // Diagnostic center
   if (target.organizationType === "diagnostic_center") {
     const { db } = await getDiagnosticTenantContext(tenantId);
@@ -212,8 +245,12 @@ export async function listUsersFromDatabase(
  */
 export async function determinePortal(
   tenantId: string,
-): Promise<"tenant" | "diagnostic" | "dental"> {
+): Promise<"tenant" | "diagnostic" | "dental" | "hospital"> {
   const target = await determineTargetDatabase(tenantId);
+
+  if (target.organizationType === "hospital") {
+    return "hospital";
+  }
 
   if (target.organizationType === "diagnostic_center") {
     return "diagnostic";
