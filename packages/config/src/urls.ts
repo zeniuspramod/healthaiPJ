@@ -20,10 +20,10 @@ export class ServiceURLs {
   static get authGateway() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_AUTH_GATEWAY_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_AUTH_GATEWAY_URL", "http://localhost:3004");
       },
       get internal() {
-        return ServiceURLs.getRequired("AUTH_GATEWAY_URL");
+        return ServiceURLs.getOptional("AUTH_GATEWAY_URL", "http://localhost:3004");
       },
     };
   }
@@ -39,10 +39,10 @@ export class ServiceURLs {
   static get superAdmin() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_SUPER_ADMIN_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_SUPER_ADMIN_URL", "http://localhost:3001");
       },
       get api() {
-        return ServiceURLs.getRequired("SUPER_ADMIN_API_BASE_URL");
+        return ServiceURLs.getOptional("SUPER_ADMIN_API_BASE_URL", "http://localhost:3001/api");
       },
     };
   }
@@ -58,7 +58,7 @@ export class ServiceURLs {
   static get diagnostic() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_DIAGNOSTIC_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_DIAGNOSTIC_URL", "http://localhost:3002");
       },
     };
   }
@@ -74,7 +74,7 @@ export class ServiceURLs {
   static get tenant() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_TENANT_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_TENANT_URL", "http://localhost:3000");
       },
     };
   }
@@ -90,7 +90,7 @@ export class ServiceURLs {
   static get patient() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_PATIENT_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_PATIENT_URL", "http://localhost:3003");
       },
     };
   }
@@ -106,10 +106,10 @@ export class ServiceURLs {
   static get dental() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_DENTAL_PORTAL_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_DENTAL_PORTAL_URL", "http://localhost:3005");
       },
       get api() {
-        return ServiceURLs.getRequired("DENTAL_API_BASE_URL");
+        return ServiceURLs.getOptional("DENTAL_API_BASE_URL", "http://localhost:3005/api");
       },
     };
   }
@@ -125,7 +125,7 @@ export class ServiceURLs {
   static get healthai() {
     return {
       get public() {
-        return ServiceURLs.getRequired("NEXT_PUBLIC_SITE_URL");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_SITE_URL", "http://localhost:3004");
       },
     };
   }
@@ -167,6 +167,24 @@ export class ServiceURLs {
       default:
         return undefined;
     }
+  }
+
+  /**
+   * Get optional environment variable with default value (browser-safe)
+   * @private
+   * @param {string} key - Environment variable name
+   * @param {string} defaultValue - Default value if not set
+   * @returns {string} Environment variable value or default
+   */
+  private static getOptional(key: string, defaultValue: string): string {
+    // For NEXT_PUBLIC_ variables in browser, access directly
+    if (this.isBrowser && key.startsWith("NEXT_PUBLIC_")) {
+      const value = this.getBrowserEnv(key);
+      return value || defaultValue;
+    }
+
+    // Server-side or non-public variables
+    return process.env[key] || defaultValue;
   }
 
   /**

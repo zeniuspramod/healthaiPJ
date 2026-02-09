@@ -40,3 +40,8 @@ pnpm-debug.log*
 package-lock.*
 *.md
 package-lock.json
+packages/database/src/generated/*
+deployment/*
+.dockerignore
+deploy-docker.ps1
+docker-compose.healthai.yml
