@@ -66,7 +66,8 @@ const JWT_SECRET =
  * 4. Send password reset email with token link
  * 5. Always return success response (security measure)
  */
-async function forgotPasswordHandler(req: NextRequest): Promise<NextResponse> {
+async function forgotPasswordHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. VALIDATE REQUEST BODY

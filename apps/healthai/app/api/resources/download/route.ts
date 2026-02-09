@@ -100,9 +100,8 @@ async function trackDownloadEvent(data: {
  *
  * Rate Limit: 10 requests per hour per IP
  */
-async function resourceDownloadHandler(
-  request: NextRequest,
-): Promise<NextResponse> {
+async function resourceDownloadHandler(...args: unknown[]): Promise<Response> {
+  const request = args[0] as NextRequest;
   // ------------------------------------------------------------------------
   // Step 2: Extract and Validate Input (Required)
   // ------------------------------------------------------------------------

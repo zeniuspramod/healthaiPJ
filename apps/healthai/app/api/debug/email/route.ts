@@ -57,7 +57,8 @@ interface DebugEmailResponse {
  * - Should be disabled or protected in production environments
  * - Useful for verifying email provider configuration
  */
-async function debugEmailHandler(req: NextRequest): Promise<NextResponse> {
+async function debugEmailHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   // ═══════════════════════════════════════════════════════════
   // 1. VALIDATE QUERY PARAMETERS
   // ═══════════════════════════════════════════════════════════

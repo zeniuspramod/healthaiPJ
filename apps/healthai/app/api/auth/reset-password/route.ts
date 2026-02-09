@@ -67,7 +67,8 @@ const JWT_SECRET =
  * 6. Invalidate the reset token (for opaque tokens)
  * 7. Return success response
  */
-async function resetPasswordHandler(req: NextRequest): Promise<NextResponse> {
+async function resetPasswordHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. VALIDATE REQUEST BODY

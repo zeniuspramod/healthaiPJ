@@ -52,8 +52,9 @@ const newsletterSchema = z.object({
  * Rate Limit: 5 requests per 15 minutes per IP (auth preset)
  */
 async function newsletterSubscribeHandler(
-  request: NextRequest,
-): Promise<NextResponse> {
+  ...args: unknown[]
+): Promise<Response> {
+  const request = args[0] as NextRequest;
   // ------------------------------------------------------------------------
   // Step 2: Extract and Validate Input (Required)
   // ------------------------------------------------------------------------

@@ -112,7 +112,8 @@ function mapOrganizationType(orgType?: string): string {
  *
  * Rate Limit: 5 requests per hour per IP (auth preset)
  */
-async function leadCaptureHandler(request: NextRequest): Promise<NextResponse> {
+async function leadCaptureHandler(...args: unknown[]): Promise<Response> {
+  const request = args[0] as NextRequest;
   // ------------------------------------------------------------------------
   // Step 2: Extract and Validate Input (Required)
   // ------------------------------------------------------------------------
