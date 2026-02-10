@@ -25,111 +25,111 @@
  * )
  */
 
-import { getRedisClient } from '../infrastructure/redis-client'
+import { getRedisClient } from "../infrastructure/redis-client";
 
 // ============================================================================
 // TYPES AND INTERFACES
 // ============================================================================
 
 interface RateLimitEntry {
-  count: number
-  resetAt: number
+  count: number;
+  resetAt: number;
 }
 
 export interface RateLimitConfig {
   /**
    * Maximum number of requests allowed in the time window
    */
-  maxRequests: number
+  maxRequests: number;
 
   /**
    * Time window in milliseconds
    */
-  windowMs: number
+  windowMs: number;
 
   /**
    * Custom message when rate limit is exceeded
    * @default 'Too many requests. Please try again later.'
    */
-  message?: string
+  message?: string;
 
   /**
    * Key prefix for Redis keys (useful for namespacing by portal)
    * @default 'rl:'
    */
-  keyPrefix?: string
+  keyPrefix?: string;
 
   /**
    * Whether to use Redis (true) or in-memory (false)
    * @default true
    */
-  useRedis?: boolean
+  useRedis?: boolean;
 }
 
 export interface RateLimitResult {
   /**
    * Whether the request is allowed
    */
-  allowed: boolean
+  allowed: boolean;
 
   /**
    * Number of requests remaining in the current window
    */
-  remaining: number
+  remaining: number;
 
   /**
    * Timestamp when the rate limit will reset (Unix timestamp in ms)
    */
-  resetAt: number
+  resetAt: number;
 
   /**
    * Seconds until the rate limit resets
    */
-  retryAfter?: number
+  retryAfter?: number;
 
   /**
    * Whether the result came from fallback (Redis unavailable)
    */
-  fallback?: boolean
+  fallback?: boolean;
 }
 
 // ============================================================================
 // IN-MEMORY FALLBACK STORE
 // ============================================================================
 
-const memoryStore = new Map<string, RateLimitEntry>()
+const memoryStore = new Map<string, RateLimitEntry>();
 
 // Cleanup old entries every 5 minutes
 setInterval(
   () => {
-    const now = Date.now()
+    const now = Date.now();
     for (const [key, entry] of Array.from(memoryStore.entries())) {
       if (entry.resetAt < now) {
-        memoryStore.delete(key)
+        memoryStore.delete(key);
       }
     }
   },
-  5 * 60 * 1000
-)
+  5 * 60 * 1000,
+);
 
 // ============================================================================
 // RATE LIMITER CLASS
 // ============================================================================
 
 export class RateLimiter {
-  private config: Required<RateLimitConfig>
-  private redisAvailable: boolean = true
-  private lastRedisCheck: number = 0
-  private readonly REDIS_CHECK_INTERVAL = 30000 // 30 seconds
+  private config: Required<RateLimitConfig>;
+  private redisAvailable: boolean = true;
+  private lastRedisCheck: number = 0;
+  private readonly REDIS_CHECK_INTERVAL = 30000; // 30 seconds
 
   constructor(config: RateLimitConfig) {
     this.config = {
       maxRequests: config.maxRequests,
       windowMs: config.windowMs,
-      message: config.message || 'Too many requests. Please try again later.',
-      keyPrefix: config.keyPrefix || 'rl:',
+      message: config.message || "Too many requests. Please try again later.",
+      keyPrefix: config.keyPrefix || "rl:",
       useRedis: config.useRedis !== false, // Default to true
-    }
+    };
   }
 
   /**
@@ -141,23 +141,23 @@ export class RateLimiter {
    */
   async check(identifier: string): Promise<RateLimitResult> {
     if (!this.config.useRedis) {
-      return this.checkMemory(identifier)
+      return this.checkMemory(identifier);
     }
 
     // Try Redis first
     try {
-      return await this.checkRedis(identifier)
+      return await this.checkRedis(identifier);
     } catch (error) {
       // Log the failure for monitoring
-      console.error('[RATE_LIMIT] Redis unavailable, using fallback:', error)
-      this.redisAvailable = false
-      this.lastRedisCheck = Date.now()
+      console.error("[RATE_LIMIT] Redis unavailable, using fallback:", error);
+      this.redisAvailable = false;
+      this.lastRedisCheck = Date.now();
 
       // FAIL-OPEN: Use in-memory fallback
       return {
         ...this.checkMemory(identifier),
         fallback: true,
-      }
+      };
     }
   }
 
@@ -165,108 +165,108 @@ export class RateLimiter {
    * Check rate limit using Redis (sliding window counter)
    */
   private async checkRedis(identifier: string): Promise<RateLimitResult> {
-    const redis = getRedisClient()
-    const key = `${this.config.keyPrefix}${identifier}`
-    const now = Date.now()
-    const windowStart = now - this.config.windowMs
+    const redis = getRedisClient();
+    const key = `${this.config.keyPrefix}${identifier}`;
+    const now = Date.now();
+    const windowStart = now - this.config.windowMs;
 
     // Use Redis MULTI for atomic operations
-    const pipeline = redis.multi()
+    const pipeline = redis.multi();
 
     // Remove old entries outside the window
-    pipeline.zremrangebyscore(key, 0, windowStart)
+    pipeline.zremrangebyscore(key, 0, windowStart);
 
     // Count current requests in window
-    pipeline.zcard(key)
+    pipeline.zcard(key);
 
     // Add current request with timestamp as score
-    pipeline.zadd(key, now, `${now}:${Math.random()}`)
+    pipeline.zadd(key, now, `${now}:${Math.random()}`);
 
     // Set expiry on the key
-    pipeline.pexpire(key, this.config.windowMs)
+    pipeline.pexpire(key, this.config.windowMs);
 
-    const results = await pipeline.exec()
+    const results = await pipeline.exec();
 
     if (!results) {
-      throw new Error('Redis pipeline returned null')
+      throw new Error("Redis pipeline returned null");
     }
 
     // Get count from zcard result (index 1)
-    const countResult = results[1]
-    const currentCount = (countResult?.[1] as number) || 0
+    const countResult = results[1];
+    const currentCount = (countResult?.[1] as number) || 0;
 
-    const resetAt = now + this.config.windowMs
-    const remaining = Math.max(0, this.config.maxRequests - currentCount - 1)
+    const resetAt = now + this.config.windowMs;
+    const remaining = Math.max(0, this.config.maxRequests - currentCount - 1);
 
     if (currentCount >= this.config.maxRequests) {
       // Rate limit exceeded - remove the request we just added
-      await redis.zremrangebyscore(key, now, now + 1)
+      await redis.zremrangebyscore(key, now, now + 1);
 
-      const retryAfter = Math.ceil(this.config.windowMs / 1000)
+      const retryAfter = Math.ceil(this.config.windowMs / 1000);
       return {
         allowed: false,
         remaining: 0,
         resetAt,
         retryAfter,
-      }
+      };
     }
 
     return {
       allowed: true,
       remaining,
       resetAt,
-    }
+    };
   }
 
   /**
    * Check rate limit using in-memory store (fallback)
    */
   private checkMemory(identifier: string): RateLimitResult {
-    const key = `${this.config.keyPrefix}${identifier}`
-    const now = Date.now()
-    const entry = memoryStore.get(key)
+    const key = `${this.config.keyPrefix}${identifier}`;
+    const now = Date.now();
+    const entry = memoryStore.get(key);
 
     // Clean up expired entry
     if (entry && entry.resetAt < now) {
-      memoryStore.delete(key)
+      memoryStore.delete(key);
     }
 
-    const current = memoryStore.get(key)
+    const current = memoryStore.get(key);
 
     if (!current) {
       // First request in window
-      const resetAt = now + this.config.windowMs
+      const resetAt = now + this.config.windowMs;
       memoryStore.set(key, {
         count: 1,
         resetAt,
-      })
+      });
       return {
         allowed: true,
         remaining: this.config.maxRequests - 1,
         resetAt,
-      }
+      };
     }
 
     if (current.count >= this.config.maxRequests) {
       // Rate limit exceeded
-      const retryAfter = Math.ceil((current.resetAt - now) / 1000)
+      const retryAfter = Math.ceil((current.resetAt - now) / 1000);
       return {
         allowed: false,
         remaining: 0,
         resetAt: current.resetAt,
         retryAfter,
-      }
+      };
     }
 
     // Increment count
-    current.count++
-    memoryStore.set(key, current)
+    current.count++;
+    memoryStore.set(key, current);
 
     return {
       allowed: true,
       remaining: this.config.maxRequests - current.count,
       resetAt: current.resetAt,
-    }
+    };
   }
 
   /**
@@ -276,18 +276,18 @@ export class RateLimiter {
    * @param identifier - Unique identifier to reset
    */
   async reset(identifier: string): Promise<void> {
-    const key = `${this.config.keyPrefix}${identifier}`
+    const key = `${this.config.keyPrefix}${identifier}`;
 
     // Clear from memory
-    memoryStore.delete(key)
+    memoryStore.delete(key);
 
     // Clear from Redis if available
     if (this.config.useRedis) {
       try {
-        const redis = getRedisClient()
-        await redis.del(key)
+        const redis = getRedisClient();
+        await redis.del(key);
       } catch (error) {
-        console.error('[RATE_LIMIT] Failed to reset Redis key:', error)
+        console.error("[RATE_LIMIT] Failed to reset Redis key:", error);
       }
     }
   }
@@ -299,19 +299,19 @@ export class RateLimiter {
    * @returns Current rate limit status
    */
   async status(identifier: string): Promise<RateLimitResult> {
-    const key = `${this.config.keyPrefix}${identifier}`
-    const now = Date.now()
+    const key = `${this.config.keyPrefix}${identifier}`;
+    const now = Date.now();
 
     if (this.config.useRedis) {
       try {
-        const redis = getRedisClient()
-        const windowStart = now - this.config.windowMs
+        const redis = getRedisClient();
+        const windowStart = now - this.config.windowMs;
 
         // Count requests in current window
-        const count = await redis.zcount(key, windowStart, '+inf')
+        const count = await redis.zcount(key, windowStart, "+inf");
 
-        const resetAt = now + this.config.windowMs
-        const remaining = Math.max(0, this.config.maxRequests - count)
+        const resetAt = now + this.config.windowMs;
+        const remaining = Math.max(0, this.config.maxRequests - count);
 
         return {
           allowed: count < this.config.maxRequests,
@@ -321,34 +321,34 @@ export class RateLimiter {
             count >= this.config.maxRequests
               ? Math.ceil(this.config.windowMs / 1000)
               : undefined,
-        }
+        };
       } catch (error) {
-        console.error('[RATE_LIMIT] Redis status check failed:', error)
+        console.error("[RATE_LIMIT] Redis status check failed:", error);
       }
     }
 
     // Fallback to memory
-    const entry = memoryStore.get(key)
+    const entry = memoryStore.get(key);
 
     if (!entry || entry.resetAt < now) {
       return {
         allowed: true,
         remaining: this.config.maxRequests,
         resetAt: now + this.config.windowMs,
-      }
+      };
     }
 
     const retryAfter =
       entry.count >= this.config.maxRequests
         ? Math.ceil((entry.resetAt - now) / 1000)
-        : undefined
+        : undefined;
 
     return {
       allowed: entry.count < this.config.maxRequests,
       remaining: Math.max(0, this.config.maxRequests - entry.count),
       resetAt: entry.resetAt,
       retryAfter,
-    }
+    };
   }
 
   /**
@@ -356,23 +356,26 @@ export class RateLimiter {
    * Periodically re-checks if Redis was previously unavailable
    */
   async isRedisAvailable(): Promise<boolean> {
-    if (!this.config.useRedis) return false
+    if (!this.config.useRedis) return false;
 
-    const now = Date.now()
+    const now = Date.now();
 
     // If Redis was unavailable, periodically re-check
-    if (!this.redisAvailable && now - this.lastRedisCheck > this.REDIS_CHECK_INTERVAL) {
+    if (
+      !this.redisAvailable &&
+      now - this.lastRedisCheck > this.REDIS_CHECK_INTERVAL
+    ) {
       try {
-        const redis = getRedisClient()
-        await redis.ping()
-        this.redisAvailable = true
-        console.log('[RATE_LIMIT] Redis connection restored')
+        const redis = getRedisClient();
+        await redis.ping();
+        this.redisAvailable = true;
+        console.log("[RATE_LIMIT] Redis connection restored");
       } catch {
-        this.lastRedisCheck = now
+        this.lastRedisCheck = now;
       }
     }
 
-    return this.redisAvailable
+    return this.redisAvailable;
   }
 }
 
@@ -384,31 +387,31 @@ export class RateLimiter {
  * Extract client IP address from Next.js Request
  */
 function getClientIp(req: Request): string {
-  const forwardedFor = req.headers.get('x-forwarded-for')
+  const forwardedFor = req.headers.get("x-forwarded-for");
   if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim()
+    return forwardedFor.split(",")[0].trim();
   }
 
-  const realIp = req.headers.get('x-real-ip')
+  const realIp = req.headers.get("x-real-ip");
   if (realIp) {
-    return realIp
+    return realIp;
   }
 
-  return 'unknown'
+  return "unknown";
 }
 
 /**
  * Extract user ID from request headers (set by auth proxy)
  */
 function getUserId(req: Request): string | null {
-  return req.headers.get('x-user-id')
+  return req.headers.get("x-user-id");
 }
 
 /**
  * Extract tenant ID from request headers (set by auth proxy)
  */
 function getTenantId(req: Request): string | null {
-  return req.headers.get('x-tenant-id')
+  return req.headers.get("x-tenant-id");
 }
 
 /**
@@ -430,43 +433,46 @@ function getTenantId(req: Request): string | null {
  *   RateLimitPresets.auth
  * )
  */
-export function withRateLimit<T extends (...args: unknown[]) => Promise<Response>>(
+
+export function withRateLimit<T extends (...args: any[]) => Promise<Response>>(
   handler: T,
-  options: RateLimitConfig = { maxRequests: 100, windowMs: 15 * 60 * 1000 }
+  options: RateLimitConfig = { maxRequests: 100, windowMs: 15 * 60 * 1000 },
 ): T {
-  const limiter = new RateLimiter(options)
-  const message = options.message || 'Too many requests. Please try again later.'
+  const limiter = new RateLimiter(options);
+  const message =
+    options.message || "Too many requests. Please try again later.";
 
   return (async (...args: unknown[]) => {
-    const req = args[0] as Request
+    const req = args[0] as Request;
 
     // Build identifier: prefer user+tenant, fallback to IP
-    const userId = getUserId(req)
-    const tenantId = getTenantId(req)
-    const ip = getClientIp(req)
+    const userId = getUserId(req);
+    const tenantId = getTenantId(req);
+    const ip = getClientIp(req);
 
     // Use composite key for better isolation
-    const identifier = userId && tenantId ? `${tenantId}:${userId}` : ip
+    const identifier = userId && tenantId ? `${tenantId}:${userId}` : ip;
 
     // Check rate limit
-    const { allowed, remaining, resetAt, retryAfter, fallback } = await limiter.check(identifier)
+    const { allowed, remaining, resetAt, retryAfter, fallback } =
+      await limiter.check(identifier);
 
     if (!allowed) {
       // Log rate limit event for security monitoring
-      console.warn('[RATE_LIMIT] Exceeded:', {
+      console.warn("[RATE_LIMIT] Exceeded:", {
         identifier,
         ip,
         userId,
         tenantId,
         endpoint: new URL(req.url).pathname,
         timestamp: new Date().toISOString(),
-      })
+      });
 
       return new Response(
         JSON.stringify({
           success: false,
           error: {
-            code: 'RATE_LIMIT_EXCEEDED',
+            code: "RATE_LIMIT_EXCEEDED",
             message,
             retryAfter,
           },
@@ -474,33 +480,36 @@ export function withRateLimit<T extends (...args: unknown[]) => Promise<Response
         {
           status: 429,
           headers: {
-            'Content-Type': 'application/json',
-            'Retry-After': (retryAfter || 60).toString(),
-            'X-RateLimit-Limit': options.maxRequests.toString(),
-            'X-RateLimit-Remaining': '0',
-            'X-RateLimit-Reset': new Date(resetAt).toISOString(),
+            "Content-Type": "application/json",
+            "Retry-After": (retryAfter || 60).toString(),
+            "X-RateLimit-Limit": options.maxRequests.toString(),
+            "X-RateLimit-Remaining": "0",
+            "X-RateLimit-Reset": new Date(resetAt).toISOString(),
           },
-        }
-      )
+        },
+      );
     }
 
     // Call original handler
-    const response = await handler(...args)
+    const response = await handler(...args);
 
     // Add rate limit headers to successful responses
     if (response instanceof Response) {
-      response.headers.set('X-RateLimit-Limit', options.maxRequests.toString())
-      response.headers.set('X-RateLimit-Remaining', remaining.toString())
-      response.headers.set('X-RateLimit-Reset', new Date(resetAt).toISOString())
+      response.headers.set("X-RateLimit-Limit", options.maxRequests.toString());
+      response.headers.set("X-RateLimit-Remaining", remaining.toString());
+      response.headers.set(
+        "X-RateLimit-Reset",
+        new Date(resetAt).toISOString(),
+      );
 
       // Indicate if fallback was used (useful for monitoring)
       if (fallback) {
-        response.headers.set('X-RateLimit-Fallback', 'true')
+        response.headers.set("X-RateLimit-Fallback", "true");
       }
     }
 
-    return response
-  }) as T
+    return response;
+  }) as T;
 }
 
 // ============================================================================
@@ -523,8 +532,8 @@ export const RateLimitPresets = {
   auth: {
     maxRequests: 5,
     windowMs: 15 * 60 * 1000,
-    message: 'Too many authentication attempts. Please try again later.',
-    keyPrefix: 'rl:auth:',
+    message: "Too many authentication attempts. Please try again later.",
+    keyPrefix: "rl:auth:",
   },
 
   /**
@@ -534,8 +543,8 @@ export const RateLimitPresets = {
   userManagement: {
     maxRequests: 30,
     windowMs: 15 * 60 * 1000,
-    message: 'Too many requests. Please try again later.',
-    keyPrefix: 'rl:user:',
+    message: "Too many requests. Please try again later.",
+    keyPrefix: "rl:user:",
   },
 
   /**
@@ -545,8 +554,8 @@ export const RateLimitPresets = {
   general: {
     maxRequests: 100,
     windowMs: 60 * 1000,
-    message: 'Too many requests. Please try again later.',
-    keyPrefix: 'rl:api:',
+    message: "Too many requests. Please try again later.",
+    keyPrefix: "rl:api:",
   },
 
   /**
@@ -556,8 +565,8 @@ export const RateLimitPresets = {
   reads: {
     maxRequests: 200,
     windowMs: 60 * 1000,
-    message: 'Too many requests. Please try again later.',
-    keyPrefix: 'rl:read:',
+    message: "Too many requests. Please try again later.",
+    keyPrefix: "rl:read:",
   },
 
   /**
@@ -567,8 +576,8 @@ export const RateLimitPresets = {
   writes: {
     maxRequests: 30,
     windowMs: 60 * 1000,
-    message: 'Too many write requests. Please try again later.',
-    keyPrefix: 'rl:write:',
+    message: "Too many write requests. Please try again later.",
+    keyPrefix: "rl:write:",
   },
 
   /**
@@ -578,8 +587,8 @@ export const RateLimitPresets = {
   internal: {
     maxRequests: 1000,
     windowMs: 15 * 60 * 1000,
-    message: 'Too many requests. Please try again later.',
-    keyPrefix: 'rl:internal:',
+    message: "Too many requests. Please try again later.",
+    keyPrefix: "rl:internal:",
   },
 
   /**
@@ -589,8 +598,8 @@ export const RateLimitPresets = {
   webhook: {
     maxRequests: 200,
     windowMs: 15 * 60 * 1000,
-    message: 'Too many webhook requests. Please try again later.',
-    keyPrefix: 'rl:webhook:',
+    message: "Too many webhook requests. Please try again later.",
+    keyPrefix: "rl:webhook:",
   },
 
   /**
@@ -600,8 +609,8 @@ export const RateLimitPresets = {
   passwordReset: {
     maxRequests: 3,
     windowMs: 15 * 60 * 1000,
-    message: 'Too many password reset attempts. Please try again later.',
-    keyPrefix: 'rl:pwreset:',
+    message: "Too many password reset attempts. Please try again later.",
+    keyPrefix: "rl:pwreset:",
   },
 
   /**
@@ -611,10 +620,10 @@ export const RateLimitPresets = {
   export: {
     maxRequests: 5,
     windowMs: 60 * 60 * 1000,
-    message: 'Too many export requests. Please try again later.',
-    keyPrefix: 'rl:export:',
+    message: "Too many export requests. Please try again later.",
+    keyPrefix: "rl:export:",
   },
-} as const
+} as const;
 
 // ============================================================================
 // HOSPITAL-SPECIFIC PRESETS
@@ -633,8 +642,8 @@ export const HospitalRateLimitPresets = {
   phiAccess: {
     maxRequests: 50,
     windowMs: 60 * 1000,
-    message: 'Too many patient data requests. Please try again later.',
-    keyPrefix: 'rl:hospital:phi:',
+    message: "Too many patient data requests. Please try again later.",
+    keyPrefix: "rl:hospital:phi:",
   },
 
   /**
@@ -645,8 +654,8 @@ export const HospitalRateLimitPresets = {
   patientRegistration: {
     maxRequests: 20,
     windowMs: 60 * 1000,
-    message: 'Too many registration attempts. Please try again later.',
-    keyPrefix: 'rl:hospital:reg:',
+    message: "Too many registration attempts. Please try again later.",
+    keyPrefix: "rl:hospital:reg:",
   },
 
   /**
@@ -657,8 +666,8 @@ export const HospitalRateLimitPresets = {
   billing: {
     maxRequests: 30,
     windowMs: 60 * 1000,
-    message: 'Too many billing requests. Please try again later.',
-    keyPrefix: 'rl:hospital:billing:',
+    message: "Too many billing requests. Please try again later.",
+    keyPrefix: "rl:hospital:billing:",
   },
 
   /**
@@ -669,8 +678,8 @@ export const HospitalRateLimitPresets = {
   reports: {
     maxRequests: 10,
     windowMs: 60 * 1000,
-    message: 'Too many report requests. Please try again later.',
-    keyPrefix: 'rl:hospital:reports:',
+    message: "Too many report requests. Please try again later.",
+    keyPrefix: "rl:hospital:reports:",
   },
 
   /**
@@ -680,8 +689,8 @@ export const HospitalRateLimitPresets = {
   emergency: {
     maxRequests: 100,
     windowMs: 60 * 1000,
-    message: 'Rate limit exceeded. Contact support if this is an emergency.',
-    keyPrefix: 'rl:hospital:emergency:',
+    message: "Rate limit exceeded. Contact support if this is an emergency.",
+    keyPrefix: "rl:hospital:emergency:",
   },
 
   /**
@@ -692,8 +701,8 @@ export const HospitalRateLimitPresets = {
   opdQueue: {
     maxRequests: 80,
     windowMs: 60 * 1000,
-    message: 'Too many queue requests. Please try again later.',
-    keyPrefix: 'rl:hospital:opd:',
+    message: "Too many queue requests. Please try again later.",
+    keyPrefix: "rl:hospital:opd:",
   },
 
   /**
@@ -704,8 +713,8 @@ export const HospitalRateLimitPresets = {
   ipdWard: {
     maxRequests: 60,
     windowMs: 60 * 1000,
-    message: 'Too many ward requests. Please try again later.',
-    keyPrefix: 'rl:hospital:ipd:',
+    message: "Too many ward requests. Please try again later.",
+    keyPrefix: "rl:hospital:ipd:",
   },
 
   /**
@@ -716,8 +725,8 @@ export const HospitalRateLimitPresets = {
   prescription: {
     maxRequests: 30,
     windowMs: 60 * 1000,
-    message: 'Too many prescription requests. Please try again later.',
-    keyPrefix: 'rl:hospital:rx:',
+    message: "Too many prescription requests. Please try again later.",
+    keyPrefix: "rl:hospital:rx:",
   },
 
   /**
@@ -728,8 +737,8 @@ export const HospitalRateLimitPresets = {
   labOrders: {
     maxRequests: 40,
     windowMs: 60 * 1000,
-    message: 'Too many lab order requests. Please try again later.',
-    keyPrefix: 'rl:hospital:lab:',
+    message: "Too many lab order requests. Please try again later.",
+    keyPrefix: "rl:hospital:lab:",
   },
 
   /**
@@ -740,10 +749,10 @@ export const HospitalRateLimitPresets = {
   settings: {
     maxRequests: 10,
     windowMs: 60 * 1000,
-    message: 'Too many configuration changes. Please try again later.',
-    keyPrefix: 'rl:hospital:settings:',
+    message: "Too many configuration changes. Please try again later.",
+    keyPrefix: "rl:hospital:settings:",
   },
-} as const
+} as const;
 
 // ============================================================================
 // UTILITY FUNCTIONS
@@ -758,12 +767,12 @@ export const HospitalRateLimitPresets = {
  */
 export function createTenantRateLimiter(
   tenantId: string,
-  preset: RateLimitConfig
+  preset: RateLimitConfig,
 ): RateLimiter {
   return new RateLimiter({
     ...preset,
-    keyPrefix: `${preset.keyPrefix || 'rl:'}${tenantId}:`,
-  })
+    keyPrefix: `${preset.keyPrefix || "rl:"}${tenantId}:`,
+  });
 }
 
 /**
@@ -773,6 +782,8 @@ export function createTenantRateLimiter(
  * @param parts - Parts to combine (e.g., tenantId, userId, ip)
  * @returns Combined identifier string
  */
-export function buildRateLimitKey(...parts: (string | null | undefined)[]): string {
-  return parts.filter(Boolean).join(':')
+export function buildRateLimitKey(
+  ...parts: (string | null | undefined)[]
+): string {
+  return parts.filter(Boolean).join(":");
 }
