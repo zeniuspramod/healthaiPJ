@@ -1,7 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { cookies } from 'next/headers'
 import { CrossPortalSessionService } from '@healthai/services'
 
+/**
+ * GET /api/auth/callback
+ * 
+ * Description: OAuth callback handler for cross-portal authentication
+ * Exchanges authorization code for session token and sets auth cookie
+ * 
+ * Authentication: Public (validates code)
+ * 
+ * Query Parameters:
+ * - code: Authorization code from auth gateway
+ * 
+ * Response:
+ * - 302: Redirect to dashboard on success
+ * - 302: Redirect to login with error on failure
+ */
 export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams
     const code = searchParams.get('code')
