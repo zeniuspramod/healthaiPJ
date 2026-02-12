@@ -20,6 +20,12 @@ function redirectToLogin(error: string, baseUrl: string) {
 }
 
 function redirectToDashboard(sessionToken: string, request: NextRequest) {
+    
+     console.log('[Callback] NEXT_PUBLIC_SUPER_ADMIN_URL:', process.env.NEXT_PUBLIC_SUPER_ADMIN_URL)
+    console.log('[Callback] request.url:', request.url)
+    console.log('[Callback] request.url.origin:', new URL(request.url).origin)
+    
+    
     const baseUrl = process.env.NEXT_PUBLIC_SUPER_ADMIN_URL || new URL(request.url).origin
     const response = NextResponse.redirect(new URL('/dashboard', baseUrl))
 
