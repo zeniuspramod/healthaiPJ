@@ -7,4 +7,5 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@healthai/database", "@healthai/services", "@healthai/ui"],
 };
 
+
 export default nextConfig;
