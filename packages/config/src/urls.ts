@@ -23,7 +23,7 @@ export class ServiceURLs {
         return ServiceURLs.getOptional("NEXT_PUBLIC_AUTH_GATEWAY_URL", "http://localhost:3004");
       },
       get internal() {
-        return ServiceURLs.getOptional("AUTH_GATEWAY_URL", "http://localhost:3004");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_AUTH_GATEWAY_URL", "http://localhost:3004");
       },
     };
   }

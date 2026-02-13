@@ -20,9 +20,15 @@ function redirectToLogin(error: string, baseUrl: string) {
 }
 
 function redirectToDashboard(sessionToken: string, request: NextRequest) {
-    const baseUrl = process.env.NEXT_PUBLIC_SUPER_ADMIN_URL || new URL(request.url).origin
+    // Use server-side env var for runtime flexibility
+    const baseUrl = process.env.SUPER_ADMIN_URL || new URL(request.url).origin
 
-    console.log("baseUrl ", baseUrl);
+    console.log('[Callback] ===== REDIRECT TO DASHBOARD =====')
+    console.log('[Callback] baseUrl:', baseUrl)
+    console.log('[Callback] request.url:', request.url)
+    console.log('[Callback] request.url.origin:', new URL(request.url).origin)
+    console.log('[Callback] SUPER_ADMIN_URL env:', process.env.SUPER_ADMIN_URL)
+    
     const response = NextResponse.redirect(new URL('/dashboard', baseUrl))
 
     // Determine if we're in a secure context (HTTPS)
@@ -32,7 +38,14 @@ function redirectToDashboard(sessionToken: string, request: NextRequest) {
     const urlObj = new URL(request.url)
     const domain = urlObj.hostname  
 
+    console.log('[Callback] Cookie settings:')
+    console.log('[Callback]   - domain: NOT SET (will default to current domain)')
+    console.log('[Callback]   - current hostname:', domain)
+    console.log('[Callback]   - secure:', isSecure)
+    console.log('[Callback]   - token length:', sessionToken.length)
+
     // Set cookie with session token
+    // IMPORTANT: Do NOT set domain attribute - let it default to current domain
     const sessionExpiry = parseInt(process.env.SESSION_SUPER_ADMIN_REFRESH_EXPIRY || '604800', 10) // Default 7 days
     response.cookies.set('auth_token', sessionToken, {
         httpOnly: true,
@@ -40,9 +53,12 @@ function redirectToDashboard(sessionToken: string, request: NextRequest) {
         sameSite: 'lax',
         maxAge: sessionExpiry,
         path: '/',
-        // Don't set domain for localhost, but set it for production domains
-        ...(domain !== 'localhost' && !domain.startsWith('127.') && { domain }),
+        // NO domain attribute - browser will use current domain automatically
     })
+
+    console.log('[Callback] Cookie set successfully (no domain attribute)')
+    console.log('[Callback] Redirecting to:', new URL('/dashboard', baseUrl).toString())
+    console.log('[Callback] ===== END REDIRECT =====')
 
     return response
 }
