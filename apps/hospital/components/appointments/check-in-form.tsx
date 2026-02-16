@@ -28,10 +28,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@healthai/ui";
-import { UserCheck, Ticket, Loader2, Search } from "lucide-react";
+import { UserCheck, Ticket, Loader2 } from "lucide-react";
 import { useCheckIn } from "@/lib/hooks/use-appointments";
 import { usePatientSearch } from "@/lib/hooks/use-patients";
 import { useDepartmentList } from "@/lib/hooks/use-department";
+import { useStaffMemberList } from "@/lib/hooks/use-staff-member";
+import { PatientLookup } from "@/components/shared/patient-lookup";
+import { ProviderLookup } from "@/components/shared/provider-lookup";
+import type { ProviderLookupData } from "@/components/shared/provider-lookup";
 import {
   createAppointmentCheckInSchema,
   CONSULTATION_TYPES,
@@ -58,6 +62,32 @@ const PRIORITY_LABELS: Record<string, string> = {
   urgent: "Urgent",
   emergency: "Emergency",
 };
+
+// =============================================================================
+// HELPER FUNCTIONS
+// =============================================================================
+
+/**
+ * Maps StaffMemberResponse to ProviderLookupData format
+ *
+ * @param staff - Staff member data from API
+ * @returns Provider lookup data with required fields
+ */
+function mapStaffToProvider(staff: {
+  id: string;
+  firstName: string;
+  lastName: string;
+  specialization: string | null;
+  registrationNo: string | null;
+}): ProviderLookupData {
+  return {
+    id: staff.id,
+    firstName: staff.firstName,
+    lastName: staff.lastName,
+    specialty: staff.specialization,
+    registrationNumber: staff.registrationNo,
+  };
+}
 
 // =============================================================================
 // TYPES
@@ -87,6 +117,7 @@ interface CheckInFormProps {
  */
 export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
   const [phoneQuery, setPhoneQuery] = useState("");
+  const [providerQuery, setProviderQuery] = useState("");
   const [createdAppointment, setCreatedAppointment] =
     useState<AppointmentResponse | null>(null);
 
@@ -95,6 +126,7 @@ export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
     isActive: true,
     pageSize: 100,
   });
+  const { data: staffResults } = useStaffMemberList({ search: providerQuery });
   const { trigger: checkIn, isMutating } = useCheckIn();
 
   const form = useForm<CreateAppointmentCheckIn>({
@@ -103,6 +135,7 @@ export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
   });
 
   const selectedPatientId = form.watch("patientId");
+  const selectedProviderId = form.watch("providerId");
 
   const handleSubmit = useCallback(
     async (data: CreateAppointmentCheckIn) => {
@@ -118,6 +151,10 @@ export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
     },
     [checkIn, onSuccess],
   );
+
+  // Map staff members to provider lookup format
+  const providers: ProviderLookupData[] =
+    staffResults?.data?.map(mapStaffToProvider) ?? [];
 
   if (createdAppointment) {
     return (
@@ -149,6 +186,13 @@ export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
             selectedId={selectedPatientId}
             onSelect={(id) => form.setValue("patientId", id)}
           />
+          <ProviderLookup
+            searchQuery={providerQuery}
+            onSearchChange={setProviderQuery}
+            providers={providers}
+            selectedId={selectedProviderId}
+            onSelect={(id) => form.setValue("providerId", id)}
+          />
           <ConsultationFields
             form={form}
             departments={departments?.data ?? []}
@@ -174,75 +218,6 @@ export function AppointmentCheckInForm({ onSuccess }: CheckInFormProps) {
 // =============================================================================
 // SUB-COMPONENTS
 // =============================================================================
-
-/**
- * Patient lookup section with phone search and result selection
- *
- * @component
- * @param props - Phone query, patient results, and selection handler
- */
-function PatientLookup({
-  phoneQuery,
-  onPhoneChange,
-  patients,
-  selectedId,
-  onSelect,
-}: {
-  phoneQuery: string;
-  onPhoneChange: (q: string) => void;
-  patients: Array<{
-    id: string;
-    firstName: string;
-    lastName: string;
-    phone: string;
-    registrationNumber: string | null;
-  }>;
-  selectedId: string | undefined;
-  onSelect: (id: string) => void;
-}) {
-  return (
-    <div className="space-y-3">
-      <Label>Patient Lookup</Label>
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Search by phone number or name..."
-          value={phoneQuery}
-          onChange={(e) => onPhoneChange(e.target.value)}
-          className="pl-9"
-        />
-      </div>
-      {patients.length > 0 && (
-        <div className="border rounded-md divide-y max-h-48 overflow-y-auto">
-          {patients.map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => onSelect(p.id)}
-              className={`w-full text-left px-3 py-2 text-sm hover:bg-muted/50 flex justify-between ${
-                selectedId === p.id
-                  ? "bg-primary/5 border-l-2 border-primary"
-                  : ""
-              }`}
-            >
-              <span>
-                {p.firstName} {p.lastName}
-              </span>
-              <span className="text-muted-foreground font-mono">
-                {p.registrationNumber ?? p.phone}
-              </span>
-            </button>
-          ))}
-        </div>
-      )}
-      {selectedId && (
-        <Badge variant="outline" className="text-xs">
-          Patient selected
-        </Badge>
-      )}
-    </div>
-  );
-}
 
 /**
  * Consultation type, department, priority, and reason fields

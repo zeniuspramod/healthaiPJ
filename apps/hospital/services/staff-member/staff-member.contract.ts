@@ -13,18 +13,18 @@ import { z } from "zod";
 export const indianPhoneSchema = z
   .string()
   .regex(/^[6-9]\d{9}$/, "Invalid Indian mobile number (must start with 6-9)");
+
 export const aadhaarSchema = z
   .string()
-  .regex(/^\d{12}$/, "Invalid Aadhaar number (must be 12 digits)")
-  .optional();
+  .regex(/^\d{12}$/, "Invalid Aadhaar number (must be 12 digits)");
+
 export const panSchema = z
   .string()
-  .regex(/^[A-Z]{5}[0-9]{4}[A-Z]$/, "Invalid PAN format (e.g., ABCDE1234F)")
-  .optional();
+  .regex(/^[A-Z]{5}[0-9]{4}[A-Z]$/, "Invalid PAN format (e.g., ABCDE1234F)");
+
 export const pincodeSchema = z
   .string()
-  .regex(/^\d{6}$/, "Invalid pincode (must be 6 digits)")
-  .optional();
+  .regex(/^\d{6}$/, "Invalid pincode (must be 6 digits)");
 
 // ============================================================================
 // ENUMS
@@ -95,7 +95,7 @@ export const createStaffMemberRequestSchema = z.object({
     .string()
     .min(2, "First name must be at least 2 characters")
     .max(50),
-  middleName: z.string().max(50).optional(),
+  middleName: z.union([z.string().max(50), z.literal("")]).optional(),
   lastName: z
     .string()
     .min(2, "Last name must be at least 2 characters")
@@ -103,11 +103,13 @@ export const createStaffMemberRequestSchema = z.object({
 
   // Contact Information
   phone: indianPhoneSchema,
-  email: z.string().email("Invalid email address").optional(),
-  address: z.string().max(500).optional(),
-  city: z.string().max(100).optional(),
-  state: z.string().max(100).optional(),
-  pincode: pincodeSchema,
+  email: z
+    .union([z.string().email("Invalid email address"), z.literal("")])
+    .optional(),
+  address: z.union([z.string().max(500), z.literal("")]).optional(),
+  city: z.union([z.string().max(100), z.literal("")]).optional(),
+  state: z.union([z.string().max(100), z.literal("")]).optional(),
+  pincode: z.union([pincodeSchema, z.literal("")]).optional(),
 
   // Personal Details
   dateOfBirth: z.coerce.date().optional(),
@@ -115,8 +117,8 @@ export const createStaffMemberRequestSchema = z.object({
   bloodGroup: bloodGroupEnum.optional(),
 
   // Identity Documents (will be encrypted)
-  aadhaarNumber: aadhaarSchema,
-  panNumber: panSchema,
+  aadhaarNumber: z.union([aadhaarSchema, z.literal("")]).optional(),
+  panNumber: z.union([panSchema, z.literal("")]).optional(),
 
   // Employment Details
   category: staffCategoryEnum,
@@ -125,21 +127,33 @@ export const createStaffMemberRequestSchema = z.object({
   departmentId: z.string().cuid().optional(),
 
   // Professional Details (for clinical staff)
-  qualification: z.string().max(200).optional(),
-  specialization: z.string().max(200).optional(),
-  registrationNo: z.string().max(50).optional(),
-  experience: z.coerce.number().int().min(0).max(60).optional(),
+  qualification: z.union([z.string().max(200), z.literal("")]).optional(),
+  specialization: z.union([z.string().max(200), z.literal("")]).optional(),
+  registrationNo: z.union([z.string().max(50), z.literal("")]).optional(),
+  experience: z.preprocess(
+    (val) =>
+      val === "" || val === undefined || val === null ? undefined : val,
+    z.number().int().min(0).max(60).optional(),
+  ),
 
   // Employment Dates
   joiningDate: z.coerce.date(),
 
   // Salary Information
-  salary: z.coerce.number().min(0).optional(),
+  salary: z.preprocess(
+    (val) =>
+      val === "" || val === undefined || val === null ? undefined : val,
+    z.number().min(0).optional(),
+  ),
 
   // Emergency Contact
-  emergencyContactName: z.string().max(100).optional(),
-  emergencyContactPhone: indianPhoneSchema.optional(),
-  emergencyContactRelation: z.string().max(50).optional(),
+  emergencyContactName: z
+    .union([z.string().max(100), z.literal("")])
+    .optional(),
+  emergencyContactPhone: z.union([indianPhoneSchema, z.literal("")]).optional(),
+  emergencyContactRelation: z
+    .union([z.string().max(50), z.literal("")])
+    .optional(),
 });
 
 // ============================================================================

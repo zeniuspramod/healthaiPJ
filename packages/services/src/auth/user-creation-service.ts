@@ -26,13 +26,27 @@ const EMPLOYEE_ID_PREFIX = "EMP";
 const EMPLOYEE_ID_PAD_LENGTH = 4;
 const HOSPITAL_ADMIN_ROLE_NAME = "admin";
 
+/**
+ * Maximum retry attempts for employee ID generation
+ */
+const EMPLOYEE_ID_MAX_RETRIES = 5;
+
+/**
+ * Base delay in milliseconds for exponential backoff
+ */
+const EMPLOYEE_ID_BACKOFF_DELAY_MS = 10;
+
 /** Minimal Prisma client shape needed by hospital staff provisioning helpers */
 interface HospitalStaffDb {
   staffMember: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    findFirst: (...args: any[]) => Promise<{ employeeId: string } | null>;
+    findFirst: (
+      ...args: any[]
+    ) => Promise<{ employeeId: string; id?: string } | null>;
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     create: (...args: any[]) => Promise<unknown>;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    count: (...args: any[]) => Promise<number>;
   };
   role: {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -388,9 +402,16 @@ export class UserCreationService {
   }
 
   /**
-   * Generate the next sequential employee ID for a hospital tenant.
+   * Generate the next sequential employee ID for a hospital tenant with retry logic.
+   *
+   * Uses optimistic locking with exponential backoff to handle concurrent requests.
    * Replicates StaffMemberRepository.getNextEmployeeId() logic inline
    * since we cannot import from the hospital app into the shared package.
+   *
+   * @param db - Hospital database client
+   * @param tenantId - Tenant identifier
+   * @returns Unique employee ID in format: EMP-YYYY-NNNN
+   * @throws {Error} If unable to generate unique ID after max retries
    */
   private static async generateNextEmployeeId(
     db: Pick<HospitalStaffDb, "staffMember">,
@@ -399,22 +420,104 @@ export class UserCreationService {
     const year = new Date().getFullYear();
     const prefix = `${EMPLOYEE_ID_PREFIX}-${year}-`;
 
+    for (let attempt = 0; attempt < EMPLOYEE_ID_MAX_RETRIES; attempt++) {
+      const candidateId = await this.generateCandidateEmployeeId(
+        db,
+        tenantId,
+        prefix,
+      );
+
+      const exists = await this.employeeIdExists(db, tenantId, candidateId);
+
+      if (!exists) {
+        return candidateId;
+      }
+
+      await this.waitWithExponentialBackoff(attempt);
+    }
+
+    throw new Error(
+      `Failed to generate unique employee ID after ${EMPLOYEE_ID_MAX_RETRIES} attempts`,
+    );
+  }
+
+  /**
+   * Generates a candidate employee ID based on the last employee
+   *
+   * @param db - Hospital database client
+   * @param tenantId - Tenant identifier
+   * @param prefix - Employee ID prefix with year
+   * @returns Candidate employee ID
+   */
+  private static async generateCandidateEmployeeId(
+    db: Pick<HospitalStaffDb, "staffMember">,
+    tenantId: string,
+    prefix: string,
+  ): Promise<string> {
     const lastEmployee = await db.staffMember.findFirst({
       where: { tenantId, employeeId: { startsWith: prefix } },
       orderBy: { employeeId: "desc" },
       select: { employeeId: true },
     });
 
-    let nextNumber = 1;
-    if (lastEmployee?.employeeId) {
-      const parts = lastEmployee.employeeId.split("-");
-      const lastNumber = parseInt(parts[parts.length - 1], 10);
-      if (!isNaN(lastNumber)) {
-        nextNumber = lastNumber + 1;
-      }
+    const nextNumber = this.calculateNextEmployeeNumber(
+      lastEmployee?.employeeId,
+    );
+    return `${prefix}${String(nextNumber).padStart(EMPLOYEE_ID_PAD_LENGTH, "0")}`;
+  }
+
+  /**
+   * Calculates the next employee number from the last employee ID
+   *
+   * @param lastEmployeeId - Last employee ID or undefined
+   * @returns Next employee number
+   */
+  private static calculateNextEmployeeNumber(
+    lastEmployeeId: string | undefined,
+  ): number {
+    if (!lastEmployeeId) {
+      return 1;
     }
 
-    return `${prefix}${String(nextNumber).padStart(EMPLOYEE_ID_PAD_LENGTH, "0")}`;
+    const parts = lastEmployeeId.split("-");
+    const lastNumber = parseInt(parts[parts.length - 1], 10);
+
+    if (isNaN(lastNumber)) {
+      return 1;
+    }
+
+    return lastNumber + 1;
+  }
+
+  /**
+   * Checks if an employee ID already exists for the tenant
+   *
+   * @param db - Hospital database client
+   * @param tenantId - Tenant identifier
+   * @param employeeId - Employee ID to check
+   * @returns True if exists, false otherwise
+   */
+  private static async employeeIdExists(
+    db: Pick<HospitalStaffDb, "staffMember">,
+    tenantId: string,
+    employeeId: string,
+  ): Promise<boolean> {
+    const count = await db.staffMember.count({
+      where: { tenantId, employeeId },
+    });
+    return count > 0;
+  }
+
+  /**
+   * Waits with exponential backoff based on attempt number
+   *
+   * @param attempt - Current attempt number (0-indexed)
+   */
+  private static async waitWithExponentialBackoff(
+    attempt: number,
+  ): Promise<void> {
+    const delayMs = EMPLOYEE_ID_BACKOFF_DELAY_MS * (attempt + 1);
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 
   /**

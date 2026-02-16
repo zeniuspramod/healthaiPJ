@@ -9,10 +9,12 @@
  * @module QueueRepository
  */
 
-import { getHospitalTenantContext } from "@healthai/database";
+import { getHospitalTenantContext, HospitalTypes } from "@healthai/database";
 
 import type { QueueTokenResponse } from "./queue.contract";
 import { queueDatabaseError } from "./queue.errors";
+
+type AppointmentStatus = HospitalTypes.AppointmentStatus;
 
 // =============================================================================
 // CONSTANTS
@@ -39,6 +41,7 @@ interface QueueTokenRecord {
   providerId: string | null;
   providerName: string | null;
   departmentId: string | null;
+  appointmentId: string | null;
   queueType: string;
   status: string;
   priority: string;
@@ -145,6 +148,84 @@ function sortByPriorityAndTime(
   });
 }
 
+/**
+ * Resolves patient display name from the Patient table
+ *
+ * Queries the Patient table to get firstName and lastName, then combines them
+ * into a single display name. Returns null if patient not found.
+ *
+ * @param tx - Prisma transaction client
+ * @param tenantId - Tenant identifier for isolation
+ * @param patientId - Patient ID to resolve name for
+ * @returns Patient display name (firstName + lastName) or null if not found
+ */
+async function resolvePatientName(
+  tx: { patient: { findFirst: Function } },
+  tenantId: string,
+  patientId: string,
+): Promise<string | null> {
+  const patient = await tx.patient.findFirst({
+    where: { id: patientId, tenantId },
+    select: { firstName: true, lastName: true },
+  });
+
+  if (!patient) return null;
+
+  return [patient.firstName, patient.lastName].filter(Boolean).join(" ");
+}
+
+/**
+ * Resolves provider display name from the StaffMember table
+ *
+ * Queries the StaffMember table to get firstName and lastName, then combines them
+ * into a single display name. Returns null if provider not found or providerId is null.
+ *
+ * @param tx - Prisma transaction client
+ * @param tenantId - Tenant identifier for isolation
+ * @param providerId - Provider ID to resolve name for (nullable)
+ * @returns Provider display name (firstName + lastName) or null if not found
+ */
+async function resolveProviderName(
+  tx: { staffMember: { findFirst: Function } },
+  tenantId: string,
+  providerId: string | null,
+): Promise<string | null> {
+  if (!providerId) return null;
+
+  const provider = await tx.staffMember.findFirst({
+    where: { id: providerId, tenantId },
+    select: { firstName: true, lastName: true },
+  });
+
+  if (!provider) return null;
+
+  return [provider.firstName, provider.lastName].filter(Boolean).join(" ");
+}
+
+/**
+ * Maps queue token status to appointment status for atomic updates
+ *
+ * This mapping ensures that when a queue token status changes, the linked
+ * appointment status is updated to the corresponding value, maintaining
+ * data consistency across the OPD workflow.
+ *
+ * @param tokenStatus - Queue token status (waiting, called, in_consultation, completed, etc.)
+ * @returns Corresponding appointment status enum value
+ */
+function mapTokenStatusToAppointmentStatus(
+  tokenStatus: string,
+): AppointmentStatus {
+  const statusMap: Record<string, AppointmentStatus> = {
+    called: "CHECKED_IN" as AppointmentStatus,
+    in_consultation: "IN_PROGRESS" as AppointmentStatus,
+    completed: "COMPLETED" as AppointmentStatus,
+    cancelled: "CANCELLED" as AppointmentStatus,
+    no_show: "NO_SHOW" as AppointmentStatus,
+  };
+
+  return statusMap[tokenStatus] ?? ("SCHEDULED" as AppointmentStatus);
+}
+
 // =============================================================================
 // REPOSITORY
 // =============================================================================
@@ -186,6 +267,20 @@ export class QueueRepository {
         where,
         orderBy: [{ issueTime: "asc" }],
       })) as unknown as QueueTokenRecord[];
+
+      // Resolve patient and provider names for all tokens
+      for (const token of tokens) {
+        token.patientName = await resolvePatientName(
+          db,
+          tenantId,
+          token.patientId,
+        );
+        token.providerName = await resolveProviderName(
+          db,
+          tenantId,
+          token.providerId,
+        );
+      }
 
       const mapped = tokens.map(toQueueTokenResponse);
       const grouped: Record<string, QueueTokenResponse[]> = {
@@ -236,6 +331,19 @@ export class QueueRepository {
       })) as unknown as QueueTokenRecord | null;
 
       if (!token) return null;
+
+      // Resolve patient and provider names
+      token.patientName = await resolvePatientName(
+        db,
+        tenantId,
+        token.patientId,
+      );
+      token.providerName = await resolveProviderName(
+        db,
+        tenantId,
+        token.providerId,
+      );
+
       return toQueueTokenResponse(token);
     } catch (error) {
       if (error instanceof Error && error.name === "OpdQueueError") throw error;
@@ -246,6 +354,17 @@ export class QueueRepository {
   /**
    * Updates a queue token's status and related timestamp fields
    *
+   * CRITICAL: This method uses an atomic transaction to update BOTH the QueueToken
+   * AND the linked Appointment status to maintain data consistency. The queue token
+   * status and appointment status must stay synchronized throughout the OPD workflow.
+   *
+   * Status mapping (queue token → appointment):
+   * - "called" → "CHECKED_IN"
+   * - "in_consultation" → "IN_PROGRESS"
+   * - "completed" → "COMPLETED"
+   * - "cancelled" → "CANCELLED"
+   * - "no_show" → "NO_SHOW"
+   *
    * @param tenantId - Tenant identifier for isolation
    * @param tokenId - Queue token ID to update
    * @param status - New status value
@@ -255,6 +374,7 @@ export class QueueRepository {
    * @example
    * ```typescript
    * const updated = await QueueRepository.updateStatus('t1', 'tok1', 'called', { calledBy: 'user1' })
+   * // Both QueueToken.status='called' AND Appointment.status='CHECKED_IN' are updated atomically
    * ```
    */
   static async updateStatus(
@@ -266,19 +386,37 @@ export class QueueRepository {
     try {
       const { db } = await getHospitalTenantContext(tenantId);
       const now = new Date();
-      const data: Record<string, unknown> = { status, ...extras };
+      const tokenData: Record<string, unknown> = { status, ...extras };
 
-      if (status === "called") data.calledAt = now;
-      if (status === "in_consultation") data.consultationStart = now;
+      // Set timestamps based on status
+      if (status === "called") tokenData.calledAt = now;
+      if (status === "in_consultation") tokenData.consultationStart = now;
       if (status === "completed") {
-        data.completedAt = now;
-        data.consultationEnd = now;
+        tokenData.completedAt = now;
+        tokenData.consultationEnd = now;
       }
 
-      const updated = (await db.queueToken.update({
-        where: { id: tokenId },
-        data,
-      })) as unknown as QueueTokenRecord;
+      // Map queue token status to appointment status
+      const appointmentStatus = mapTokenStatusToAppointmentStatus(status);
+
+      // Execute atomic transaction: update both QueueToken AND Appointment
+      const updated = await db.$transaction(async (tx) => {
+        // Update the queue token
+        const updatedToken = (await tx.queueToken.update({
+          where: { id: tokenId },
+          data: tokenData,
+        })) as unknown as QueueTokenRecord;
+
+        // Update the linked appointment if it exists
+        if (updatedToken.appointmentId) {
+          await tx.appointment.update({
+            where: { id: updatedToken.appointmentId },
+            data: { status: appointmentStatus },
+          });
+        }
+
+        return updatedToken;
+      });
 
       return toQueueTokenResponse(updated);
     } catch (error) {

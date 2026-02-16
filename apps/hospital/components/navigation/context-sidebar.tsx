@@ -188,6 +188,18 @@ export const MODULE_CONTEXTS: ModuleContext[] = [
         icon: CalendarCheck,
         href: "/dashboard/opd/followups",
       },
+      {
+        id: "referrals",
+        label: "Referrals",
+        icon: ArrowUpFromLine,
+        href: "/dashboard/opd/referrals",
+      },
+      {
+        id: "analytics",
+        label: "Analytics",
+        icon: BarChart3,
+        href: "/dashboard/opd/analytics",
+      },
     ],
   },
   {
@@ -485,8 +497,10 @@ export function ContextSidebar({
         {/* Context Items */}
         <nav className="space-y-1">
           {context.items.map((item) => {
-            const isActive =
-              pathname === item.href || pathname?.startsWith(item.href + "/");
+            const isModuleRoot = item.href === `/dashboard/${activeModuleId}`;
+            const isActive = isModuleRoot
+              ? pathname === item.href
+              : pathname === item.href || pathname?.startsWith(item.href + "/");
             const Icon = item.icon;
             const badge = getItemBadge(item);
 

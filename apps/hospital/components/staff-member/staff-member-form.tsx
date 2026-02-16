@@ -113,13 +113,39 @@ export function StaffMemberForm({
     watch,
     formState: { errors, isSubmitting },
   } = useForm<ProvisionStaffRequest>({
-    resolver: zodResolver(provisionStaffRequestSchema),
+    resolver: zodResolver(provisionStaffRequestSchema) as any,
     defaultValues: buildDefaultValues(initialData, isCreateMode),
   });
 
   const category = watch("category");
   const selectedRoleIds = watch("roleIds") ?? [];
   const isClinicalStaff = CLINICAL_CATEGORIES.includes(category ?? "");
+
+  // Track which tabs have errors
+  const personalErrors = !!(
+    errors.firstName ||
+    errors.lastName ||
+    errors.phone ||
+    errors.email ||
+    errors.pincode ||
+    errors.aadhaarNumber ||
+    errors.panNumber
+  );
+
+  const employmentErrors = !!(
+    errors.category ||
+    errors.employmentType ||
+    errors.designation ||
+    errors.joiningDate
+  );
+
+  const emergencyErrors = !!(
+    errors.emergencyContactName ||
+    errors.emergencyContactPhone ||
+    errors.emergencyContactRelation
+  );
+
+  const accessErrors = !!(errors.roleIds || errors.email);
 
   const handleToggleAccess = (checked: boolean) => {
     setGrantAccess(checked);
@@ -137,6 +163,7 @@ export function StaffMemberForm({
   };
 
   const onSubmit = async (data: ProvisionStaffRequest) => {
+    console.log("Form submitted with data:", data);
     setSubmitError(null);
     setSubmitSuccess(false);
     try {
@@ -155,10 +182,16 @@ export function StaffMemberForm({
       setSubmitSuccess(true);
       onSuccess ? onSuccess() : router.push(STAFF_SETTINGS_PATH);
     } catch (error) {
+      console.error("Form submission error:", error);
       setSubmitError(
         error instanceof Error ? error.message : "An error occurred",
       );
     }
+  };
+
+  const onError = (errors: unknown) => {
+    console.error("Form validation errors:", errors);
+    setSubmitError("Please fix the validation errors before submitting");
   };
 
   const handleCancel = () => {
@@ -172,9 +205,24 @@ export function StaffMemberForm({
           {isCreateMode ? "Add New Staff Member" : "Edit Staff Member"}
         </CardTitle>
       </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form onSubmit={handleSubmit(onSubmit, onError)}>
         <CardContent className="space-y-6">
           <FormAlerts error={submitError} success={submitSuccess} />
+
+          {Object.keys(errors).length > 0 && (
+            <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-md">
+              <p className="text-sm font-medium text-destructive mb-2">
+                Please fix the following errors:
+              </p>
+              <ul className="list-disc list-inside text-sm text-destructive space-y-1">
+                {Object.entries(errors).map(([field, error]) => (
+                  <li key={field}>
+                    {field}: {error?.message?.toString() || "Invalid value"}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList
@@ -182,12 +230,18 @@ export function StaffMemberForm({
             >
               <TabsTrigger value="personal" className="flex items-center gap-2">
                 <User className="h-4 w-4" /> Personal
+                {personalErrors && (
+                  <span className="ml-1 h-2 w-2 rounded-full bg-destructive" />
+                )}
               </TabsTrigger>
               <TabsTrigger
                 value="employment"
                 className="flex items-center gap-2"
               >
                 <Briefcase className="h-4 w-4" /> Employment
+                {employmentErrors && (
+                  <span className="ml-1 h-2 w-2 rounded-full bg-destructive" />
+                )}
               </TabsTrigger>
               <TabsTrigger
                 value="professional"
@@ -200,13 +254,29 @@ export function StaffMemberForm({
                 className="flex items-center gap-2"
               >
                 <Phone className="h-4 w-4" /> Emergency
+                {emergencyErrors && (
+                  <span className="ml-1 h-2 w-2 rounded-full bg-destructive" />
+                )}
               </TabsTrigger>
               {isCreateMode && (
                 <TabsTrigger value="access" className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4" /> System Access
+                  {accessErrors && (
+                    <span className="ml-1 h-2 w-2 rounded-full bg-destructive" />
+                  )}
                 </TabsTrigger>
               )}
             </TabsList>
+
+            {activeTab === "personal" && (
+              <div className="mt-2 p-3 bg-blue-50 border border-blue-200 rounded-md">
+                <p className="text-sm text-blue-800">
+                  <strong>Required fields:</strong> First Name, Last Name, Phone
+                  (in this tab) + Category, Employment Type, Designation,
+                  Joining Date (in Employment tab)
+                </p>
+              </div>
+            )}
 
             <PersonalTab
               register={register}
@@ -214,6 +284,7 @@ export function StaffMemberForm({
               setValue={setValue}
               initialData={initialData}
               isSubmitting={isSubmitting}
+              isActive={activeTab === "personal"}
             />
             <EmploymentTab
               register={register}
@@ -221,18 +292,21 @@ export function StaffMemberForm({
               setValue={setValue}
               initialData={initialData}
               isSubmitting={isSubmitting}
+              isActive={activeTab === "employment"}
               departments={departments}
             />
             <ProfessionalTab
               register={register}
               errors={errors}
               isSubmitting={isSubmitting}
+              isActive={activeTab === "professional"}
               isClinicalStaff={isClinicalStaff}
             />
             <EmergencyTab
               register={register}
               errors={errors}
               isSubmitting={isSubmitting}
+              isActive={activeTab === "emergency"}
             />
             {isCreateMode && (
               <SystemAccessTab
@@ -240,6 +314,7 @@ export function StaffMemberForm({
                 onToggleAccess={handleToggleAccess}
                 errors={errors}
                 isSubmitting={isSubmitting}
+                isActive={activeTab === "access"}
                 availableRoles={availableRoles}
                 selectedRoleIds={selectedRoleIds}
                 onRoleToggle={handleRoleToggle}

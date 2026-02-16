@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPD Module — Mockup vs Implementation Gap Analysis</title>
+<style>
+  :root{--bg:#0f1117;--s:#1a1d27;--s2:#242836;--bd:#2d3348;--t:#e2e8f0;--m:#94a3b8;--p:#3b82f6;--g:#22c55e;--r:#ef4444;--y:#eab308;--o:#f97316;--c:#06b6d4;--v:#a855f7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--t);font-family:'Inter',-apple-system,sans-serif;line-height:1.6;padding:2rem;max-width:1200px;margin:0 auto}
+  h1{font-size:1.75rem;margin-bottom:.25rem}
+  h2{font-size:1.25rem;margin:2.5rem 0 .75rem;color:var(--p);border-bottom:1px solid var(--bd);padding-bottom:.5rem}
+  h3{font-size:1rem;margin:1rem 0 .4rem;color:var(--c)}
+  .sub{color:var(--m);margin-bottom:2rem;font-size:.9rem}
+  .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0}
+  .cd{background:var(--s);border:1px solid var(--bd);border-radius:8px;padding:1rem;text-align:center}
+  .cd .n{font-size:2rem;font-weight:700}.cd .l{font-size:.75rem;color:var(--m);text-transform:uppercase;letter-spacing:.05em}
+  table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.85rem}
+  th,td{padding:.5rem .75rem;text-align:left;border-bottom:1px solid var(--bd)}
+  th{background:var(--s);color:var(--m);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+  .t{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.7rem;font-weight:600;margin:1px}
+  .tc{background:#ef444433;color:var(--r)}.tm{background:#f9731633;color:var(--o)}.tw{background:#eab30833;color:var(--y)}.tok{background:#22c55e33;color:var(--g)}
+  .tb{background:#ef444433;color:var(--r)}.tu{background:#3b82f633;color:var(--p)}.tf{background:#a855f733;color:var(--v)}.td{background:#06b6d433;color:var(--c)}
+  .vd{padding:.75rem 1rem;border-radius:6px;margin:.75rem 0;font-size:.85rem}
+  .vr{background:#ef444418;border-left:3px solid var(--r)}.vo{background:#f9731618;border-left:3px solid var(--o)}
+  .vy{background:#eab30818;border-left:3px solid var(--y)}.vg{background:#22c55e18;border-left:3px solid var(--g)}
+  code{background:var(--s2);padding:1px 5px;border-radius:3px;font-size:.8rem;color:var(--c)}
+  .f{color:var(--m);font-size:.75rem;font-style:italic}
+  ul{margin:.5rem 0 .5rem 1.5rem}li{margin:.25rem 0;font-size:.85rem}
+  .sec{background:var(--s);border:1px solid var(--bd);border-radius:8px;padding:1.25rem;margin:1rem 0}
+  .bar{height:6px;border-radius:3px;background:var(--s2);margin:.5rem 0;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px}
+  .pct{font-size:.75rem;color:var(--m);text-align:right}
+</style>
+</head>
+<body>
+
+<h1>OPD Module — Mockup vs Implementation Gap Analysis</h1>
+<p class="sub">Screen-by-screen comparison of opd-complete-flow.html mockup against actual codebase. Feb 2026.</p>
+
+<div class="g4">
+  <div class="cd"><div class="n" style="color:var(--r)">4</div><div class="l">Critical Bugs</div></div>
+  <div class="cd"><div class="n" style="color:var(--o)">12</div><div class="l">Major UX Gaps</div></div>
+  <div class="cd"><div class="n" style="color:var(--y)">8</div><div class="l">Missing Features</div></div>
+  <div class="cd"><div class="n" style="color:var(--g)">6/8</div><div class="l">Screens Exist</div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- CRITICAL BUGS RECAP -->
+<!-- ================================================================ -->
+<h2>🔴 Critical Bugs (from UX Analysis)</h2>
+<p style="font-size:.85rem;color:var(--m);margin-bottom:.75rem">These 4 bugs were identified in the earlier UX analysis. They remain unfixed and affect multiple screens.</p>
+
+<div class="sec">
+<table>
+<tr><th>#</th><th>Bug</th><th>Root Cause</th><th>Screens Affected</th><th>Severity</th></tr>
+<tr>
+  <td>1</td>
+  <td>"Unknown Patient" on check-in queue tokens</td>
+  <td><code>buildQueueTokenData()</code> in appointment.repository.ts does NOT set <code>patientName</code> or <code>providerName</code>. Walk-in flow works because <code>QueueService.registerWalkIn()</code> resolves names.</td>
+  <td>Queue Dashboard, Consultations</td>
+  <td><span class="t tc">CRITICAL</span></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>Queue status changes don't sync Appointment status</td>
+  <td><code>QueueRepository.updateStatus()</code> only updates <code>QueueToken</code>. The linked <code>Appointment</code> stays at CHECKED_IN forever. No <code>$transaction</code> wrapping both updates.</td>
+  <td>Queue Dashboard, Consultations, Analytics</td>
+  <td><span class="t tc">CRITICAL</span></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>Consultations page always empty</td>
+  <td>API queries <code>Appointment.status = "IN_CONSULTATION"</code> but that status is never set (consequence of Bug #2). Prisma enum uses <code>IN_PROGRESS</code> not <code>IN_CONSULTATION</code>.</td>
+  <td>Consultations</td>
+  <td><span class="t tc">CRITICAL</span></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>Walk-in form asks for raw IDs</td>
+  <td>Plain <code>&lt;Input&gt;</code> fields for patientId/providerId. No searchable lookup. Check-in form already has a good <code>PatientLookup</code> pattern to reuse.</td>
+  <td>Walk-In Registration</td>
+  <td><span class="t tm">MAJOR</span></td>
+</tr>
+</table>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 1: QUEUE DASHBOARD -->
+<!-- ================================================================ -->
+<h2>Screen 1: Queue Dashboard (Front Desk)</h2>
+<p class="f">Mockup: Multi-doctor tabs, per-doctor Kanban, priority badges, delay alerts, utilization stats</p>
+<p class="f">Implementation: queue-dashboard.tsx, queue-dashboard-parts.tsx, queue-token-card.tsx</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>4-lane Kanban layout (Waiting → Called → In Consultation → Completed)</li>
+  <li>Token cards with patient name, token number, priority badge, wait time estimate</li>
+  <li>Delay detection with "Delayed" badge (threshold: estimatedWait + 15min)</li>
+  <li>"Call Next" button with provider-based selection</li>
+  <li>Summary stats row (Total Today, Waiting, Avg Wait, Longest Wait)</li>
+  <li>Filter bar with department/provider/queue-type dropdowns</li>
+  <li>SWR polling every 5 seconds for real-time updates</li>
+  <li>Priority-sorted queue (emergency → urgent → normal, FIFO within)</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Multi-doctor tabs</td>
+  <td>Horizontal tabs per doctor (Dr. Sharma, Dr. Patel, etc.) with per-doctor queue view</td>
+  <td>Single flat queue with provider filter dropdown. No tab-based switching.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Per-doctor utilization stats</td>
+  <td>Each doctor tab shows: patients seen, avg consult time, current wait</td>
+  <td>Only global summary stats. No per-doctor breakdown visible.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Room/counter assignment display</td>
+  <td>Room number prominently shown on each token card</td>
+  <td>Room shown only as small text <code>Room: {counterNumber}</code> — easy to miss</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+<tr>
+  <td>Patient name resolution (Bug #1)</td>
+  <td>All tokens show patient name</td>
+  <td>Check-in tokens show "Unknown Patient" because <code>buildQueueTokenData()</code> doesn't set names</td>
+  <td><span class="t tc">BUG</span></td>
+</tr>
+<tr>
+  <td>Queue→Appointment sync (Bug #2)</td>
+  <td>Status transitions update both queue and appointment</td>
+  <td><code>QueueRepository.updateStatus()</code> only updates QueueToken, not Appointment</td>
+  <td><span class="t tc">BUG</span></td>
+</tr>
+<tr>
+  <td>Drag-and-drop reordering</td>
+  <td>Not in mockup (nice-to-have)</td>
+  <td>Not implemented</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+</table>
+
+<div class="vd vo">Verdict: Core Kanban works well. The two critical bugs (#1 patient names, #2 status sync) undermine the entire flow. Multi-doctor tabs are the biggest UX gap — front desk managing 5+ doctors needs tab-based switching, not a dropdown filter.</div>
+
+<p class="pct">Implementation completeness: ~55%</p>
+<div class="bar"><div class="bar-fill" style="width:55%;background:var(--o)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 2: WALK-IN REGISTRATION -->
+<!-- ================================================================ -->
+<h2>Screen 2: Walk-In Registration (Front Desk)</h2>
+<p class="f">Mockup: Searchable patient/doctor lookups, token preview, priority flags, recent registrations</p>
+<p class="f">Implementation: walkin-form-fields.tsx, queue.service.ts (registerWalkIn)</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Form with patientId, providerId, consultationType, departmentId, reasonForVisit</li>
+  <li>Priority flags section: Emergency, Senior Citizen, Pregnant, Disabled (Switch toggles)</li>
+  <li>Consultation type dropdown (OPD, Emergency, Teleconsult)</li>
+  <li>Backend: Full walk-in transaction — creates Appointment + QueueToken atomically</li>
+  <li>Backend: Resolves patient name and provider name from DB before creating token</li>
+  <li>Backend: Priority logic (emergency → "emergency", senior/pregnant/disabled → "urgent")</li>
+  <li>react-hook-form + zod validation</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Patient search/lookup (Bug #4)</td>
+  <td>Phone-based search with autocomplete dropdown showing name, age, phone, UHID</td>
+  <td>Plain <code>&lt;Input&gt;</code> for "Patient ID". User must know the raw CUID. No search.</td>
+  <td><span class="t tc">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Doctor search/lookup</td>
+  <td>Searchable dropdown showing doctor name, specialty, availability status</td>
+  <td>Plain <code>&lt;Input&gt;</code> for "Provider ID". Same raw-ID problem.</td>
+  <td><span class="t tc">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Token preview card</td>
+  <td>Live preview showing generated token number, estimated wait, queue position before submission</td>
+  <td>No preview. Token only visible after form submission.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Recent registrations list</td>
+  <td>Bottom section showing last 5 walk-ins with token, patient, time</td>
+  <td>Not implemented. No feedback after registration.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Department auto-fill</td>
+  <td>Auto-fills department when doctor is selected</td>
+  <td>Manual department ID input, no auto-fill logic</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+</table>
+
+<div class="vd vr">Verdict: The backend is solid — atomic transaction, name resolution, priority logic all work. But the frontend is unusable for real front-desk staff. Raw ID inputs make this a developer tool, not a clinical tool. The check-in form already has a <code>PatientLookup</code> component that should be reused here.</div>
+
+<p class="pct">Implementation completeness: ~35%</p>
+<div class="bar"><div class="bar-fill" style="width:35%;background:var(--r)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 3: VITALS STATION -->
+<!-- ================================================================ -->
+<h2>Screen 3: Vitals Station (Nurse/Triage)</h2>
+<p class="f">Mockup: 9-field vitals grid, clinical threshold validation, abnormal alerts, pain scale, pending queue</p>
+<p class="f">Implementation: vitals-form.tsx, vitals-form-sections.tsx, triage-alert.tsx</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Full vitals form: BP (systolic/diastolic), temperature, pulse, SpO2, respiratory rate, weight, height, blood glucose</li>
+  <li>Quick-pick BP buttons for common readings</li>
+  <li>Temperature default (98.6°F) with ±0.5 increment buttons</li>
+  <li>Blood glucose type selector (fasting/random/post-prandial)</li>
+  <li>Triage alert component showing abnormal flags and recommended priority</li>
+  <li>react-hook-form + zod validation</li>
+  <li>Body measurements section (weight, height, BMI auto-calc)</li>
+  <li>Notes section for additional observations</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Dedicated vitals page</td>
+  <td>Standalone /dashboard/opd/vitals route with pending-vitals queue</td>
+  <td>No dedicated page. Vitals form exists as a component but no route to it. Nurses have no entry point.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Pending vitals queue</td>
+  <td>Left sidebar showing patients checked in but awaiting vitals, sorted by wait time</td>
+  <td>Not implemented. No way for nurses to see who needs vitals.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Pain scale (0-10)</td>
+  <td>Visual pain scale slider with emoji faces</td>
+  <td>Not in the form. No pain assessment field.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+<tr>
+  <td>Clinical threshold indicators</td>
+  <td>Real-time color coding as values are entered (green/yellow/red borders)</td>
+  <td>Threshold alerts only shown AFTER submission via TriageAlert. No real-time feedback during entry.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Previous vitals comparison</td>
+  <td>Shows last visit's vitals alongside current entry for trend comparison</td>
+  <td>Not implemented. No historical context.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+</table>
+
+<div class="vd vo">Verdict: The vitals form itself is well-built with smart defaults and quick-entry patterns. The critical gap is the missing dedicated page and pending-vitals queue — nurses currently have no workflow entry point. Real-time threshold feedback during entry would significantly improve clinical safety.</div>
+
+<p class="pct">Implementation completeness: ~50%</p>
+<div class="bar"><div class="bar-fill" style="width:50%;background:var(--o)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 4: CONSULTATION WORKSPACE -->
+<!-- ================================================================ -->
+<h2>Screen 4: Consultation Workspace (Doctor)</h2>
+<p class="f">Mockup: 3-column layout — patient sidebar | SOAP notes with templates/ICD-10 | quick actions + orders</p>
+<p class="f">Implementation: consultation-workspace.tsx + 8 sub-components</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>2-column layout: left (SOAP editor + examination templates) | right (diagnosis picker + investigation panel)</li>
+  <li>SOAP editor with structured sections (Subjective, Objective, Assessment, Plan)</li>
+  <li>Diagnosis picker with ICD-10 code search and favorites</li>
+  <li>Examination templates for quick findings entry</li>
+  <li>Investigation panel for ordering labs/imaging</li>
+  <li>Consultation timer showing elapsed time</li>
+  <li>Finalize button with validation (requires chief complaint + diagnosis)</li>
+  <li>Admit to IPD dialog with bed type selection</li>
+  <li>Patient context header with name, age, gender, appointment type</li>
+  <li>Auto-save via SWR mutation hooks</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Patient sidebar (3rd column)</td>
+  <td>Dedicated left sidebar: demographics, allergies, chronic conditions, last 3 visits, active medications</td>
+  <td>Only a thin PatientContextHeader (name, age, gender). No medical history sidebar.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>SOAP note templates</td>
+  <td>Specialty-specific templates (e.g., "Fever workup", "Diabetes follow-up") that pre-fill SOAP sections</td>
+  <td>Examination templates exist but no SOAP-level templates. Doctor must type everything from scratch.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Quick orders panel</td>
+  <td>Right sidebar with one-click lab orders, imaging orders, referral buttons</td>
+  <td>Investigation panel exists but is basic. No quick-order buttons or common-order presets.</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+<tr>
+  <td>Vitals display in workspace</td>
+  <td>Vitals summary card showing current visit vitals with abnormal highlights</td>
+  <td>Not visible in workspace. Doctor must navigate away to see vitals.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Consultations page broken (Bug #3)</td>
+  <td>Lists active consultations for the doctor to click into</td>
+  <td>API queries <code>status = "IN_CONSULTATION"</code> which never exists. Page always empty.</td>
+  <td><span class="t tc">BUG</span></td>
+</tr>
+<tr>
+  <td>Prescription link</td>
+  <td>Direct "Write Rx" button that opens prescription builder in-context</td>
+  <td>Prescription builder is a separate page. No in-context link from consultation.</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+</table>
+
+<div class="vd vo">Verdict: The consultation workspace is the most complete screen — SOAP editor, diagnosis picker, examination templates, and finalize flow all work. The patient medical history sidebar is the biggest gap for clinical usability. Bug #3 (empty consultations page) blocks doctors from even reaching this workspace through the normal flow.</div>
+
+<p class="pct">Implementation completeness: ~65%</p>
+<div class="bar"><div class="bar-fill" style="width:65%;background:var(--y)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 5: PRESCRIPTION BUILDER -->
+<!-- ================================================================ -->
+<h2>Screen 5: Prescription Builder (Doctor)</h2>
+<p class="f">Mockup: Drug search, 7-column Rx table, interaction alerts, Rx templates, billing summary</p>
+<p class="f">Implementation: prescription-builder.tsx + 5 sub-components</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Drug search with autocomplete</li>
+  <li>Dosage picker with form, route, frequency, duration, quantity fields</li>
+  <li>Drug schedule badges (Schedule H, H1, X warnings)</li>
+  <li>Medication list with add/remove</li>
+  <li>Drug interaction checking (triggers when 2+ medications)</li>
+  <li>Interaction warning display</li>
+  <li>Rx template picker — apply pre-built prescription combos</li>
+  <li>Medication count badge in header</li>
+  <li>Save prescription with loading state</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>7-column Rx table view</td>
+  <td>Tabular display: Drug | Dose | Route | Frequency | Duration | Qty | Instructions</td>
+  <td>MedicationList component exists but layout is card-based, not tabular. Less scannable for doctors.</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+<tr>
+  <td>Billing summary</td>
+  <td>Running total of medication costs in INR at bottom</td>
+  <td>Not implemented. No cost information displayed.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Print/PDF prescription</td>
+  <td>Print button generating formatted Rx PDF with hospital letterhead</td>
+  <td>Not implemented. No print functionality.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Generic substitution toggle</td>
+  <td>Per-medication toggle for "Allow generic substitution"</td>
+  <td>Field exists in data model (<code>substitutionAllowed: true</code>) but no UI toggle exposed.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+</table>
+
+<div class="vd vy">Verdict: Prescription builder is well-architected with drug search, interaction checking, and Rx templates. The core workflow is solid. Missing print/PDF and billing summary are important for production use but not blocking the clinical flow.</div>
+
+<p class="pct">Implementation completeness: ~70%</p>
+<div class="bar"><div class="bar-fill" style="width:70%;background:var(--y)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 6: SCHEDULING -->
+<!-- ================================================================ -->
+<h2>Screen 6: Scheduling (Front Desk / Admin)</h2>
+<p class="f">Mockup: Multi-doctor day view, time slots, shift config, utilization stats, quick-book</p>
+<p class="f">Implementation: scheduling-calendar.tsx + scheduling-calendar-parts.tsx</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Weekly calendar view (Mon–Sun) for a single provider</li>
+  <li>Color-coded slots: green (available), yellow (partially booked), red (fully booked)</li>
+  <li>Prev/next week navigation + "Today" button</li>
+  <li>Slot click handler (onSlotSelect callback)</li>
+  <li>Status legend</li>
+  <li>SWR data fetching with useAvailableSlots hook</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Multi-doctor view</td>
+  <td>Side-by-side columns showing multiple doctors' schedules simultaneously</td>
+  <td>Single-provider calendar only. Must switch providers manually.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Day view with time slots</td>
+  <td>Hourly time grid (8AM–8PM) showing individual appointment slots</td>
+  <td>Weekly view only. No day-level time grid.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Quick-book from calendar</td>
+  <td>Click empty slot → inline booking form with patient search</td>
+  <td>onSlotSelect callback exists but no booking dialog implemented.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Shift configuration</td>
+  <td>Admin panel to set doctor shifts, break times, slot durations</td>
+  <td>Not implemented. Slots come from backend but no shift management UI.</td>
+  <td><span class="t tf">MISSING</span></td>
+</tr>
+<tr>
+  <td>Utilization stats</td>
+  <td>Per-doctor utilization percentage, slots filled vs available</td>
+  <td>Not implemented.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+<tr>
+  <td>Dedicated scheduling page</td>
+  <td>Standalone /dashboard/opd/scheduling route</td>
+  <td>No dedicated page. Calendar component exists but lives under /dashboard/opd/appointments.</td>
+  <td><span class="t tw">MINOR UX</span></td>
+</tr>
+</table>
+
+<div class="vd vo">Verdict: The weekly calendar is a good foundation but insufficient for real scheduling workflows. Front desk needs a day view with time slots and multi-doctor comparison. The missing quick-book dialog means staff can't actually schedule from the calendar — it's view-only.</div>
+
+<p class="pct">Implementation completeness: ~35%</p>
+<div class="bar"><div class="bar-fill" style="width:35%;background:var(--r)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 7: FOLLOW-UPS -->
+<!-- ================================================================ -->
+<h2>Screen 7: Follow-Ups (Front Desk + Doctor)</h2>
+<p class="f">Mockup: Overdue/Today/Upcoming tabs, reminder status, check-in/remind/reschedule actions</p>
+<p class="f">Implementation: followup-list.tsx, followup.repository.ts, followup.service.ts</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Paginated follow-up list with status badges (Scheduled, Completed, No Show, Cancelled)</li>
+  <li>Status filter bar (All, Scheduled, Completed, No Show, Cancelled)</li>
+  <li>Follow-up rows showing patient name, provider, date (DD/MM/YYYY India format), reason</li>
+  <li>Pagination controls with page info</li>
+  <li>Backend: Repository with createFollowUpAppointment, findFollowUps, findMissedFollowUps, markReminders</li>
+  <li>SWR data fetching via useFollowUps hook</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Overdue/Today/Upcoming tabs</td>
+  <td>Three-tab layout grouping follow-ups by temporal urgency</td>
+  <td>Flat list with status filter only. No temporal grouping. Overdue follow-ups not highlighted.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Action buttons per row</td>
+  <td>Check-in, Send Reminder, Reschedule buttons on each follow-up row</td>
+  <td>No action buttons. List is read-only. Staff can't act on follow-ups.</td>
+  <td><span class="t tm">MAJOR UX</span></td>
+</tr>
+<tr>
+  <td>Reminder status indicator</td>
+  <td>Shows if SMS/WhatsApp reminder was sent, when, and delivery status</td>
+  <td>Not displayed. Backend has markReminders but no UI indicator.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+<tr>
+  <td>Overdue count badge</td>
+  <td>Red badge in sidebar showing count of overdue follow-ups</td>
+  <td>Not implemented. No urgency indicators in navigation.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+</table>
+
+<div class="vd vo">Verdict: The follow-up list displays data correctly but is entirely passive. Staff can see follow-ups but can't act on them — no check-in, no reminder sending, no rescheduling. The Overdue/Today/Upcoming grouping is essential for clinical workflow prioritization.</div>
+
+<p class="pct">Implementation completeness: ~40%</p>
+<div class="bar"><div class="bar-fill" style="width:40%;background:var(--o)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- SCREEN 8: ANALYTICS -->
+<!-- ================================================================ -->
+<h2>Screen 8: Analytics (Admin)</h2>
+<p class="f">Mockup: KPI cards, hourly patient flow chart, doctor utilization, wait time distribution, revenue in INR</p>
+<p class="f">Implementation: analytics-dashboard.tsx + volume-chart, wait-time-chart, analytics-panels</p>
+
+<div class="sec">
+<h3>What's Implemented ✅</h3>
+<ul>
+  <li>Date range picker (from/to) with 30-day default</li>
+  <li>Summary row: total patients, avg wait, avg consultation, revenue</li>
+  <li>Daily volume chart</li>
+  <li>Wait time statistics chart</li>
+  <li>Department distribution table</li>
+  <li>Provider utilization table</li>
+  <li>SWR data fetching via useOpdAnalytics hook</li>
+</ul>
+
+<h3>What's Missing vs Mockup ❌</h3>
+<table>
+<tr><th>Feature</th><th>Mockup</th><th>Implementation</th><th>Gap Type</th></tr>
+<tr>
+  <td>Hourly patient flow chart</td>
+  <td>Bar chart showing patient arrivals by hour (8AM–8PM) for capacity planning</td>
+  <td>Daily volume chart only. No hourly breakdown.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+<tr>
+  <td>Revenue breakdown in INR</td>
+  <td>Revenue by department, by doctor, by consultation type with INR formatting (₹1,00,000)</td>
+  <td>Summary revenue exists but no detailed breakdown. INR formatting not confirmed.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+<tr>
+  <td>Data accuracy (Bug #2 impact)</td>
+  <td>Accurate consultation times and completion counts</td>
+  <td>Because Appointment status never updates to IN_PROGRESS/COMPLETED (Bug #2), analytics based on appointment status will be inaccurate. Queue-based metrics may be OK.</td>
+  <td><span class="t td">DATA ISSUE</span></td>
+</tr>
+<tr>
+  <td>Export to CSV/PDF</td>
+  <td>Export button for reports</td>
+  <td>Not implemented.</td>
+  <td><span class="t tw">MINOR</span></td>
+</tr>
+</table>
+
+<div class="vd vy">Verdict: Analytics is the most complete screen relative to the mockup. The core metrics, charts, and tables are all present. The main concern is data accuracy — Bug #2 means appointment-based metrics will be wrong. Queue-token-based metrics (which the service uses) should be more reliable.</div>
+
+<p class="pct">Implementation completeness: ~70%</p>
+<div class="bar"><div class="bar-fill" style="width:70%;background:var(--y)"></div></div>
+</div>
+
+<!-- ================================================================ -->
+<!-- OVERALL SUMMARY -->
+<!-- ================================================================ -->
+<h2>📊 Overall Summary</h2>
+
+<div class="sec">
+<table>
+<tr><th>Screen</th><th>Completeness</th><th>Blocking Issues</th><th>Priority</th></tr>
+<tr><td>1. Queue Dashboard</td><td>55%</td><td>Bug #1 (Unknown Patient), Bug #2 (no status sync), no multi-doctor tabs</td><td><span class="t tc">P0</span></td></tr>
+<tr><td>2. Walk-In Registration</td><td>35%</td><td>Raw ID inputs (Bug #4), no patient/doctor search</td><td><span class="t tc">P0</span></td></tr>
+<tr><td>3. Vitals Station</td><td>50%</td><td>No dedicated page, no pending-vitals queue</td><td><span class="t tm">P1</span></td></tr>
+<tr><td>4. Consultation Workspace</td><td>65%</td><td>Bug #3 (empty page), no patient history sidebar, no vitals display</td><td><span class="t tc">P0</span></td></tr>
+<tr><td>5. Prescription Builder</td><td>70%</td><td>No print/PDF, no billing summary</td><td><span class="t tw">P2</span></td></tr>
+<tr><td>6. Scheduling</td><td>35%</td><td>No day view, no multi-doctor, no quick-book</td><td><span class="t tm">P1</span></td></tr>
+<tr><td>7. Follow-Ups</td><td>40%</td><td>Read-only list, no action buttons, no temporal grouping</td><td><span class="t tm">P1</span></td></tr>
+<tr><td>8. Analytics</td><td>70%</td><td>Data accuracy depends on Bug #2 fix</td><td><span class="t tw">P2</span></td></tr>
+</table>
+</div>
+
+<!-- ================================================================ -->
+<!-- RECOMMENDED FIX ORDER -->
+<!-- ================================================================ -->
+<h2>🔧 Recommended Fix Order</h2>
+
+<div class="sec">
+<h3>Phase 1 — Critical Bug Fixes (unblocks everything)</h3>
+<ul>
+  <li><strong>Fix Bug #2:</strong> Wrap <code>QueueRepository.updateStatus()</code> in a <code>$transaction</code> that also updates <code>Appointment.status</code>. Map queue statuses: called→CHECKED_IN, in_consultation→IN_PROGRESS, completed→COMPLETED.</li>
+  <li><strong>Fix Bug #1:</strong> In <code>buildQueueTokenData()</code> (appointment.repository.ts), resolve patient name and provider name from DB before creating the QueueToken — same pattern as <code>QueueService.registerWalkIn()</code>.</li>
+  <li><strong>Fix Bug #3:</strong> Change consultations API constant from <code>"IN_CONSULTATION"</code> to <code>"IN_PROGRESS"</code> to match the Prisma enum. Also add patient/provider name resolution to the query select.</li>
+</ul>
+
+<h3>Phase 2 — UX Fixes (makes screens usable)</h3>
+<ul>
+  <li><strong>Fix Bug #4:</strong> Replace raw ID inputs in walk-in form with searchable <code>PatientLookup</code> and <code>ProviderLookup</code> components. Reuse pattern from check-in-form.tsx.</li>
+  <li><strong>Multi-doctor tabs:</strong> Add horizontal tab bar to queue dashboard. Each tab = one doctor's queue. Front desk can switch instantly.</li>
+  <li><strong>Follow-up actions:</strong> Add Check-in, Remind, Reschedule buttons to follow-up rows. Add Overdue/Today/Upcoming tab grouping.</li>
+  <li><strong>Vitals page:</strong> Create /dashboard/opd/vitals route with pending-vitals queue sidebar.</li>
+</ul>
+
+<h3>Phase 3 — Feature Additions (production readiness)</h3>
+<ul>
+  <li>Patient history sidebar in consultation workspace</li>
+  <li>Day view + quick-book for scheduling calendar</li>
+  <li>Real-time threshold indicators in vitals form</li>
+  <li>Prescription print/PDF generation</li>
+  <li>Analytics export and hourly breakdown</li>
+</ul>
+</div>
+
+<!-- ================================================================ -->
+<!-- DATA FLOW DIAGRAM -->
+<!-- ================================================================ -->
+<h2>🔄 Data Flow Issues</h2>
+
+<div class="sec">
+<h3>Current (Broken) Flow</h3>
+<p style="font-size:.85rem;font-family:monospace;background:var(--s2);padding:1rem;border-radius:6px;line-height:1.8;overflow-x:auto">
+Check-in → Appointment(CHECKED_IN) + QueueToken(waiting, patientName=null) ❌<br>
+Call Next → QueueToken(called) ... Appointment stays CHECKED_IN ❌<br>
+Start Consult → QueueToken(in_consultation) ... Appointment stays CHECKED_IN ❌<br>
+Complete → QueueToken(completed) ... Appointment stays CHECKED_IN ❌<br>
+<br>
+Consultations API → SELECT WHERE Appointment.status = "IN_CONSULTATION" → 0 results ❌
+</p>
+
+<h3>Expected (Fixed) Flow</h3>
+<p style="font-size:.85rem;font-family:monospace;background:var(--s2);padding:1rem;border-radius:6px;line-height:1.8;overflow-x:auto">
+Check-in → Appointment(CHECKED_IN) + QueueToken(waiting, patientName="Raj Kumar") ✅<br>
+Call Next → $transaction { QueueToken(called), Appointment(CHECKED_IN) } ✅<br>
+Start Consult → $transaction { QueueToken(in_consultation), Appointment(IN_PROGRESS) } ✅<br>
+Complete → $transaction { QueueToken(completed), Appointment(COMPLETED) } ✅<br>
+<br>
+Consultations API → SELECT WHERE Appointment.status = "IN_PROGRESS" → active consultations ✅
+</p>
+</div>
+
+<p style="color:var(--m);font-size:.8rem;margin-top:3rem;text-align:center">Generated from codebase analysis — apps/hospital/ — February 2026</p>

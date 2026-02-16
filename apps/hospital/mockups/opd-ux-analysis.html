@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OPD Module — UX Analysis & Mockups</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwindcss.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' },
+            destructive: '#ef4444',
+            muted: { DEFAULT: '#f1f5f9', foreground: '#64748b' },
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; }
+    .tab-btn { padding: 10px 20px; border: none; background: transparent; cursor: pointer; font-size: 14px; font-weight: 500; color: #64748b; border-bottom: 2px solid transparent; transition: all 0.2s; }
+    .tab-btn.active { color: #2563eb; border-bottom-color: #2563eb; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .mockup-card { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 24px; margin-bottom: 24px; }
+    .bug-tag { display: inline-block; background: #fef2f2; color: #dc2626; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; }
+    .fix-tag { display: inline-block; background: #f0fdf4; color: #16a34a; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; }
+    .code-block { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; font-family: 'Fira Code', monospace; font-size: 13px; overflow-x: auto; white-space: pre; }
+    .arrow-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .arrow-flow .step { background: #eff6ff; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; }
+    .arrow-flow .arrow { color: #94a3b8; font-size: 18px; }
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 768px) { .comparison { grid-template-columns: 1fr; } }
+    .before-label { background: #fef2f2; color: #dc2626; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+    .after-label { background: #f0fdf4; color: #16a34a; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+    h2 { margin: 0 0 16px 0; font-size: 20px; font-weight: 700; color: #0f172a; }
+    h3 { margin: 0 0 12px 0; font-size: 16px; font-weight: 600; color: #1e293b; }
+    p.desc { color: #475569; font-size: 14px; line-height: 1.6; margin: 0 0 16px 0; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div style="background: white; border-bottom: 1px solid #e2e8f0; padding: 16px 32px; position: sticky; top: 0; z-index: 50;">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 700; color: #0f172a;">OPD Module — UX Bug Analysis & Proposed Fixes</h1>
+    <p style="margin: 4px 0 0; font-size: 13px; color: #64748b;">4 critical issues identified · Before/After mockups · Code root causes</p>
+  </div>
+
+  <!-- Tabs -->
+  <div style="background: white; border-bottom: 1px solid #e2e8f0; padding: 0 32px; display: flex; gap: 4px; position: sticky; top: 65px; z-index: 40;">
+    <button class="tab-btn active" onclick="showTab('issue1')">Issue 1: Unknown Patient</button>
+    <button class="tab-btn" onclick="showTab('issue2')">Issue 2: Queue ↛ Appointment</button>
+    <button class="tab-btn" onclick="showTab('issue3')">Issue 3: Consultations Broken</button>
+    <button class="tab-btn" onclick="showTab('issue4')">Issue 4: Walk-in Raw IDs</button>
+    <button class="tab-btn" onclick="showTab('summary')">Fix Summary</button>
+  </div>
+
+  <div style="max-width: 1100px; margin: 0 auto; padding: 32px;">
+
+    <!-- ================================================================== -->
+    <!-- ISSUE 1: Unknown Patient on Queue Token Cards                      -->
+    <!-- ================================================================== -->
+    <div id="issue1" class="tab-content active">
+      <div class="mockup-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <h2 style="margin: 0;">Issue 1: "Unknown Patient" on Queue Token Cards</h2>
+          <span class="bug-tag">BUG</span>
+        </div>
+        <p class="desc">
+          When a patient checks in via the appointment check-in flow, the queue token card shows "Unknown Patient" 
+          instead of the patient's name. Walk-in registrations work correctly because <code>QueueService.registerWalkIn()</code> 
+          resolves the patient name. The check-in flow's <code>buildQueueTokenData()</code> does not.
+        </p>
+
+        <h3>Root Cause</h3>
+        <div class="code-block">// appointment.repository.ts → buildQueueTokenData() (line 366)
+// ❌ Missing: patientName and providerName are NOT set
+function buildQueueTokenData(...) {
+  return {
+    tenantId,
+    tokenNumber,
+    patientId: data.patientId,      // ← only the ID
+    providerId: data.providerId,    // ← only the ID
+    // patientName: ???  ← MISSING
+    // providerName: ??? ← MISSING
+    queueDate,
+    status: "waiting",
+    priority: data.priority,
+    ...
+  };
+}</div>
+
+        <h3 style="margin-top: 24px;">Before / After</h3>
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div>
+            <span class="before-label">CURRENT (BROKEN)</span>
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-family: monospace; font-weight: 700; font-size: 14px;">OPD-003</span>
+                  <span style="color: #64748b;">🕐</span>
+                </div>
+                <span style="background: #f1f5f9; color: #64748b; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">normal</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
+                <span style="color: #94a3b8;">👤</span>
+                <span style="color: #ef4444; font-weight: 500;">Unknown Patient</span>
+              </div>
+              <p style="font-size: 12px; color: #94a3b8; margin: 4px 0 0 22px;">Est. wait: 12 min</p>
+              <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+                <button style="width: 100%; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; background: white; font-size: 13px; cursor: pointer;">Call</button>
+              </div>
+            </div>
+          </div>
+          <!-- AFTER -->
+          <div>
+            <span class="after-label">PROPOSED FIX</span>
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <span style="font-family: monospace; font-weight: 700; font-size: 14px;">OPD-003</span>
+                  <span style="color: #64748b;">🕐</span>
+                </div>
+                <span style="background: #f1f5f9; color: #64748b; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">normal</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px; font-size: 14px;">
+                <span style="color: #94a3b8;">👤</span>
+                <span style="font-weight: 500; color: #0f172a;">Rajesh Kumar</span>
+              </div>
+              <p style="font-size: 12px; color: #64748b; margin: 4px 0 0 22px;">Dr. Priya Sharma</p>
+              <p style="font-size: 12px; color: #94a3b8; margin: 2px 0 0 22px;">Est. wait: 12 min</p>
+              <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+                <button style="width: 100%; padding: 6px; border: 1px solid #e2e8f0; border-radius: 6px; background: white; font-size: 13px; cursor: pointer;">Call</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 24px;">Fix Approach</h3>
+        <div class="code-block">// appointment.repository.ts → buildQueueTokenData()
+// ✅ Add patientName and providerName parameters and set them
+function buildQueueTokenData(
+  tenantId, data, queueDate, tokenNumber, displayToken,
+  tokenPrefix, sequence, now,
+  patientName,   // ← NEW
+  providerName,  // ← NEW
+) {
+  return {
+    ...existing fields,
+    patientName,    // ← SET IT
+    providerName,   // ← SET IT
+  };
+}
+
+// In createWithToken() — resolve names before calling buildQueueTokenData:
+// 1. Query patient: db.patient.findFirst({ where: { id, tenantId }, select: { firstName, lastName } })
+// 2. Query provider name (or use data.providerName if cached)
+// 3. Pass both to buildQueueTokenData()</div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- ISSUE 2: Queue Actions Don't Update Appointment Status             -->
+    <!-- ================================================================== -->
+    <div id="issue2" class="tab-content">
+      <div class="mockup-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <h2 style="margin: 0;">Issue 2: Queue Actions Don't Sync Appointment Status</h2>
+          <span class="bug-tag">BUG — CRITICAL</span>
+        </div>
+        <p class="desc">
+          When a doctor clicks "Call" → "Start Consult" → "Complete" on a queue token card, only the 
+          <code>QueueToken.status</code> is updated. The linked <code>Appointment.status</code> stays at 
+          <code>CHECKED_IN</code> forever. This breaks the Consultations page and makes appointment history inaccurate.
+        </p>
+
+        <h3>Current Flow (Broken)</h3>
+        <div class="arrow-flow" style="margin-bottom: 16px;">
+          <span class="step">Click "Start Consult"</span>
+          <span class="arrow">→</span>
+          <span class="step">PUT /api/v1/opd/queue/{tokenId}</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #fef2f2; border-color: #fecaca;">QueueToken → in_consultation ✓</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #fef2f2; border-color: #fecaca; color: #dc2626;">Appointment stays CHECKED_IN ✗</span>
+        </div>
+
+        <h3>Root Cause</h3>
+        <div class="code-block">// queue.repository.ts → QueueRepository.updateStatus()
+// ❌ Only updates QueueToken, never touches Appointment
+static async updateStatus(tenantId, tokenId, status, extras) {
+  const { db } = await getHospitalTenantContext(tenantId);
+  const data = { status, ...extras };
+
+  if (status === "called") data.calledAt = now;
+  if (status === "in_consultation") data.consultationStart = now;
+  if (status === "completed") data.completedAt = now;
+
+  // Only updates QueueToken — Appointment is NEVER updated
+  const updated = await db.queueToken.update({
+    where: { id: tokenId },
+    data,
+  });
+  return toQueueTokenResponse(updated);
+}</div>
+
+        <h3 style="margin-top: 24px;">Proposed Flow (Fixed)</h3>
+        <div class="arrow-flow" style="margin-bottom: 16px;">
+          <span class="step">Click "Start Consult"</span>
+          <span class="arrow">→</span>
+          <span class="step">PUT /api/v1/opd/queue/{tokenId}</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #f0fdf4; border-color: #bbf7d0;">QueueToken → in_consultation ✓</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #f0fdf4; border-color: #bbf7d0;">Appointment → IN_CONSULTATION ✓</span>
+        </div>
+
+        <h3>Status Mapping</h3>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px;">
+          <thead>
+            <tr style="background: #f8fafc;">
+              <th style="text-align: left; padding: 8px 12px; border-bottom: 2px solid #e2e8f0;">QueueToken Status</th>
+              <th style="text-align: left; padding: 8px 12px; border-bottom: 2px solid #e2e8f0;">→ Appointment Status</th>
+              <th style="text-align: left; padding: 8px 12px; border-bottom: 2px solid #e2e8f0;">Appointment Fields Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>called</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>CHECKED_IN</code> (no change)</td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;">—</td></tr>
+            <tr><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>in_consultation</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>IN_CONSULTATION</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>consultationStartTime = now</code></td></tr>
+            <tr><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>completed</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>COMPLETED</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>consultationEndTime = now</code>, <code>actualDuration</code></td></tr>
+            <tr><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>cancelled</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>CANCELLED</code></td><td style="padding: 8px 12px; border-bottom: 1px solid #f1f5f9;"><code>cancelledAt = now</code></td></tr>
+            <tr><td style="padding: 8px 12px;"><code>no_show</code></td><td style="padding: 8px 12px;"><code>NO_SHOW</code></td><td style="padding: 8px 12px;"><code>noShowMarkedAt = now</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Fix Approach</h3>
+        <div class="code-block">// queue.repository.ts → QueueRepository.updateStatus()
+// ✅ Use a transaction to update BOTH QueueToken AND Appointment
+static async updateStatus(tenantId, tokenId, status, extras) {
+  const { db } = await getHospitalTenantContext(tenantId);
+  const now = new Date();
+
+  return db.$transaction(async (tx) => {
+    // 1. Update QueueToken (existing logic)
+    const tokenData = { status, ...extras };
+    if (status === "called") tokenData.calledAt = now;
+    if (status === "in_consultation") tokenData.consultationStart = now;
+    if (status === "completed") { tokenData.completedAt = now; tokenData.consultationEnd = now; }
+
+    const updated = await tx.queueToken.update({
+      where: { id: tokenId },
+      data: tokenData,
+    });
+
+    // 2. NEW: Sync Appointment status via appointmentId
+    if (updated.appointmentId) {
+      const appointmentData = buildAppointmentSyncData(status, now, updated);
+      await tx.appointment.update({
+        where: { id: updated.appointmentId },
+        data: appointmentData,
+      });
+    }
+
+    return toQueueTokenResponse(updated);
+  });
+}</div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- ISSUE 3: Consultations Page Broken                                 -->
+    <!-- ================================================================== -->
+    <div id="issue3" class="tab-content">
+      <div class="mockup-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <h2 style="margin: 0;">Issue 3: Consultations Page "Failed to Load" / Empty</h2>
+          <span class="bug-tag">BUG — CONSEQUENCE OF #2</span>
+        </div>
+        <p class="desc">
+          The Consultations page queries <code>Appointment.status = "IN_CONSULTATION"</code>, but no appointment 
+          ever reaches that status because queue actions don't sync (Issue 2). Additionally, the page only shows 
+          raw IDs for patient and provider — no name resolution.
+        </p>
+
+        <h3>Root Cause Chain</h3>
+        <div class="arrow-flow" style="margin-bottom: 20px;">
+          <span class="step" style="background: #fef2f2; border-color: #fecaca;">Queue doesn't sync Appointment</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #fef2f2; border-color: #fecaca;">No appointments with IN_CONSULTATION</span>
+          <span class="arrow">→</span>
+          <span class="step" style="background: #fef2f2; border-color: #fecaca;">Consultations page always empty</span>
+        </div>
+
+        <h3>Before / After</h3>
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div>
+            <span class="before-label">CURRENT (BROKEN)</span>
+            <div style="background: #fafafa; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; text-align: center;">
+              <div style="color: #94a3b8; font-size: 40px; margin-bottom: 8px;">⚠️</div>
+              <p style="color: #ef4444; font-weight: 600; font-size: 14px; margin: 0;">Failed to load consultations</p>
+              <p style="color: #94a3b8; font-size: 13px; margin: 4px 0 0;">OR: "No active consultations" (always empty)</p>
+            </div>
+            <p style="font-size: 12px; color: #94a3b8; margin-top: 8px;">
+              Even when doctors are actively consulting patients, this page shows nothing because 
+              Appointment.status never changes to IN_CONSULTATION.
+            </p>
+          </div>
+          <!-- AFTER -->
+          <div>
+            <span class="after-label">AFTER FIX (Issue #2 resolved)</span>
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+              <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-weight: 600; font-size: 14px;">Active Consultations</span>
+                <span style="background: #dbeafe; color: #1d4ed8; font-size: 12px; padding: 2px 8px; border-radius: 9999px;">3 active</span>
+              </div>
+              <!-- Card 1 -->
+              <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p style="font-weight: 500; font-size: 14px; margin: 0;">Rajesh Kumar</p>
+                  <p style="font-size: 12px; color: #64748b; margin: 2px 0 0;">Dr. Priya Sharma · OPD · Room R-3</p>
+                </div>
+                <div style="text-align: right;">
+                  <span style="background: #f0fdf4; color: #16a34a; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">Vitals ✓</span>
+                  <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0;">Started 10:30 AM</p>
+                </div>
+              </div>
+              <!-- Card 2 -->
+              <div style="padding: 12px 16px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p style="font-weight: 500; font-size: 14px; margin: 0;">Anita Desai</p>
+                  <p style="font-size: 12px; color: #64748b; margin: 2px 0 0;">Dr. Vikram Patel · Cardiology · Room R-5</p>
+                </div>
+                <div style="text-align: right;">
+                  <span style="background: #fef3c7; color: #d97706; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">Vitals pending</span>
+                  <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0;">Started 10:45 AM</p>
+                </div>
+              </div>
+              <!-- Card 3 -->
+              <div style="padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <p style="font-weight: 500; font-size: 14px; margin: 0;">Mohammed Ali</p>
+                  <p style="font-size: 12px; color: #64748b; margin: 2px 0 0;">Dr. Priya Sharma · OPD · Room R-3</p>
+                </div>
+                <div style="text-align: right;">
+                  <span style="background: #f0fdf4; color: #16a34a; font-size: 11px; padding: 2px 8px; border-radius: 9999px;">Vitals ✓</span>
+                  <p style="font-size: 11px; color: #94a3b8; margin: 4px 0 0;">Started 11:00 AM</p>
+                </div>
+              </div>
+            </div>
+            <p style="font-size: 12px; color: #64748b; margin-top: 8px;">
+              Once Issue #2 is fixed, appointments will correctly reach IN_CONSULTATION status. 
+              The API should also resolve patient/provider names instead of returning raw IDs.
+            </p>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 24px;">Additional Fix: Name Resolution in API</h3>
+        <div class="code-block">// consultations/route.ts → fetchActiveConsultations()
+// ✅ Current: only returns patientId, providerId (raw IDs)
+// ✅ Fix: Join or resolve names for display
+
+const appointments = await db.appointment.findMany({
+  where: { tenantId, status: "IN_CONSULTATION" },
+  select: {
+    id: true,
+    patientId: true,
+    providerId: true,
+    providerName: true,        // ← Already cached on Appointment
+    departmentId: true,
+    appointmentDate: true,
+    startTime: true,
+    consultationStartTime: true, // ← Add this
+    status: true,
+    consultationType: true,
+    vitalsRecorded: true,
+    // Need to resolve patientName separately since
+    // Appointment has no Patient relation in schema
+  },
+});
+
+// Then resolve patient names via a batch query</div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- ISSUE 4: Walk-in Form Asks for Raw IDs                             -->
+    <!-- ================================================================== -->
+    <div id="issue4" class="tab-content">
+      <div class="mockup-card">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <h2 style="margin: 0;">Issue 4: Walk-in Form Requires Raw Patient/Provider IDs</h2>
+          <span class="bug-tag">UX — POOR</span>
+        </div>
+        <p class="desc">
+          The walk-in registration form has plain text inputs asking users to type raw database IDs like 
+          <code>clx7abc123...</code> for both patient and provider. No search, no autocomplete, no validation. 
+          Meanwhile, the check-in form already has a working <code>PatientLookup</code> component with phone-based search.
+        </p>
+
+        <h3>Before / After</h3>
+        <div class="comparison">
+          <!-- BEFORE -->
+          <div>
+            <span class="before-label">CURRENT (UNUSABLE)</span>
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                <span style="font-size: 18px;">👤</span>
+                <span style="font-weight: 600; font-size: 16px;">Walk-In Registration</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div>
+                  <label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 4px;">Patient ID *</label>
+                  <input type="text" placeholder="Enter patient ID" style="width: 100%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #fef2f2;" disabled>
+                  <p style="font-size: 11px; color: #ef4444; margin: 4px 0 0;">⚠ User must know the CUID like "clx7abc123def456"</p>
+                </div>
+                <div>
+                  <label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 4px;">Provider ID *</label>
+                  <input type="text" placeholder="Enter provider/doctor ID" style="width: 100%; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #fef2f2;" disabled>
+                  <p style="font-size: 11px; color: #ef4444; margin: 4px 0 0;">⚠ User must know the CUID like "clx9xyz789ghi012"</p>
+                </div>
+              </div>
+              <p style="font-size: 12px; color: #94a3b8; text-align: center; margin: 16px 0 0; font-style: italic;">
+                No receptionist knows database IDs. This form is effectively unusable.
+              </p>
+            </div>
+          </div>
+          <!-- AFTER -->
+          <div>
+            <span class="after-label">PROPOSED FIX</span>
+            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px;">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+                <span style="font-size: 18px;">👤</span>
+                <span style="font-weight: 600; font-size: 16px;">Walk-In Registration</span>
+              </div>
+
+              <!-- Patient Search -->
+              <div style="margin-bottom: 16px;">
+                <label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 4px;">Patient Lookup</label>
+                <div style="position: relative;">
+                  <span style="position: absolute; left: 10px; top: 9px; color: #94a3b8; font-size: 14px;">🔍</span>
+                  <input type="text" value="9876543" placeholder="Search by phone number or name..." style="width: 100%; padding: 8px 12px 8px 32px; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #eff6ff;">
+                </div>
+                <!-- Search Results -->
+                <div style="border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 4px; overflow: hidden;">
+                  <div style="padding: 8px 12px; display: flex; justify-content: space-between; background: #eff6ff; border-left: 2px solid #2563eb; font-size: 13px;">
+                    <span style="font-weight: 500;">Rajesh Kumar</span>
+                    <span style="color: #64748b; font-family: monospace; font-size: 12px;">9876543210</span>
+                  </div>
+                  <div style="padding: 8px 12px; display: flex; justify-content: space-between; font-size: 13px; border-top: 1px solid #f1f5f9;">
+                    <span>Rajesh Verma</span>
+                    <span style="color: #64748b; font-family: monospace; font-size: 12px;">9876543100</span>
+                  </div>
+                </div>
+                <span style="display: inline-block; margin-top: 6px; background: #f1f5f9; color: #64748b; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #e2e8f0;">✓ Patient selected</span>
+              </div>
+
+              <!-- Provider Search -->
+              <div style="margin-bottom: 16px;">
+                <label style="font-size: 13px; font-weight: 500; display: block; margin-bottom: 4px;">Doctor / Provider</label>
+                <div style="position: relative;">
+                  <span style="position: absolute; left: 10px; top: 9px; color: #94a3b8; font-size: 14px;">🔍</span>
+                  <input type="text" value="Dr. Priya" placeholder="Search by doctor name or specialty..." style="width: 100%; padding: 8px 12px 8px 32px; border: 1px solid #bfdbfe; border-radius: 6px; font-size: 13px; box-sizing: border-box; background: #eff6ff;">
+                </div>
+                <div style="border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 4px; overflow: hidden;">
+                  <div style="padding: 8px 12px; display: flex; justify-content: space-between; background: #eff6ff; border-left: 2px solid #2563eb; font-size: 13px;">
+                    <span style="font-weight: 500;">Dr. Priya Sharma</span>
+                    <span style="color: #64748b; font-size: 12px;">General Medicine</span>
+                  </div>
+                  <div style="padding: 8px 12px; display: flex; justify-content: space-between; font-size: 13px; border-top: 1px solid #f1f5f9;">
+                    <span>Dr. Priya Patel</span>
+                    <span style="color: #64748b; font-size: 12px;">Pediatrics</span>
+                  </div>
+                </div>
+                <span style="display: inline-block; margin-top: 6px; background: #f1f5f9; color: #64748b; font-size: 11px; padding: 2px 8px; border-radius: 4px; border: 1px solid #e2e8f0;">✓ Provider selected</span>
+              </div>
+
+              <p style="font-size: 12px; color: #16a34a; text-align: center; margin: 0; font-style: italic;">
+                Reuses the same PatientLookup pattern from check-in form. Add a similar ProviderLookup.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top: 24px;">Fix Approach</h3>
+        <div class="code-block">// walkin-form-fields.tsx → PatientProviderSection
+// ✅ Replace plain &lt;Input&gt; fields with search components
+
+// 1. Reuse existing PatientLookup from check-in-form.tsx
+//    (or extract to shared component in components/shared/)
+//    Uses usePatientSearch hook → GET /api/v1/patients/search?phone=...
+
+// 2. Create new ProviderLookup component
+//    Uses new useProviderSearch hook → GET /api/v1/providers/search?name=...
+//    Shows: doctor name + specialty/department
+//    Returns: providerId
+
+// 3. Walk-in form stores selected IDs in hidden form state
+//    via setValue("patientId", selectedPatient.id)
+//    via setValue("providerId", selectedProvider.id)</div>
+
+        <h3 style="margin-top: 24px;">Existing Pattern to Reuse</h3>
+        <div class="code-block">// check-in-form.tsx already has this working:
+function PatientLookup({ phoneQuery, onPhoneChange, patients, selectedId, onSelect }) {
+  return (
+    &lt;div className="space-y-3"&gt;
+      &lt;Label&gt;Patient Lookup&lt;/Label&gt;
+      &lt;Input placeholder="Search by phone number or name..." /&gt;
+      {patients.map(p =&gt; (
+        &lt;button onClick={() =&gt; onSelect(p.id)}&gt;
+          {p.firstName} {p.lastName} — {p.phone}
+        &lt;/button&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+// This exact pattern should be extracted and reused for walk-ins</div>
+      </div>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- FIX SUMMARY                                                        -->
+    <!-- ================================================================== -->
+    <div id="summary" class="tab-content">
+      <div class="mockup-card">
+        <h2>Fix Summary — Prioritized</h2>
+        <p class="desc">All 4 issues are interconnected. Issue #2 is the root cause that cascades into Issue #3. Here's the recommended fix order:</p>
+
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <thead>
+            <tr style="background: #f8fafc;">
+              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0; width: 40px;">#</th>
+              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0;">Issue</th>
+              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0;">Files to Change</th>
+              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0;">Impact</th>
+              <th style="text-align: left; padding: 10px 12px; border-bottom: 2px solid #e2e8f0;">Effort</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #dc2626;">1</td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">
+                <strong>Queue → Appointment sync</strong><br>
+                <span style="font-size: 12px; color: #64748b;">Token status changes must update Appointment status</span>
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; font-family: monospace;">
+                queue.repository.ts<br>
+                queue.service.ts
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;"><span class="bug-tag">CRITICAL</span></td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">Medium</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #d97706;">2</td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">
+                <strong>Patient name on token cards</strong><br>
+                <span style="font-size: 12px; color: #64748b;">Resolve patientName/providerName during check-in token creation</span>
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; font-family: monospace;">
+                appointment.repository.ts<br>
+                (buildQueueTokenData + createWithToken)
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;"><span class="bug-tag">HIGH</span></td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">Small</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-weight: 700; color: #d97706;">3</td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">
+                <strong>Consultations page name resolution</strong><br>
+                <span style="font-size: 12px; color: #64748b;">Resolve patient names in API response (auto-fixed by #1, but API needs name enrichment)</span>
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9; font-size: 12px; font-family: monospace;">
+                opd/consultations/route.ts<br>
+                consultations-page-content.tsx
+              </td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;"><span style="display: inline-block; background: #fef3c7; color: #d97706; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px;">MEDIUM</span></td>
+              <td style="padding: 10px 12px; border-bottom: 1px solid #f1f5f9;">Small</td>
+            </tr>
+            <tr>
+              <td style="padding: 10px 12px; font-weight: 700; color: #2563eb;">4</td>
+              <td style="padding: 10px 12px;">
+                <strong>Walk-in form searchable lookups</strong><br>
+                <span style="font-size: 12px; color: #64748b;">Replace raw ID inputs with PatientLookup + ProviderLookup</span>
+              </td>
+              <td style="padding: 10px 12px; font-size: 12px; font-family: monospace;">
+                walkin-form-fields.tsx<br>
+                + new: provider-lookup.tsx<br>
+                + new: use-provider-search.ts<br>
+                + new: provider search API
+              </td>
+              <td style="padding: 10px 12px;"><span style="display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px;">UX</span></td>
+              <td style="padding: 10px 12px;">Medium-Large</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top: 24px;">Dependency Graph</h3>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; text-align: center;">
+          <div class="arrow-flow" style="justify-content: center;">
+            <span class="step" style="background: #fef2f2; border-color: #fecaca; font-weight: 600;">Fix #1: Queue→Appointment sync</span>
+            <span class="arrow">→</span>
+            <span class="step" style="background: #f0fdf4; border-color: #bbf7d0;">Fix #3: Consultations page works</span>
+          </div>
+          <p style="font-size: 12px; color: #64748b; margin: 12px 0 4px;">Fix #2 and Fix #4 are independent — can be done in parallel</p>
+          <div class="arrow-flow" style="justify-content: center; margin-top: 8px;">
+            <span class="step">Fix #2: Patient names on tokens</span>
+            <span style="color: #94a3b8; margin: 0 8px;">||</span>
+            <span class="step">Fix #4: Walk-in search UX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- TAB SWITCHING SCRIPT                                               -->
+  <!-- ================================================================== -->
+  <script>
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

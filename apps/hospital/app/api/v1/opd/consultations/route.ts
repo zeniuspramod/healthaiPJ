@@ -32,8 +32,15 @@ import {
 /** Log prefix for active consultations API errors */
 const LOG_PREFIX = "OPD Consultations API";
 
-/** Appointment status indicating an active consultation */
-const IN_CONSULTATION_STATUS = "IN_CONSULTATION";
+/**
+ * Appointment status indicating an active consultation
+ *
+ * CRITICAL: This constant MUST match the Prisma AppointmentStatus enum value.
+ * The correct value is "IN_PROGRESS" (not "IN_CONSULTATION").
+ * This aligns with the queue token status "in_consultation" → Appointment status "IN_PROGRESS"
+ * mapping established in the Queue→Appointment sync fix (Bug #2).
+ */
+const IN_PROGRESS_STATUS = "IN_PROGRESS";
 
 // =============================================================================
 // GET — Active Consultations List
@@ -42,12 +49,13 @@ const IN_CONSULTATION_STATUS = "IN_CONSULTATION";
 /**
  * GET /api/v1/opd/consultations
  *
- * Returns appointments currently in consultation status for the tenant.
+ * Returns appointments currently in consultation status (IN_PROGRESS) for the tenant.
+ * Includes resolved patient and provider names for display without additional queries.
  * Supports optional filtering by providerId, departmentId, and date.
  *
  * @route GET /api/v1/opd/consultations
  * @access Requires authentication and appointment:read permission
- * @returns {Array} Active consultation appointments with patient/provider info
+ * @returns {Array} Active consultation appointments with patient/provider names
  *
  * @example
  * GET /api/v1/opd/consultations?providerId=doc1&date=2025-01-15
@@ -134,11 +142,15 @@ function parseQueryFilters(request: NextRequest): ConsultationFilters {
 }
 
 /**
- * Fetches appointments with IN_CONSULTATION status from the database
+ * Fetches appointments with IN_PROGRESS status from the database
+ *
+ * CRITICAL: Uses IN_PROGRESS_STATUS constant which aligns with the Prisma
+ * AppointmentStatus enum. This query now includes patient and provider names
+ * resolved via joins to avoid "Unknown Patient" display issues.
  *
  * @param tenantId - Tenant identifier for isolation
  * @param filters - Optional filters for providerId, departmentId, date
- * @returns Array of active consultation appointment records
+ * @returns Array of active consultation appointment records with resolved names
  */
 async function fetchActiveConsultations(
   tenantId: string,
@@ -148,7 +160,7 @@ async function fetchActiveConsultations(
 
   const where: Record<string, unknown> = {
     tenantId,
-    status: IN_CONSULTATION_STATUS,
+    status: IN_PROGRESS_STATUS,
   };
 
   if (filters.providerId) where.providerId = filters.providerId;
@@ -174,5 +186,32 @@ async function fetchActiveConsultations(
     orderBy: { startTime: "asc" },
   });
 
-  return appointments;
+  // Resolve patient and provider names for each appointment
+  const enriched = await Promise.all(
+    appointments.map(async (appt) => {
+      const patient = await db.patient.findFirst({
+        where: { id: appt.patientId, tenantId },
+        select: { firstName: true, lastName: true },
+      });
+
+      const provider = appt.providerId
+        ? await db.staffMember.findFirst({
+            where: { id: appt.providerId, tenantId },
+            select: { firstName: true, lastName: true },
+          })
+        : null;
+
+      return {
+        ...appt,
+        patientName: patient
+          ? [patient.firstName, patient.lastName].filter(Boolean).join(" ")
+          : null,
+        providerName: provider
+          ? [provider.firstName, provider.lastName].filter(Boolean).join(" ")
+          : null,
+      };
+    }),
+  );
+
+  return enriched;
 }

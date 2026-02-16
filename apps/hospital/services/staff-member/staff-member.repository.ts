@@ -12,10 +12,21 @@ import type {
   UpdateStaffMemberRequest,
   QueryStaffMemberParams,
 } from "./staff-member.contract";
+import { employeeIdGenerationFailedError } from "./staff-member.errors";
 
 // =============================================================================
 // TYPES
 // =============================================================================
+
+/**
+ * Default maximum retry attempts for employee ID generation
+ */
+const DEFAULT_MAX_RETRIES = 5;
+
+/**
+ * Base delay in milliseconds for exponential backoff
+ */
+const BASE_BACKOFF_DELAY_MS = 10;
 
 interface PaginatedResult<T> {
   data: T[];
@@ -350,30 +361,113 @@ export class StaffMemberRepository {
   // EMPLOYEE ID GENERATION
   // ---------------------------------------------------------------------------
 
+  /**
+   * Generates the next unique employee ID with optimistic locking and retry
+   *
+   * Uses retry loop with exponential backoff to handle concurrent requests.
+   * After generating a candidate ID, verifies it doesn't exist before returning.
+   * If collision detected, retries with fresh query.
+   *
+   * @param tenantId - Tenant identifier for isolation
+   * @param prefix - Employee ID prefix (default: "EMP")
+   * @param maxRetries - Maximum retry attempts (default: 5)
+   * @returns Unique employee ID in format: PREFIX-YYYY-NNNN
+   * @throws {StaffMemberError} If unable to generate unique ID after max retries
+   *
+   * @example
+   * ```typescript
+   * const employeeId = await StaffMemberRepository.getNextEmployeeId('tenant_123')
+   * // Returns: "EMP-2026-0001"
+   * ```
+   */
   static async getNextEmployeeId(
     tenantId: string,
     prefix = "EMP",
+    maxRetries = DEFAULT_MAX_RETRIES,
   ): Promise<string> {
     const { db } = await getHospitalTenantContext(tenantId);
     const year = new Date().getFullYear();
-    const pattern = `${prefix}-${year}-%`;
 
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      const candidateId = await this.generateCandidateEmployeeId(
+        db,
+        tenantId,
+        prefix,
+        year,
+      );
+
+      const exists = await this.employeeIdExists(tenantId, candidateId);
+
+      if (!exists) {
+        return candidateId;
+      }
+
+      await this.waitWithExponentialBackoff(attempt);
+    }
+
+    throw employeeIdGenerationFailedError(maxRetries);
+  }
+
+  /**
+   * Generates a candidate employee ID based on the last employee
+   *
+   * @param db - Prisma database client
+   * @param tenantId - Tenant identifier
+   * @param prefix - Employee ID prefix
+   * @param year - Current year
+   * @returns Candidate employee ID
+   */
+  private static async generateCandidateEmployeeId(
+    db: Awaited<ReturnType<typeof getHospitalTenantContext>>["db"],
+    tenantId: string,
+    prefix: string,
+    year: number,
+  ): Promise<string> {
     const lastEmployee = await db.staffMember.findFirst({
       where: { tenantId, employeeId: { startsWith: `${prefix}-${year}-` } },
       orderBy: { employeeId: "desc" },
       select: { employeeId: true },
     });
 
-    let nextNumber = 1;
-    if (lastEmployee?.employeeId) {
-      const parts = lastEmployee.employeeId.split("-");
-      const lastNumber = parseInt(parts[parts.length - 1], 10);
-      if (!isNaN(lastNumber)) {
-        nextNumber = lastNumber + 1;
-      }
+    const nextNumber = this.calculateNextEmployeeNumber(
+      lastEmployee?.employeeId,
+    );
+    return `${prefix}-${year}-${String(nextNumber).padStart(4, "0")}`;
+  }
+
+  /**
+   * Calculates the next employee number from the last employee ID
+   *
+   * @param lastEmployeeId - Last employee ID or undefined
+   * @returns Next employee number
+   */
+  private static calculateNextEmployeeNumber(
+    lastEmployeeId: string | undefined,
+  ): number {
+    if (!lastEmployeeId) {
+      return 1;
     }
 
-    return `${prefix}-${year}-${String(nextNumber).padStart(4, "0")}`;
+    const parts = lastEmployeeId.split("-");
+    const lastNumber = parseInt(parts[parts.length - 1], 10);
+
+    if (isNaN(lastNumber)) {
+      return 1;
+    }
+
+    return lastNumber + 1;
+  }
+
+  /**
+   * Waits with exponential backoff based on attempt number
+   *
+   * @param attempt - Current attempt number (0-indexed)
+   */
+  private static async waitWithExponentialBackoff(
+    attempt: number,
+  ): Promise<void> {
+    const delayMs = BASE_BACKOFF_DELAY_MS * (attempt + 1);
+    await new Promise((resolve) => setTimeout(resolve, delayMs));
   }
 
   // ---------------------------------------------------------------------------

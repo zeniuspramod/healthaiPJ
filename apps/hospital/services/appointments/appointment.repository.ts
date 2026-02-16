@@ -48,13 +48,66 @@ type TransactionClient = Omit<
 
 /** Fields to include when querying appointments with their queue token */
 const QUEUE_TOKEN_INCLUDE = {
-  queueToken: {
-    select: {
-      tokenNumber: true,
-      displayToken: true,
-    },
-  },
-} as const;
+  queueToken: true,
+};
+
+// =============================================================================
+// HELPER FUNCTIONS
+// =============================================================================
+
+/**
+ * Resolves patient display name from the Patient table within a transaction
+ *
+ * Queries the Patient table to get firstName and lastName, then combines them
+ * into a single display name. Returns null if patient not found.
+ *
+ * @param tx - Prisma transaction client
+ * @param tenantId - Tenant identifier for isolation
+ * @param patientId - Patient ID to resolve name for
+ * @returns Patient display name (firstName + lastName) or null if not found
+ */
+async function resolvePatientNameInTx(
+  tx: TransactionClient,
+  tenantId: string,
+  patientId: string,
+): Promise<string | null> {
+  const patient = await tx.patient.findFirst({
+    where: { id: patientId, tenantId },
+    select: { firstName: true, lastName: true },
+  });
+
+  if (!patient) return null;
+
+  return [patient.firstName, patient.lastName].filter(Boolean).join(" ");
+}
+
+/**
+ * Resolves provider display name from the StaffMember table within a transaction
+ *
+ * Queries the StaffMember table to get firstName and lastName, then combines them
+ * into a single display name. Returns null if provider not found or providerId is null.
+ *
+ * @param tx - Prisma transaction client
+ * @param tenantId - Tenant identifier for isolation
+ * @param providerId - Provider ID to resolve name for (nullable)
+ * @returns Provider display name (firstName + lastName) or null if not found
+ */
+async function resolveProviderNameInTx(
+  tx: TransactionClient,
+  tenantId: string,
+  providerId: string | null,
+): Promise<string | null> {
+  if (!providerId) return null;
+
+  const provider = await tx.staffMember.findFirst({
+    where: { id: providerId, tenantId },
+    select: { firstName: true, lastName: true },
+  });
+
+  if (!provider) return null;
+
+  return [provider.firstName, provider.lastName].filter(Boolean).join(" ");
+}
 
 /** Default appointment duration in milliseconds (30 minutes) */
 const DEFAULT_DURATION_MS = 30 * 60 * 1000;
@@ -109,6 +162,18 @@ export class AppointmentRepository {
       const tokenPrefix = getTokenPrefix(queueType);
 
       const result = await db.$transaction(async (tx) => {
+        // Resolve patient and provider names BEFORE creating the token
+        const patientName = await resolvePatientNameInTx(
+          tx,
+          tenantId,
+          data.patientId,
+        );
+        const providerName = await resolveProviderNameInTx(
+          tx,
+          tenantId,
+          data.providerId ?? null,
+        );
+
         const nextSequence = await AppointmentRepository.getNextSequenceInTx(
           tx,
           tenantId,
@@ -129,6 +194,8 @@ export class AppointmentRepository {
             tokenPrefix,
             nextSequence,
             now,
+            patientName,
+            providerName,
           ) as Parameters<typeof tx.queueToken.create>[0]["data"],
         });
 
@@ -351,7 +418,11 @@ export class AppointmentRepository {
 // =============================================================================
 
 /**
- * Builds the QueueToken creation data object
+ * Builds the QueueToken creation data object with resolved patient and provider names
+ *
+ * CRITICAL: This function now includes patientName and providerName fields that are
+ * resolved from the Patient and StaffMember tables. These names are cached in the
+ * QueueToken for quick display without requiring joins on every queue query.
  *
  * @param tenantId - Tenant identifier
  * @param data - Appointment creation data
@@ -361,6 +432,8 @@ export class AppointmentRepository {
  * @param tokenPrefix - Token prefix
  * @param sequence - Token sequence number
  * @param now - Current timestamp
+ * @param patientName - Resolved patient display name (firstName + lastName)
+ * @param providerName - Resolved provider display name (firstName + lastName)
  * @returns QueueToken creation data for Prisma
  */
 function buildQueueTokenData(
@@ -372,6 +445,8 @@ function buildQueueTokenData(
   tokenPrefix: string,
   sequence: number,
   now: Date,
+  patientName: string | null,
+  providerName: string | null,
 ): Record<string, unknown> {
   return {
     tenantId,
@@ -380,7 +455,9 @@ function buildQueueTokenData(
     tokenSequence: sequence,
     displayToken,
     patientId: data.patientId,
+    patientName,
     providerId: data.providerId ?? null,
+    providerName,
     departmentId: data.departmentId ?? null,
     queueDate,
     issueTime: now,

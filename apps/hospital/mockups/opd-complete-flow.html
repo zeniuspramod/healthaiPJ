@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthAI — OPD Complete Flow (Clinical Dark)</title>
+  <style>
+    /* ================================================================
+       CLINICAL DARK THEME — Primary Blue #3B82F6
+       Based on hospital.md theme spec: Clinical Dark for night shifts
+       ================================================================ */
+    :root {
+      --bg-base: #0f1117;
+      --bg-surface: #181b23;
+      --bg-card: #1e2230;
+      --bg-card-hover: #252a3a;
+      --bg-input: #141720;
+      --border: #2a2f3e;
+      --border-focus: #3b82f6;
+      --text-primary: #e8eaf0;
+      --text-secondary: #8b92a5;
+      --text-muted: #5c6378;
+      --primary: #3b82f6;
+      --primary-dim: #2563eb;
+      --primary-bg: rgba(59,130,246,0.12);
+      --primary-bg-strong: rgba(59,130,246,0.22);
+      --success: #22c55e;
+      --success-bg: rgba(34,197,94,0.12);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245,158,11,0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239,68,68,0.12);
+      --purple: #a855f7;
+      --purple-bg: rgba(168,85,247,0.12);
+      --cyan: #06b6d4;
+      --cyan-bg: rgba(6,182,212,0.12);
+      --orange: #f97316;
+      --orange-bg: rgba(249,115,22,0.12);
+      --radius: 8px;
+      --radius-lg: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-lg: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-base); color: var(--text-primary); font-size: 14px; line-height: 1.5; }
+    
+    /* Layout */
+    .app-shell { display: flex; height: 100vh; overflow: hidden; }
+    .sidebar { width: 220px; background: var(--bg-surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+    .main-area { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+    .top-bar { height: 52px; background: var(--bg-surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 16px; flex-shrink: 0; }
+    .content { flex: 1; overflow-y: auto; padding: 20px; }
+
+    /* Sidebar */
+    .sidebar-logo { padding: 16px 16px 12px; border-bottom: 1px solid var(--border); }
+    .sidebar-logo h1 { font-size: 16px; font-weight: 700; color: var(--primary); }
+    .sidebar-logo span { font-size: 11px; color: var(--text-muted); }
+    .sidebar-nav { padding: 8px; flex: 1; overflow-y: auto; }
+    .nav-section { margin-bottom: 16px; }
+    .nav-section-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); padding: 4px 8px; margin-bottom: 2px; }
+    .nav-item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px; font-size: 13px; color: var(--text-secondary); cursor: pointer; transition: all 0.15s; text-decoration: none; }
+    .nav-item:hover { background: var(--bg-card); color: var(--text-primary); }
+    .nav-item.active { background: var(--primary-bg); color: var(--primary); font-weight: 500; }
+    .nav-item .icon { width: 16px; text-align: center; font-size: 14px; }
+    .nav-badge { margin-left: auto; background: var(--danger); color: white; font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 9999px; }
+    .sidebar-user { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+    .sidebar-user .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-bg); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--primary); }
+    .sidebar-user .info { font-size: 12px; }
+    .sidebar-user .info .name { font-weight: 500; color: var(--text-primary); }
+    .sidebar-user .info .role { color: var(--text-muted); font-size: 11px; }
+
+    /* Top Bar */
+    .top-bar .breadcrumb { font-size: 13px; color: var(--text-muted); }
+    .top-bar .breadcrumb span { color: var(--text-primary); font-weight: 500; }
+    .top-bar .search { flex: 1; max-width: 320px; }
+    .top-bar .search input { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px 6px 32px; color: var(--text-primary); font-size: 13px; outline: none; }
+    .top-bar .search input::placeholder { color: var(--text-muted); }
+    .top-bar .actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .top-bar .actions .notif { position: relative; width: 32px; height: 32px; border-radius: 6px; background: var(--bg-card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; }
+    .top-bar .actions .notif .dot { position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; background: var(--danger); border-radius: 50%; }
+
+    /* Cards */
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    .card-header { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .card-header h3 { font-size: 14px; font-weight: 600; }
+    .card-body { padding: 16px; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.15s; text-decoration: none; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-dim); }
+    .btn-outline { background: transparent; border-color: var(--border); color: var(--text-secondary); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-bg); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-card); color: var(--text-primary); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(239,68,68,0.2); }
+    .btn-success { background: var(--success-bg); color: var(--success); border-color: rgba(34,197,94,0.2); }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    .btn-xs { padding: 2px 8px; font-size: 11px; border-radius: 4px; }
+
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; }
+    .badge-emergency { background: var(--danger-bg); color: var(--danger); }
+    .badge-urgent { background: var(--warning-bg); color: var(--warning); }
+    .badge-normal { background: rgba(100,116,139,0.15); color: var(--text-secondary); }
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-primary { background: var(--primary-bg); color: var(--primary); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); }
+    .badge-cyan { background: var(--cyan-bg); color: var(--cyan); }
+    .badge-orange { background: var(--orange-bg); color: var(--orange); }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--border); padding: 0 16px; }
+    .tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; }
+    .tab:hover { color: var(--text-secondary); }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Stats */
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .stat-card .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+    .stat-card .value { font-size: 22px; font-weight: 700; }
+    .stat-card .sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .stat-card.alert .value { color: var(--danger); }
+
+    /* Queue Lanes */
+    .queue-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .queue-lane { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .queue-lane-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .queue-lane-header .lane-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .queue-lane-header .lane-count { font-size: 12px; font-family: monospace; color: var(--text-muted); }
+    .queue-lane-body { padding: 8px; max-height: 480px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .lane-waiting .queue-lane-header { border-top: 3px solid var(--warning); }
+    .lane-called .queue-lane-header { border-top: 3px solid var(--primary); }
+    .lane-consult .queue-lane-header { border-top: 3px solid var(--purple); }
+    .lane-done .queue-lane-header { border-top: 3px solid var(--success); }
+
+    /* Token Card */
+    .token-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; cursor: pointer; transition: all 0.15s; }
+    .token-card:hover { border-color: var(--primary); background: var(--bg-card-hover); }
+    .token-card .token-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+    .token-card .token-num { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; }
+    .token-card .patient-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .token-card .patient-meta { font-size: 11px; color: var(--text-muted); }
+    .token-card .token-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .token-card .wait-time { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+    .token-card.emergency { border-left: 3px solid var(--danger); }
+    .token-card.urgent { border-left: 3px solid var(--warning); }
+    .token-card.delayed { border-color: var(--danger); }
+    .token-card.delayed .wait-time { color: var(--danger); }
+
+    /* Doctor Queue Tabs */
+    .doctor-tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    .doctor-tab { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all 0.15s; }
+    .doctor-tab:hover { border-color: var(--primary); }
+    .doctor-tab.active { border-color: var(--primary); background: var(--primary-bg); }
+    .doctor-tab .doc-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--primary-bg); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--primary); }
+    .doctor-tab .doc-info { font-size: 12px; }
+    .doctor-tab .doc-info .doc-name { font-weight: 500; color: var(--text-primary); }
+    .doctor-tab .doc-info .doc-dept { font-size: 10px; color: var(--text-muted); }
+    .doctor-tab .doc-count { font-size: 11px; font-weight: 600; color: var(--primary); background: var(--primary-bg-strong); padding: 2px 7px; border-radius: 9999px; }
+
+    /* Screen Tabs */
+    .screen-tabs { display: flex; gap: 2px; background: var(--bg-surface); border-bottom: 1px solid var(--border); padding: 0 20px; position: sticky; top: 0; z-index: 10; }
+    .screen-tab { padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; background: none; border-top: none; border-left: none; border-right: none; }
+    .screen-tab:hover { color: var(--text-secondary); }
+    .screen-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .screen-content { display: none; }
+    .screen-content.active { display: block; }
+
+    /* Filter Bar */
+    .filter-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-bar select { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; color: var(--text-primary); font-size: 12px; outline: none; }
+    .filter-bar select option { background: var(--bg-surface); }
+
+    /* Vitals Form */
+    .vitals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .vital-field { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+    .vital-field label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+    .vital-field .vital-input { display: flex; align-items: center; gap: 8px; }
+    .vital-field input { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; color: var(--text-primary); font-size: 16px; font-weight: 600; width: 100%; outline: none; }
+    .vital-field input:focus { border-color: var(--primary); }
+    .vital-field .unit { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+    .vital-field.abnormal { border-color: var(--danger); }
+    .vital-field.abnormal input { color: var(--danger); }
+    .quick-picks { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+    .quick-pick { padding: 3px 8px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-size: 11px; color: var(--text-secondary); cursor: pointer; }
+    .quick-pick:hover { border-color: var(--primary); color: var(--primary); }
+    .quick-pick.selected { background: var(--primary-bg); border-color: var(--primary); color: var(--primary); }
+
+    /* Consultation Workspace */
+    .consult-layout { display: grid; grid-template-columns: 280px 1fr 300px; gap: 16px; height: calc(100vh - 160px); }
+    .consult-sidebar { overflow-y: auto; }
+    .consult-main { overflow-y: auto; }
+    .consult-right { overflow-y: auto; }
+    .soap-section { margin-bottom: 16px; }
+    .soap-section .soap-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .soap-section .soap-label .letter { width: 20px; height: 20px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+    .soap-s .letter { background: var(--primary-bg); color: var(--primary); }
+    .soap-o .letter { background: var(--success-bg); color: var(--success); }
+    .soap-a .letter { background: var(--warning-bg); color: var(--warning); }
+    .soap-p .letter { background: var(--purple-bg); color: var(--purple); }
+    .soap-section textarea { width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 10px; color: var(--text-primary); font-size: 13px; resize: vertical; min-height: 80px; outline: none; font-family: inherit; }
+    .soap-section textarea:focus { border-color: var(--primary); }
+
+    /* Prescription Builder */
+    .rx-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr 40px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .rx-row.header { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; border-bottom: 2px solid var(--border); }
+    .rx-row input, .rx-row select { background: var(--bg-input); border: 1px solid var(--border); border-radius: 4px; padding: 6px 8px; color: var(--text-primary); font-size: 12px; outline: none; width: 100%; }
+    .rx-row .remove-btn { width: 28px; height: 28px; border-radius: 4px; background: var(--danger-bg); color: var(--danger); border: none; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+
+    /* Chip Tags */
+    .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 9999px; font-size: 12px; color: var(--text-secondary); cursor: pointer; }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.selected { background: var(--primary-bg); border-color: var(--primary); color: var(--primary); }
+
+    /* Alert Banner */
+    .alert-banner { padding: 10px 16px; border-radius: var(--radius); display: flex; align-items: center; gap: 10px; margin-bottom: 16px; font-size: 13px; }
+    .alert-banner.danger { background: var(--danger-bg); border: 1px solid rgba(239,68,68,0.25); color: var(--danger); }
+    .alert-banner.warning { background: var(--warning-bg); border: 1px solid rgba(245,158,11,0.25); color: var(--warning); }
+    .alert-banner.info { background: var(--primary-bg); border: 1px solid rgba(59,130,246,0.25); color: var(--primary); }
+    .alert-banner.success { background: var(--success-bg); border: 1px solid rgba(34,197,94,0.25); color: var(--success); }
+
+    /* Walk-in Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .form-group input, .form-group select, .form-group textarea { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; color: var(--text-primary); font-size: 13px; outline: none; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+    .search-results { border: 1px solid var(--border); border-radius: 6px; margin-top: 4px; overflow: hidden; max-height: 160px; overflow-y: auto; }
+    .search-result { padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; cursor: pointer; border-bottom: 1px solid var(--border); }
+    .search-result:last-child { border-bottom: none; }
+    .search-result:hover { background: var(--bg-card-hover); }
+    .search-result.selected { background: var(--primary-bg); border-left: 2px solid var(--primary); }
+
+    /* Scheduling */
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .cal-header { font-size: 11px; font-weight: 600; color: var(--text-muted); text-align: center; padding: 8px; }
+    .cal-day { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 4px; padding: 8px; min-height: 80px; cursor: pointer; }
+    .cal-day:hover { border-color: var(--primary); }
+    .cal-day .day-num { font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+    .cal-day .slot-indicator { font-size: 10px; padding: 2px 6px; border-radius: 3px; }
+    .cal-day.today { border-color: var(--primary); }
+    .cal-day.today .day-num { color: var(--primary); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+    /* Utility */
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-sm { font-size: 13px; }
+    .text-xs { font-size: 11px; }
+    .text-muted { color: var(--text-muted); }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .w-full { width: 100%; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ============================================================
+         SIDEBAR — Module-based navigation (OPD context)
+         ============================================================ -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <h1>HealthAI</h1>
+        <span>City General Hospital</span>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <div class="nav-section-label">Modules</div>
+          <a class="nav-item" href="#"><span class="icon">📊</span> Dashboard</a>
+          <a class="nav-item" href="#"><span class="icon">👥</span> Patients</a>
+          <a class="nav-item active" href="#"><span class="icon">🏥</span> OPD</a>
+          <a class="nav-item" href="#"><span class="icon">🛏️</span> IPD</a>
+          <a class="nav-item" href="#"><span class="icon">🚨</span> Emergency</a>
+          <a class="nav-item" href="#"><span class="icon">💰</span> Billing</a>
+          <a class="nav-item" href="#"><span class="icon">📈</span> Reports</a>
+          <a class="nav-item" href="#"><span class="icon">⚙️</span> Settings</a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-section-label">OPD</div>
+          <a class="nav-item active" href="#" onclick="showScreen('queue')"><span class="icon">📋</span> Today's Queue <span class="nav-badge">47</span></a>
+          <a class="nav-item" href="#" onclick="showScreen('walkin')"><span class="icon">🚶</span> Walk-In</a>
+          <a class="nav-item" href="#" onclick="showScreen('vitals')"><span class="icon">❤️</span> Vitals Station</a>
+          <a class="nav-item" href="#" onclick="showScreen('consult')"><span class="icon">🩺</span> Consultations</a>
+          <a class="nav-item" href="#" onclick="showScreen('rx')"><span class="icon">💊</span> Prescriptions</a>
+          <a class="nav-item" href="#" onclick="showScreen('schedule')"><span class="icon">📅</span> Scheduling</a>
+          <a class="nav-item" href="#" onclick="showScreen('followup')"><span class="icon">🔄</span> Follow-ups</a>
+          <a class="nav-item" href="#" onclick="showScreen('analytics')"><span class="icon">📊</span> Analytics</a>
+        </div>
+      </nav>
+      <div class="sidebar-user">
+        <div class="avatar">RS</div>
+        <div class="info">
+          <div class="name">Rekha Sharma</div>
+          <div class="role">Front Desk · Reception</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN AREA
+         ============================================================ -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <div class="top-bar">
+        <div class="breadcrumb">OPD › <span>Today's Queue</span></div>
+        <div class="search">
+          <input type="text" placeholder="⌘K  Search patients, doctors, tokens...">
+        </div>
+        <div class="actions">
+          <div class="notif">🔔<div class="dot"></div></div>
+          <div class="notif">💬</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Sun, 08 Feb 2026 · 10:42 AM IST</div>
+        </div>
+      </div>
+
+      <!-- Screen Tabs (role-based views) -->
+      <div class="screen-tabs">
+        <button class="screen-tab active" onclick="showScreen('queue')">🏥 Queue Dashboard</button>
+        <button class="screen-tab" onclick="showScreen('walkin')">🚶 Walk-In Registration</button>
+        <button class="screen-tab" onclick="showScreen('vitals')">❤️ Vitals Station</button>
+        <button class="screen-tab" onclick="showScreen('consult')">🩺 Consultation</button>
+        <button class="screen-tab" onclick="showScreen('rx')">💊 Prescription</button>
+        <button class="screen-tab" onclick="showScreen('schedule')">📅 Scheduling</button>
+        <button class="screen-tab" onclick="showScreen('followup')">🔄 Follow-ups</button>
+        <button class="screen-tab" onclick="showScreen('analytics')">📊 Analytics</button>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 1: QUEUE DASHBOARD — Multi-doctor, multi-queue
+           Front desk view with doctor-specific queue tabs
+           ============================================================ -->
+      <div id="screen-queue" class="screen-content active">
+        <div class="content">
+          <!-- Stats Row -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="label">👥 Total Today</div>
+              <div class="value">47</div>
+              <div class="sub">+12 from yesterday</div>
+            </div>
+            <div class="stat-card alert">
+              <div class="label">⏳ Waiting</div>
+              <div class="value">18</div>
+              <div class="sub">3 emergency, 4 urgent</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">⏱️ Avg Wait</div>
+              <div class="value">22 min</div>
+              <div class="sub">Target: &lt;20 min</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">🔴 Longest Wait</div>
+              <div class="value">48 min</div>
+              <div class="sub">Token OPD-007 · Delayed</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">🩺 In Consult</div>
+              <div class="value">4</div>
+              <div class="sub">Across 4 doctors</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">✅ Completed</div>
+              <div class="value">25</div>
+              <div class="sub">53% of today's load</div>
+            </div>
+          </div>
+
+          <!-- Doctor Queue Tabs — Multiple doctors, each with their own queue -->
+          <div class="flex items-center justify-between mb-3">
+            <div class="doctor-tabs">
+              <div class="doctor-tab active">
+                <div class="doc-avatar">PS</div>
+                <div class="doc-info">
+                  <div class="doc-name">Dr. Priya Sharma</div>
+                  <div class="doc-dept">General Medicine · R-3</div>
+                </div>
+                <span class="doc-count">12</span>
+              </div>
+              <div class="doctor-tab">
+                <div class="doc-avatar" style="background: var(--success-bg); color: var(--success);">VP</div>
+                <div class="doc-info">
+                  <div class="doc-name">Dr. Vikram Patel</div>
+                  <div class="doc-dept">Cardiology · R-5</div>
+                </div>
+                <span class="doc-count">8</span>
+              </div>
+              <div class="doctor-tab">
+                <div class="doc-avatar" style="background: var(--purple-bg); color: var(--purple);">AM</div>
+                <div class="doc-info">
+                  <div class="doc-name">Dr. Anjali Mehta</div>
+                  <div class="doc-dept">Pediatrics · R-7</div>
+                </div>
+                <span class="doc-count">15</span>
+              </div>
+              <div class="doctor-tab">
+                <div class="doc-avatar" style="background: var(--orange-bg); color: var(--orange);">RK</div>
+                <div class="doc-info">
+                  <div class="doc-name">Dr. Rajesh Kumar</div>
+                  <div class="doc-dept">Orthopedics · R-9</div>
+                </div>
+                <span class="doc-count">6</span>
+              </div>
+              <div class="doctor-tab">
+                <div class="doc-avatar" style="background: var(--cyan-bg); color: var(--cyan);">NK</div>
+                <div class="doc-info">
+                  <div class="doc-name">Dr. Neha Kapoor</div>
+                  <div class="doc-dept">Gynecology · R-11</div>
+                </div>
+                <span class="doc-count">6</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <select>
+              <option>All Queue Types</option>
+              <option>OPD</option>
+              <option>Follow-up</option>
+              <option>Emergency</option>
+              <option>Teleconsult</option>
+            </select>
+            <select>
+              <option>All Departments</option>
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+              <option>Orthopedics</option>
+              <option>Gynecology</option>
+            </select>
+            <select>
+              <option>All Priorities</option>
+              <option>🔴 Emergency</option>
+              <option>🟡 Urgent</option>
+              <option>⚪ Normal</option>
+            </select>
+            <div style="flex:1;"></div>
+            <button class="btn btn-primary">📞 Call Next Patient</button>
+            <button class="btn btn-outline">🚶 Register Walk-In</button>
+          </div>
+
+          <!-- Queue Lanes — Dr. Priya Sharma's queue -->
+          <div class="queue-grid">
+            <!-- WAITING -->
+            <div class="queue-lane lane-waiting">
+              <div class="queue-lane-header">
+                <div class="lane-title"><span style="color: var(--warning);">⏳</span> Waiting</div>
+                <div class="lane-count">7</div>
+              </div>
+              <div class="queue-lane-body">
+                <div class="token-card emergency">
+                  <div class="token-top">
+                    <span class="token-num" style="color: var(--danger);">EMR-001</span>
+                    <span class="badge badge-emergency">🔴 Emergency</span>
+                  </div>
+                  <div class="patient-name">Suresh Reddy</div>
+                  <div class="patient-meta">M, 62 · Chest pain · Senior</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⏱ 3 min</span>
+                    <button class="btn btn-primary btn-xs">Call →</button>
+                  </div>
+                </div>
+                <div class="token-card urgent">
+                  <div class="token-top">
+                    <span class="token-num" style="color: var(--warning);">OPD-012</span>
+                    <span class="badge badge-urgent">🟡 Urgent</span>
+                  </div>
+                  <div class="patient-name">Meera Devi</div>
+                  <div class="patient-meta">F, 72 · Breathlessness · Senior</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⏱ 8 min</span>
+                    <button class="btn btn-outline btn-xs">Call →</button>
+                  </div>
+                </div>
+                <div class="token-card delayed">
+                  <div class="token-top">
+                    <span class="token-num">OPD-007</span>
+                    <span class="badge badge-normal">Normal</span>
+                  </div>
+                  <div class="patient-name">Amit Verma</div>
+                  <div class="patient-meta">M, 34 · Follow-up · Diabetes</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⚠️ 48 min · Delayed</span>
+                    <button class="btn btn-outline btn-xs">Call →</button>
+                  </div>
+                </div>
+                <div class="token-card">
+                  <div class="token-top">
+                    <span class="token-num">OPD-015</span>
+                    <span class="badge badge-normal">Normal</span>
+                  </div>
+                  <div class="patient-name">Priya Nair</div>
+                  <div class="patient-meta">F, 28 · Fever, cough · 3 days</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⏱ Est. 18 min</span>
+                    <button class="btn btn-outline btn-xs">Call →</button>
+                  </div>
+                </div>
+                <div class="token-card">
+                  <div class="token-top">
+                    <span class="token-num">FU-003</span>
+                    <span class="badge badge-cyan">Follow-up</span>
+                  </div>
+                  <div class="patient-name">Ravi Shankar</div>
+                  <div class="patient-meta">M, 45 · Post-surgery review</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⏱ Est. 25 min</span>
+                    <button class="btn btn-outline btn-xs">Call →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CALLED -->
+            <div class="queue-lane lane-called">
+              <div class="queue-lane-header">
+                <div class="lane-title"><span style="color: var(--primary);">📞</span> Called</div>
+                <div class="lane-count">2</div>
+              </div>
+              <div class="queue-lane-body">
+                <div class="token-card">
+                  <div class="token-top">
+                    <span class="token-num" style="color: var(--primary);">OPD-010</span>
+                    <span class="badge badge-primary">Called</span>
+                  </div>
+                  <div class="patient-name">Anita Desai</div>
+                  <div class="patient-meta">F, 55 · Hypertension review</div>
+                  <div class="patient-meta" style="color: var(--primary);">→ Room R-3 · Called 2 min ago</div>
+                  <div class="token-footer">
+                    <span class="badge badge-success" style="font-size: 10px;">✓ Vitals done</span>
+                    <button class="btn btn-primary btn-xs">Start Consult</button>
+                  </div>
+                </div>
+                <div class="token-card urgent">
+                  <div class="token-top">
+                    <span class="token-num" style="color: var(--primary);">OPD-011</span>
+                    <span class="badge badge-urgent">Urgent</span>
+                  </div>
+                  <div class="patient-name">Deepak Joshi</div>
+                  <div class="patient-meta">M, 48 · Severe headache</div>
+                  <div class="patient-meta" style="color: var(--primary);">→ Room R-3 · Called 5 min ago</div>
+                  <div class="token-footer">
+                    <span class="badge badge-orange" style="font-size: 10px;">⏳ Vitals pending</span>
+                    <button class="btn btn-outline btn-xs">Start Consult</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- IN CONSULTATION -->
+            <div class="queue-lane lane-consult">
+              <div class="queue-lane-header">
+                <div class="lane-title"><span style="color: var(--purple);">🩺</span> In Consultation</div>
+                <div class="lane-count">1</div>
+              </div>
+              <div class="queue-lane-body">
+                <div class="token-card" style="border-left: 3px solid var(--purple);">
+                  <div class="token-top">
+                    <span class="token-num" style="color: var(--purple);">OPD-009</span>
+                    <span class="badge badge-purple">Consulting</span>
+                  </div>
+                  <div class="patient-name">Rajesh Kumar</div>
+                  <div class="patient-meta">M, 41 · Chronic back pain</div>
+                  <div class="patient-meta" style="color: var(--purple);">🩺 Dr. Priya Sharma · Room R-3</div>
+                  <div class="token-footer">
+                    <span class="wait-time">⏱ 12 min elapsed</span>
+                    <button class="btn btn-success btn-xs">Complete ✓</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPLETED -->
+            <div class="queue-lane lane-done">
+              <div class="queue-lane-header">
+                <div class="lane-title"><span style="color: var(--success);">✅</span> Completed</div>
+                <div class="lane-count">8</div>
+              </div>
+              <div class="queue-lane-body">
+                <div class="token-card" style="opacity: 0.7;">
+                  <div class="token-top">
+                    <span class="token-num">OPD-008</span>
+                    <span class="badge badge-success">Done</span>
+                  </div>
+                  <div class="patient-name">Kavita Sharma</div>
+                  <div class="patient-meta">F, 35 · Migraine · 18 min consult</div>
+                  <div class="token-footer">
+                    <span class="wait-time">Completed 10:28 AM</span>
+                    <button class="btn btn-ghost btn-xs">View →</button>
+                  </div>
+                </div>
+                <div class="token-card" style="opacity: 0.7;">
+                  <div class="token-top">
+                    <span class="token-num">OPD-006</span>
+                    <span class="badge badge-success">Done</span>
+                  </div>
+                  <div class="patient-name">Mohammed Ali</div>
+                  <div class="patient-meta">M, 29 · Skin rash · 12 min consult</div>
+                  <div class="token-footer">
+                    <span class="wait-time">Completed 10:15 AM</span>
+                    <button class="btn btn-ghost btn-xs">View →</button>
+                  </div>
+                </div>
+                <div class="token-card" style="opacity: 0.7;">
+                  <div class="token-top">
+                    <span class="token-num">OPD-004</span>
+                    <span class="badge badge-success">Done</span>
+                  </div>
+                  <div class="patient-name">Lakshmi Iyer</div>
+                  <div class="patient-meta">F, 60 · Diabetes review · 22 min</div>
+                  <div class="token-footer">
+                    <span class="wait-time">Completed 9:52 AM</span>
+                    <button class="btn btn-ghost btn-xs">View →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 2: WALK-IN REGISTRATION
+           Front Desk View — Searchable patient/provider lookups
+           ============================================================ -->
+      <div id="screen-walkin" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Front Desk View</strong> — Register walk-in patients with smart search. Token is auto-generated with priority-based queue placement.
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 360px; gap: 20px;">
+            <!-- Registration Form -->
+            <div class="card">
+              <div class="card-header">
+                <h3>🚶 Walk-In Registration</h3>
+                <span class="badge badge-primary">New Token</span>
+              </div>
+              <div class="card-body">
+                <!-- Patient Lookup -->
+                <div class="form-group mb-4">
+                  <label>🔍 Patient Lookup</label>
+                  <input type="text" placeholder="Search by phone, name, or registration number..." value="9876543" style="border-color: var(--primary);">
+                  <div class="search-results">
+                    <div class="search-result selected">
+                      <div>
+                        <div style="font-weight: 500;">Rajesh Kumar</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">M, 41 · REG-2024-1847 · Last visit: 15 Jan 2026</div>
+                      </div>
+                      <span style="font-family: monospace; font-size: 12px; color: var(--text-muted);">9876543210</span>
+                    </div>
+                    <div class="search-result">
+                      <div>
+                        <div style="font-weight: 500;">Rajesh Verma</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">M, 55 · REG-2024-0932 · Last visit: 02 Dec 2025</div>
+                      </div>
+                      <span style="font-family: monospace; font-size: 12px; color: var(--text-muted);">9876543100</span>
+                    </div>
+                    <div class="search-result">
+                      <div>
+                        <div style="font-weight: 500;">Rajeshwari Nair</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">F, 38 · REG-2025-0214 · New patient</div>
+                      </div>
+                      <span style="font-family: monospace; font-size: 12px; color: var(--text-muted);">9876543055</span>
+                    </div>
+                  </div>
+                  <div style="margin-top: 6px;">
+                    <span class="badge badge-success">✓ Patient selected: Rajesh Kumar</span>
+                    <button class="btn btn-ghost btn-xs" style="margin-left: 8px;">+ New Patient</button>
+                  </div>
+                </div>
+
+                <!-- Doctor / Provider Lookup -->
+                <div class="form-group mb-4">
+                  <label>🩺 Doctor / Provider</label>
+                  <input type="text" placeholder="Search by doctor name or specialty..." value="Dr. Priya" style="border-color: var(--primary);">
+                  <div class="search-results">
+                    <div class="search-result selected">
+                      <div>
+                        <div style="font-weight: 500;">Dr. Priya Sharma</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">General Medicine · Room R-3 · 12 in queue</div>
+                      </div>
+                      <span class="badge badge-success" style="font-size: 10px;">Available</span>
+                    </div>
+                    <div class="search-result">
+                      <div>
+                        <div style="font-weight: 500;">Dr. Priya Patel</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Pediatrics · Room R-7 · 15 in queue</div>
+                      </div>
+                      <span class="badge badge-warning" style="font-size: 10px;">Busy</span>
+                    </div>
+                  </div>
+                  <div style="margin-top: 6px;">
+                    <span class="badge badge-success">✓ Dr. Priya Sharma · General Medicine</span>
+                  </div>
+                </div>
+
+                <div class="form-grid mb-4">
+                  <!-- Consultation Type -->
+                  <div class="form-group">
+                    <label>Consultation Type</label>
+                    <select>
+                      <option selected>OPD</option>
+                      <option>Emergency</option>
+                      <option>Teleconsult</option>
+                    </select>
+                  </div>
+                  <!-- Department -->
+                  <div class="form-group">
+                    <label>Department (auto-filled)</label>
+                    <input type="text" value="General Medicine" style="color: var(--text-muted);" readonly>
+                  </div>
+                </div>
+
+                <!-- Reason for Visit -->
+                <div class="form-group mb-4">
+                  <label>Reason for Visit</label>
+                  <textarea rows="2" placeholder="Brief reason for the walk-in visit...">Fever and cough for 3 days, mild body ache</textarea>
+                </div>
+
+                <!-- Priority Flags -->
+                <div class="card" style="background: var(--bg-surface); margin-bottom: 16px;">
+                  <div class="card-body" style="padding: 12px;">
+                    <div style="font-size: 12px; font-weight: 600; margin-bottom: 10px;">Priority Flags</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                      <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px;">
+                        <input type="checkbox"> <span style="color: var(--danger);">🚨 Emergency</span>
+                      </label>
+                      <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px;">
+                        <input type="checkbox"> <span>👴 Senior Citizen (60+)</span>
+                      </label>
+                      <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px;">
+                        <input type="checkbox"> <span>🤰 Pregnant</span>
+                      </label>
+                      <label style="display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px;">
+                        <input type="checkbox"> <span>♿ Person with Disability</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary w-full" style="padding: 12px; font-size: 14px;">🚶 Register Walk-In & Generate Token</button>
+              </div>
+            </div>
+
+            <!-- Right Panel: Recent Tokens + Quick Stats -->
+            <div>
+              <!-- Token Preview -->
+              <div class="card mb-4">
+                <div class="card-header">
+                  <h3>🎫 Token Preview</h3>
+                </div>
+                <div class="card-body" style="text-align: center;">
+                  <div style="font-size: 48px; font-weight: 800; color: var(--primary); font-family: monospace; margin-bottom: 4px;">OPD-016</div>
+                  <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Next available token for Dr. Priya Sharma</div>
+                  <div style="display: flex; justify-content: center; gap: 16px; font-size: 12px;">
+                    <div><span style="color: var(--text-muted);">Priority:</span> <span class="badge badge-normal">Normal</span></div>
+                    <div><span style="color: var(--text-muted);">Est. Wait:</span> <strong>~28 min</strong></div>
+                  </div>
+                  <div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-muted);">
+                    Position: 8th in queue · Room R-3
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Registrations -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>Recent Registrations</h3>
+                  <span class="text-xs text-muted">Last 30 min</span>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <div style="font-size: 13px; font-weight: 500;">OPD-015 · Priya Nair</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Dr. Priya Sharma · 10:38 AM</div>
+                    </div>
+                    <span class="badge badge-normal">Normal</span>
+                  </div>
+                  <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <div style="font-size: 13px; font-weight: 500;">OPD-014 · Sanjay Gupta</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Dr. Vikram Patel · 10:35 AM</div>
+                    </div>
+                    <span class="badge badge-urgent">Urgent</span>
+                  </div>
+                  <div style="padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <div style="font-size: 13px; font-weight: 500;">EMR-001 · Suresh Reddy</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Dr. Priya Sharma · 10:30 AM</div>
+                    </div>
+                    <span class="badge badge-emergency">Emergency</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 3: VITALS STATION
+           Nurse / Triage View — Quick vitals capture with abnormal alerts
+           ============================================================ -->
+      <div id="screen-vitals" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Nurse / Triage View</strong> — Capture vitals for called patients before consultation. Abnormal values auto-flagged with clinical thresholds.
+          </div>
+
+          <!-- Patient being triaged -->
+          <div class="card mb-4">
+            <div class="card-header">
+              <div class="flex items-center gap-3">
+                <span class="token-num" style="font-size: 16px; color: var(--primary);">OPD-010</span>
+                <div>
+                  <div style="font-weight: 600;">Anita Desai</div>
+                  <div style="font-size: 12px; color: var(--text-muted);">F, 55 · REG-2024-0891 · Hypertension review · Dr. Priya Sharma</div>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <span class="badge badge-urgent">Urgent</span>
+                <span class="badge badge-orange">Known: Hypertension, Diabetes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vitals Grid -->
+          <div class="vitals-grid mb-4">
+            <div class="vital-field abnormal">
+              <label>🩸 Blood Pressure</label>
+              <div class="vital-input">
+                <input type="text" value="158" style="width: 60px; color: var(--danger); text-align: center;">
+                <span style="color: var(--text-muted);">/</span>
+                <input type="text" value="96" style="width: 60px; color: var(--danger); text-align: center;">
+                <span class="unit">mmHg</span>
+              </div>
+              <div style="font-size: 11px; color: var(--danger); margin-top: 4px;">⚠ Stage 2 Hypertension (>140/90)</div>
+            </div>
+            <div class="vital-field">
+              <label>❤️ Heart Rate</label>
+              <div class="vital-input">
+                <input type="text" value="82" style="text-align: center;">
+                <span class="unit">bpm</span>
+              </div>
+              <div style="font-size: 11px; color: var(--success); margin-top: 4px;">✓ Normal (60-100)</div>
+            </div>
+            <div class="vital-field">
+              <label>🌡️ Temperature</label>
+              <div class="vital-input">
+                <input type="text" value="98.4" style="text-align: center;">
+                <span class="unit">°F</span>
+              </div>
+              <div style="font-size: 11px; color: var(--success); margin-top: 4px;">✓ Normal (97.8-99.1)</div>
+            </div>
+            <div class="vital-field">
+              <label>🫁 SpO₂</label>
+              <div class="vital-input">
+                <input type="text" value="97" style="text-align: center;">
+                <span class="unit">%</span>
+              </div>
+              <div style="font-size: 11px; color: var(--success); margin-top: 4px;">✓ Normal (≥95%)</div>
+            </div>
+            <div class="vital-field">
+              <label>🫁 Respiratory Rate</label>
+              <div class="vital-input">
+                <input type="text" value="18" style="text-align: center;">
+                <span class="unit">/min</span>
+              </div>
+              <div style="font-size: 11px; color: var(--success); margin-top: 4px;">✓ Normal (12-20)</div>
+            </div>
+            <div class="vital-field">
+              <label>⚖️ Weight</label>
+              <div class="vital-input">
+                <input type="text" value="72" style="text-align: center;">
+                <span class="unit">kg</span>
+              </div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">BMI: 26.1 (Overweight)</div>
+            </div>
+            <div class="vital-field">
+              <label>📏 Height</label>
+              <div class="vital-input">
+                <input type="text" value="166" style="text-align: center;">
+                <span class="unit">cm</span>
+              </div>
+            </div>
+            <div class="vital-field abnormal">
+              <label>🩸 Blood Sugar (Random)</label>
+              <div class="vital-input">
+                <input type="text" value="210" style="color: var(--danger); text-align: center;">
+                <span class="unit">mg/dL</span>
+              </div>
+              <div style="font-size: 11px; color: var(--danger); margin-top: 4px;">⚠ High (>200 random)</div>
+            </div>
+            <div class="vital-field">
+              <label>💧 Pain Scale</label>
+              <div class="quick-picks">
+                <span class="quick-pick">0</span>
+                <span class="quick-pick">1</span>
+                <span class="quick-pick">2</span>
+                <span class="quick-pick selected">3</span>
+                <span class="quick-pick">4</span>
+                <span class="quick-pick">5</span>
+                <span class="quick-pick">6</span>
+                <span class="quick-pick">7</span>
+                <span class="quick-pick">8</span>
+                <span class="quick-pick">9</span>
+                <span class="quick-pick">10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Triage Summary + Actions -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="card">
+              <div class="card-header"><h3>⚠️ Triage Alerts</h3></div>
+              <div class="card-body">
+                <div class="alert-banner danger" style="margin-bottom: 8px;">
+                  🩸 BP 158/96 — Stage 2 Hypertension. Known condition. Notify doctor.
+                </div>
+                <div class="alert-banner warning" style="margin-bottom: 8px;">
+                  🩸 Blood Sugar 210 mg/dL — Elevated random glucose. Patient is diabetic.
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); margin-top: 8px;">
+                  Previous vitals (15 Jan 2026): BP 142/88, Sugar 185 mg/dL — trending upward
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>📋 Nurse Notes</h3></div>
+              <div class="card-body">
+                <textarea style="width: 100%; background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 10px; color: var(--text-primary); font-size: 13px; min-height: 80px; outline: none; font-family: inherit;" placeholder="Optional triage notes...">Patient reports dizziness since morning. Missed BP medication yesterday.</textarea>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                  <button class="btn btn-primary" style="flex: 1;">✓ Save Vitals & Mark Ready</button>
+                  <button class="btn btn-outline">Skip (No Vitals)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Waiting for Vitals Queue -->
+          <div class="card" style="margin-top: 16px;">
+            <div class="card-header">
+              <h3>⏳ Patients Awaiting Vitals</h3>
+              <span class="badge badge-orange">3 pending</span>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <table style="width: 100%; font-size: 13px;">
+                <thead>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">TOKEN</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">PATIENT</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">DOCTOR</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">PRIORITY</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">CALLED AT</th>
+                    <th style="text-align: right; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border); background: var(--primary-bg);">
+                    <td style="padding: 10px 16px; font-family: monospace; font-weight: 600; color: var(--primary);">OPD-010</td>
+                    <td style="padding: 10px 16px;">Anita Desai <span style="color: var(--text-muted);">· F, 55</span></td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-urgent">Urgent</span></td>
+                    <td style="padding: 10px 16px; color: var(--text-muted);">10:40 AM</td>
+                    <td style="padding: 10px 16px; text-align: right;"><span class="badge badge-primary">Recording...</span></td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px 16px; font-family: monospace; font-weight: 600;">OPD-011</td>
+                    <td style="padding: 10px 16px;">Deepak Joshi <span style="color: var(--text-muted);">· M, 48</span></td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-urgent">Urgent</span></td>
+                    <td style="padding: 10px 16px; color: var(--text-muted);">10:37 AM</td>
+                    <td style="padding: 10px 16px; text-align: right;"><button class="btn btn-outline btn-xs">Start Vitals</button></td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px 16px; font-family: monospace; font-weight: 600; color: var(--danger);">EMR-001</td>
+                    <td style="padding: 10px 16px;">Suresh Reddy <span style="color: var(--text-muted);">· M, 62</span></td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-emergency">Emergency</span></td>
+                    <td style="padding: 10px 16px; color: var(--text-muted);">10:42 AM</td>
+                    <td style="padding: 10px 16px; text-align: right;"><button class="btn btn-danger btn-xs">🚨 Urgent Vitals</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 4: CONSULTATION WORKSPACE
+           Doctor View — SOAP notes, patient history, quick actions
+           Three-column layout: Patient sidebar | SOAP notes | Orders panel
+           ============================================================ -->
+      <div id="screen-consult" class="screen-content">
+        <div class="content" style="padding: 12px;">
+          <div class="alert-banner info" style="margin-bottom: 12px;">
+            👁️ <strong>Doctor View</strong> — Full consultation workspace with SOAP notes, patient history, and one-click orders. Template-driven for minimal typing.
+          </div>
+
+          <div class="consult-layout">
+            <!-- LEFT: Patient Sidebar -->
+            <div class="consult-sidebar">
+              <!-- Current Patient -->
+              <div class="card mb-3">
+                <div class="card-body" style="padding: 14px;">
+                  <div class="flex items-center gap-3 mb-3">
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--primary-bg); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--primary);">RK</div>
+                    <div>
+                      <div style="font-weight: 600; font-size: 15px;">Rajesh Kumar</div>
+                      <div style="font-size: 12px; color: var(--text-muted);">M, 41 · REG-2024-1847</div>
+                    </div>
+                  </div>
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;">
+                    <div style="background: var(--bg-surface); padding: 6px 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Phone</div>
+                      <div>9876543210</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 6px 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Blood Group</div>
+                      <div>B+</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 6px 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Allergies</div>
+                      <div style="color: var(--danger);">Penicillin</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 6px 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Token</div>
+                      <div style="color: var(--primary); font-family: monospace; font-weight: 600;">OPD-009</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Today's Vitals -->
+              <div class="card mb-3">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">Today's Vitals</h3>
+                  <span class="badge badge-success" style="font-size: 10px;">✓ Recorded</span>
+                </div>
+                <div class="card-body" style="padding: 10px 14px;">
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px;">
+                    <div>BP: <strong>130/84</strong></div>
+                    <div>HR: <strong>76 bpm</strong></div>
+                    <div>Temp: <strong>98.6°F</strong></div>
+                    <div>SpO₂: <strong>98%</strong></div>
+                    <div>Weight: <strong>78 kg</strong></div>
+                    <div>Sugar: <strong>145 mg/dL</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Past Visits -->
+              <div class="card mb-3">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">Past Visits</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div style="padding: 8px 14px; border-bottom: 1px solid var(--border); cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">15 Jan 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Chronic back pain · Dr. Priya</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">→</span>
+                  </div>
+                  <div style="padding: 8px 14px; border-bottom: 1px solid var(--border); cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">02 Dec 2025</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Diabetes follow-up · Dr. Vikram</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">→</span>
+                  </div>
+                  <div style="padding: 8px 14px; cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">10 Oct 2025</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Annual checkup · Dr. Priya</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--text-muted);">→</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Conditions -->
+              <div class="card">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">Active Conditions</h3>
+                </div>
+                <div class="card-body" style="padding: 10px 14px;">
+                  <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                    <span class="badge badge-orange">Type 2 Diabetes</span>
+                    <span class="badge badge-orange">Chronic Back Pain</span>
+                    <span class="badge badge-normal">Mild Obesity</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CENTER: SOAP Notes -->
+            <div class="consult-main">
+              <div class="card" style="height: 100%;">
+                <div class="card-header">
+                  <h3>📝 Consultation Notes (SOAP)</h3>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm">📋 Load Template</button>
+                    <button class="btn btn-ghost btn-sm">⭐ Favorites</button>
+                    <span class="badge badge-purple">Draft</span>
+                  </div>
+                </div>
+                <div class="card-body" style="overflow-y: auto;">
+                  <!-- Chief Complaint Quick Picks -->
+                  <div style="margin-bottom: 12px;">
+                    <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 6px;">Quick Complaints (click to add):</div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                      <span class="chip selected">Back pain</span>
+                      <span class="chip">Fever</span>
+                      <span class="chip">Headache</span>
+                      <span class="chip">Cough</span>
+                      <span class="chip">Joint pain</span>
+                      <span class="chip">Fatigue</span>
+                      <span class="chip">Dizziness</span>
+                      <span class="chip">Chest pain</span>
+                    </div>
+                  </div>
+
+                  <!-- S: Subjective -->
+                  <div class="soap-section soap-s">
+                    <div class="soap-label"><span class="letter">S</span> Subjective — Chief Complaint & History</div>
+                    <textarea rows="3">Patient presents with chronic lower back pain, worsening over the past 2 weeks. Pain radiates to left leg. Aggravated by prolonged sitting. No numbness or tingling. Sleep disturbed due to pain. Current medications: Metformin 500mg BD for diabetes.</textarea>
+                  </div>
+
+                  <!-- O: Objective -->
+                  <div class="soap-section soap-o">
+                    <div class="soap-label"><span class="letter">O</span> Objective — Examination & Vitals</div>
+                    <textarea rows="3">Vitals: BP 130/84, HR 76, Temp 98.6°F, SpO₂ 98%. Tenderness over L4-L5 region. Straight leg raise positive on left at 45°. No neurological deficit. Reflexes intact. Gait normal.</textarea>
+                    <div style="margin-top: 6px;">
+                      <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Quick Exam Templates:</div>
+                      <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                        <span class="chip selected">Musculoskeletal</span>
+                        <span class="chip">General</span>
+                        <span class="chip">Cardiovascular</span>
+                        <span class="chip">Respiratory</span>
+                        <span class="chip">Abdominal</span>
+                        <span class="chip">Neurological</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- A: Assessment -->
+                  <div class="soap-section soap-a">
+                    <div class="soap-label"><span class="letter">A</span> Assessment — Diagnosis</div>
+                    <!-- ICD-10 Search -->
+                    <div class="form-group" style="margin-bottom: 8px;">
+                      <input type="text" placeholder="Search ICD-10 codes or diagnosis..." value="lumbar" style="font-size: 13px;">
+                      <div class="search-results" style="max-height: 120px;">
+                        <div class="search-result selected">
+                          <div>
+                            <span style="font-family: monospace; font-size: 11px; color: var(--primary);">M54.5</span>
+                            <span style="margin-left: 8px;">Low back pain</span>
+                          </div>
+                          <span style="font-size: 11px; color: var(--success);">⭐ Favorite</span>
+                        </div>
+                        <div class="search-result">
+                          <div>
+                            <span style="font-family: monospace; font-size: 11px; color: var(--primary);">M54.4</span>
+                            <span style="margin-left: 8px;">Lumbago with sciatica</span>
+                          </div>
+                        </div>
+                        <div class="search-result">
+                          <div>
+                            <span style="font-family: monospace; font-size: 11px; color: var(--primary);">M51.1</span>
+                            <span style="margin-left: 8px;">Lumbar disc degeneration</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px;">
+                      <span class="badge badge-primary" style="font-size: 12px;">M54.5 Low back pain ✕</span>
+                      <span class="badge badge-normal" style="font-size: 12px;">E11.9 Type 2 Diabetes (existing) ✕</span>
+                    </div>
+                    <textarea rows="2" placeholder="Additional assessment notes...">Chronic mechanical low back pain with left-sided radiculopathy. Rule out disc herniation. Diabetes stable on current regimen.</textarea>
+                  </div>
+
+                  <!-- P: Plan -->
+                  <div class="soap-section soap-p">
+                    <div class="soap-label"><span class="letter">P</span> Plan — Treatment & Follow-up</div>
+                    <textarea rows="3">1. MRI Lumbar Spine to rule out disc herniation
+2. Continue Metformin 500mg BD
+3. Add: Diclofenac 50mg BD x 5 days + Pantoprazole 40mg OD
+4. Physiotherapy referral — 10 sessions
+5. Follow-up in 1 week with MRI report
+6. Avoid heavy lifting, use lumbar support</textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Quick Actions & Orders -->
+            <div class="consult-right">
+              <!-- Quick Actions -->
+              <div class="card mb-3">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">⚡ Quick Actions</h3>
+                </div>
+                <div class="card-body" style="padding: 10px 14px;">
+                  <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <button class="btn btn-primary btn-sm w-full">💊 Write Prescription</button>
+                    <button class="btn btn-outline btn-sm w-full">🔬 Order Investigation</button>
+                    <button class="btn btn-outline btn-sm w-full">↗️ Refer to Specialist</button>
+                    <button class="btn btn-outline btn-sm w-full">🛏️ Admit to IPD</button>
+                    <button class="btn btn-outline btn-sm w-full">📅 Schedule Follow-up</button>
+                    <button class="btn btn-outline btn-sm w-full">💰 Generate Bill</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Investigation Orders -->
+              <div class="card mb-3">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">🔬 Investigations Ordered</h3>
+                  <button class="btn btn-ghost btn-xs">+ Add</button>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div style="padding: 8px 14px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">MRI Lumbar Spine</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Radiology · ₹4,500</div>
+                    </div>
+                    <span class="badge badge-orange">Ordered</span>
+                  </div>
+                  <div style="padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">HbA1c</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Lab · ₹450</div>
+                    </div>
+                    <span class="badge badge-orange">Ordered</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Consultation Timer -->
+              <div class="card mb-3">
+                <div class="card-body" style="padding: 14px; text-align: center;">
+                  <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">Consultation Duration</div>
+                  <div style="font-size: 28px; font-weight: 700; font-family: monospace; color: var(--primary);">12:34</div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Avg for this type: 15 min</div>
+                </div>
+              </div>
+
+              <!-- Next in Queue -->
+              <div class="card">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">⏭️ Next in Queue</h3>
+                </div>
+                <div class="card-body" style="padding: 10px 14px;">
+                  <div style="font-size: 13px; font-weight: 500;">Anita Desai</div>
+                  <div style="font-size: 11px; color: var(--text-muted);">OPD-010 · Hypertension review</div>
+                  <div style="font-size: 11px; color: var(--success); margin-top: 4px;">✓ Vitals recorded · Ready</div>
+                  <div style="margin-top: 8px;">
+                    <button class="btn btn-success btn-sm w-full">✓ Complete & Call Next</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 5: PRESCRIPTION BUILDER
+           Doctor View — Drug search, interaction checks, Rx templates
+           ============================================================ -->
+      <div id="screen-rx" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Doctor View</strong> — Build prescriptions with drug search, interaction alerts, dosage templates, and one-click Rx favorites.
+          </div>
+
+          <!-- Patient Header -->
+          <div class="card mb-4">
+            <div class="card-body" style="padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;">
+              <div class="flex items-center gap-3">
+                <span class="token-num" style="font-size: 16px; color: var(--primary);">OPD-009</span>
+                <div>
+                  <span style="font-weight: 600;">Rajesh Kumar</span>
+                  <span style="color: var(--text-muted); margin-left: 8px;">M, 41 · Dx: M54.5 Low back pain, E11.9 Type 2 Diabetes</span>
+                </div>
+              </div>
+              <div class="flex gap-2">
+                <span class="badge badge-danger">⚠ Allergy: Penicillin</span>
+                <span class="badge badge-orange">Known: Diabetes</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 300px; gap: 16px;">
+            <!-- Prescription Table -->
+            <div class="card">
+              <div class="card-header">
+                <h3>💊 Prescription</h3>
+                <div class="flex gap-2">
+                  <button class="btn btn-outline btn-sm">📋 Load Rx Template</button>
+                  <button class="btn btn-ghost btn-sm">⭐ My Favorites</button>
+                </div>
+              </div>
+              <div class="card-body">
+                <!-- Drug Search -->
+                <div class="form-group mb-4">
+                  <label>🔍 Add Medication</label>
+                  <input type="text" placeholder="Search drug name, generic, or brand..." value="diclo" style="border-color: var(--primary);">
+                  <div class="search-results">
+                    <div class="search-result selected">
+                      <div>
+                        <div style="font-weight: 500;">Diclofenac Sodium 50mg</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">NSAID · Tablet · Generic</div>
+                      </div>
+                      <span style="font-size: 11px; color: var(--success);">⭐ Frequent</span>
+                    </div>
+                    <div class="search-result">
+                      <div>
+                        <div style="font-weight: 500;">Diclofenac Gel 1%</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">NSAID · Topical · Generic</div>
+                      </div>
+                    </div>
+                    <div class="search-result">
+                      <div>
+                        <div style="font-weight: 500;">Voveran SR 100mg</div>
+                        <div style="font-size: 11px; color: var(--text-muted);">Diclofenac · Tablet · Brand (Novartis)</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Rx Table -->
+                <div class="rx-row header">
+                  <div>Medication</div>
+                  <div>Dose</div>
+                  <div>Route</div>
+                  <div>Frequency</div>
+                  <div>Duration</div>
+                  <div>Qty</div>
+                  <div></div>
+                </div>
+                <div class="rx-row">
+                  <div>
+                    <div style="font-weight: 500; font-size: 13px;">Diclofenac 50mg</div>
+                    <div style="font-size: 10px; color: var(--text-muted);">NSAID · Tablet</div>
+                  </div>
+                  <input value="50mg">
+                  <select><option>Oral</option><option>Topical</option></select>
+                  <select><option selected>BD (Twice daily)</option><option>OD</option><option>TDS</option></select>
+                  <select><option selected>5 days</option><option>7 days</option><option>14 days</option></select>
+                  <input value="10" style="text-align: center;">
+                  <button class="remove-btn">✕</button>
+                </div>
+                <div class="rx-row">
+                  <div>
+                    <div style="font-weight: 500; font-size: 13px;">Pantoprazole 40mg</div>
+                    <div style="font-size: 10px; color: var(--text-muted);">PPI · Tablet</div>
+                  </div>
+                  <input value="40mg">
+                  <select><option>Oral</option></select>
+                  <select><option selected>OD (Before breakfast)</option><option>BD</option></select>
+                  <select><option selected>5 days</option><option>7 days</option></select>
+                  <input value="5" style="text-align: center;">
+                  <button class="remove-btn">✕</button>
+                </div>
+                <div class="rx-row">
+                  <div>
+                    <div style="font-weight: 500; font-size: 13px;">Metformin 500mg</div>
+                    <div style="font-size: 10px; color: var(--warning);">⟳ Continuing existing</div>
+                  </div>
+                  <input value="500mg">
+                  <select><option>Oral</option></select>
+                  <select><option selected>BD (After meals)</option></select>
+                  <select><option selected>30 days</option></select>
+                  <input value="60" style="text-align: center;">
+                  <button class="remove-btn">✕</button>
+                </div>
+                <div class="rx-row">
+                  <div>
+                    <div style="font-weight: 500; font-size: 13px;">Thiocolchicoside 4mg</div>
+                    <div style="font-size: 10px; color: var(--text-muted);">Muscle relaxant · Tablet</div>
+                  </div>
+                  <input value="4mg">
+                  <select><option>Oral</option></select>
+                  <select><option selected>BD</option></select>
+                  <select><option selected>5 days</option></select>
+                  <input value="10" style="text-align: center;">
+                  <button class="remove-btn">✕</button>
+                </div>
+
+                <div style="margin-top: 12px;">
+                  <button class="btn btn-outline btn-sm">+ Add Medication</button>
+                </div>
+
+                <!-- Instructions -->
+                <div class="form-group" style="margin-top: 16px;">
+                  <label>📝 Special Instructions</label>
+                  <textarea rows="2" style="font-size: 13px;">Take Diclofenac after meals. Apply hot compress on lower back. Avoid prolonged sitting. Review in 1 week with MRI report.</textarea>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                  <button class="btn btn-primary" style="flex: 1;">✓ Finalize & Print Prescription</button>
+                  <button class="btn btn-outline">💾 Save as Draft</button>
+                  <button class="btn btn-ghost">⭐ Save as Template</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Interaction Alerts + Rx Templates -->
+            <div>
+              <!-- Drug Interaction Alert -->
+              <div class="card mb-3">
+                <div class="card-header" style="background: var(--danger-bg);">
+                  <h3 style="font-size: 12px; color: var(--danger);">⚠️ Interaction Alerts</h3>
+                </div>
+                <div class="card-body">
+                  <div class="alert-banner warning" style="margin-bottom: 8px; font-size: 12px;">
+                    <div>
+                      <strong>Diclofenac + Metformin</strong>
+                      <div style="font-size: 11px; margin-top: 2px;">NSAIDs may reduce renal function, affecting Metformin clearance. Monitor renal function. Severity: Moderate</div>
+                    </div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--success);">✓ No allergy conflicts detected</div>
+                  <div style="font-size: 11px; color: var(--success);">✓ No duplicate medications</div>
+                </div>
+              </div>
+
+              <!-- Rx Templates -->
+              <div class="card mb-3">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">📋 Rx Templates</h3>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <div style="padding: 8px 14px; border-bottom: 1px solid var(--border); cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">Back Pain Standard</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">NSAID + PPI + Muscle relaxant</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--primary);">Apply</span>
+                  </div>
+                  <div style="padding: 8px 14px; border-bottom: 1px solid var(--border); cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">Diabetes Routine</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">Metformin + Glimepiride</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--primary);">Apply</span>
+                  </div>
+                  <div style="padding: 8px 14px; cursor: pointer;" class="search-result">
+                    <div>
+                      <div style="font-size: 12px; font-weight: 500;">Fever + Cough</div>
+                      <div style="font-size: 10px; color: var(--text-muted);">Paracetamol + Cough syrup + Antihistamine</div>
+                    </div>
+                    <span style="font-size: 11px; color: var(--primary);">Apply</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Billing Summary -->
+              <div class="card">
+                <div class="card-header" style="padding: 10px 14px;">
+                  <h3 style="font-size: 12px;">💰 Billing Summary</h3>
+                </div>
+                <div class="card-body" style="padding: 10px 14px; font-size: 12px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">Consultation Fee</span>
+                    <span>₹500</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">MRI Lumbar Spine</span>
+                    <span>₹4,500</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">HbA1c Test</span>
+                    <span>₹450</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 600;">
+                    <span>Total</span>
+                    <span style="color: var(--primary);">₹5,450</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 6: SCHEDULING
+           Front Desk + Admin View — Multi-doctor calendar, slot management
+           ============================================================ -->
+      <div id="screen-schedule" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Front Desk / Admin View</strong> — Manage doctor schedules, appointment slots, and shift configurations across departments.
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 340px; gap: 20px;">
+            <!-- Calendar + Slots -->
+            <div>
+              <!-- Doctor Selector + View Toggle -->
+              <div class="flex items-center justify-between mb-4">
+                <div class="doctor-tabs">
+                  <div class="doctor-tab active">
+                    <div class="doc-avatar">PS</div>
+                    <div class="doc-info">
+                      <div class="doc-name">Dr. Priya Sharma</div>
+                      <div class="doc-dept">General Medicine</div>
+                    </div>
+                  </div>
+                  <div class="doctor-tab">
+                    <div class="doc-avatar" style="background: var(--success-bg); color: var(--success);">VP</div>
+                    <div class="doc-info">
+                      <div class="doc-name">Dr. Vikram Patel</div>
+                      <div class="doc-dept">Cardiology</div>
+                    </div>
+                  </div>
+                  <div class="doctor-tab">
+                    <div class="doc-avatar" style="background: var(--purple-bg); color: var(--purple);">AM</div>
+                    <div class="doc-info">
+                      <div class="doc-name">Dr. Anjali Mehta</div>
+                      <div class="doc-dept">Pediatrics</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button class="btn btn-outline btn-sm">📅 Week</button>
+                  <button class="btn btn-primary btn-sm">📋 Day</button>
+                  <button class="btn btn-outline btn-sm">📊 Month</button>
+                </div>
+              </div>
+
+              <!-- Day View: Time Slots for Dr. Priya Sharma -->
+              <div class="card">
+                <div class="card-header">
+                  <h3>📅 Sunday, 08 Feb 2026 — Dr. Priya Sharma</h3>
+                  <div class="flex gap-2">
+                    <button class="btn btn-ghost btn-sm">← Prev</button>
+                    <button class="btn btn-ghost btn-sm">Today</button>
+                    <button class="btn btn-ghost btn-sm">Next →</button>
+                  </div>
+                </div>
+                <div class="card-body" style="padding: 0;">
+                  <!-- Morning Shift -->
+                  <div style="padding: 8px 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; display: flex; justify-content: space-between;">
+                    <span>🌅 Morning Shift (9:00 AM – 1:00 PM)</span>
+                    <span style="color: var(--text-muted);">20 slots · 15 booked · 5 available</span>
+                  </div>
+
+                  <!-- Time Slots -->
+                  <div style="font-size: 13px;">
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">9:00</span>
+                      <div>
+                        <span style="font-weight: 500;">Kavita Sharma</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">General Consultation · Booked online</span>
+                      </div>
+                      <span class="badge badge-success">Completed</span>
+                      <span style="font-size: 11px; color: var(--text-muted); text-align: right;">18 min</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">9:20</span>
+                      <div>
+                        <span style="font-weight: 500;">Mohammed Ali</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Skin rash · Walk-in</span>
+                      </div>
+                      <span class="badge badge-success">Completed</span>
+                      <span style="font-size: 11px; color: var(--text-muted); text-align: right;">12 min</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">9:40</span>
+                      <div>
+                        <span style="font-weight: 500;">Lakshmi Iyer</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Diabetes review · Follow-up</span>
+                      </div>
+                      <span class="badge badge-success">Completed</span>
+                      <span style="font-size: 11px; color: var(--text-muted); text-align: right;">22 min</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center; background: var(--purple-bg);">
+                      <span style="font-family: monospace; color: var(--purple); font-weight: 600;">10:20</span>
+                      <div>
+                        <span style="font-weight: 500; color: var(--purple);">Rajesh Kumar</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Back pain · OPD-009</span>
+                      </div>
+                      <span class="badge badge-purple">In Consult</span>
+                      <span style="font-size: 11px; color: var(--purple); text-align: right;">12 min...</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">10:40</span>
+                      <div>
+                        <span style="font-weight: 500;">Anita Desai</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Hypertension review · OPD-010</span>
+                      </div>
+                      <span class="badge badge-primary">Called</span>
+                      <span style="font-size: 11px; color: var(--text-muted); text-align: right;">—</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">11:00</span>
+                      <div>
+                        <span style="font-weight: 500;">Deepak Joshi</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Severe headache · OPD-011</span>
+                      </div>
+                      <span class="badge badge-urgent">Waiting</span>
+                      <span style="font-size: 11px; color: var(--text-muted); text-align: right;">—</span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center; opacity: 0.5;">
+                      <span style="font-family: monospace; color: var(--success);">11:20</span>
+                      <div style="color: var(--success);">
+                        <span style="font-weight: 500;">Available Slot</span>
+                        <span style="margin-left: 8px;">20 min · General Consultation</span>
+                      </div>
+                      <button class="btn btn-outline btn-xs">+ Book</button>
+                      <span></span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center; opacity: 0.5;">
+                      <span style="font-family: monospace; color: var(--success);">11:40</span>
+                      <div style="color: var(--success);">
+                        <span style="font-weight: 500;">Available Slot</span>
+                        <span style="margin-left: 8px;">20 min · General Consultation</span>
+                      </div>
+                      <button class="btn btn-outline btn-xs">+ Book</button>
+                      <span></span>
+                    </div>
+                    <!-- Break -->
+                    <div style="display: grid; grid-template-columns: 80px 1fr; padding: 8px 16px; background: var(--warning-bg); border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--warning);">12:00</span>
+                      <span style="color: var(--warning); font-weight: 500;">☕ Break (12:00 – 12:30 PM)</span>
+                    </div>
+                  </div>
+
+                  <!-- Afternoon Shift -->
+                  <div style="padding: 8px 16px; background: var(--bg-surface); border-bottom: 1px solid var(--border); font-size: 12px; font-weight: 600; display: flex; justify-content: space-between;">
+                    <span>🌤️ Afternoon Shift (2:00 PM – 5:00 PM)</span>
+                    <span style="color: var(--text-muted);">12 slots · 4 booked · 8 available</span>
+                  </div>
+                  <div style="font-size: 13px;">
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center;">
+                      <span style="font-family: monospace; color: var(--text-muted);">2:00</span>
+                      <div>
+                        <span style="font-weight: 500;">Sanjay Gupta</span>
+                        <span style="color: var(--text-muted); margin-left: 8px;">Chest pain evaluation · Booked</span>
+                      </div>
+                      <span class="badge badge-normal">Scheduled</span>
+                      <span></span>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 80px 1fr 100px 80px; padding: 10px 16px; border-bottom: 1px solid var(--border); align-items: center; opacity: 0.5;">
+                      <span style="font-family: monospace; color: var(--success);">2:20</span>
+                      <div style="color: var(--success);">
+                        <span style="font-weight: 500;">Available Slot</span>
+                      </div>
+                      <button class="btn btn-outline btn-xs">+ Book</button>
+                      <span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Shift Config + Stats -->
+            <div>
+              <!-- Shift Configuration -->
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h3 style="font-size: 12px;">⚙️ Shift Configuration</h3>
+                  <button class="btn btn-ghost btn-xs">Edit</button>
+                </div>
+                <div class="card-body" style="font-size: 12px;">
+                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div style="background: var(--bg-surface); padding: 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Slot Duration</div>
+                      <div style="font-weight: 600;">20 min</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Buffer Time</div>
+                      <div style="font-weight: 600;">5 min</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Max Patients/Day</div>
+                      <div style="font-weight: 600;">32</div>
+                    </div>
+                    <div style="background: var(--bg-surface); padding: 8px; border-radius: 4px;">
+                      <div style="color: var(--text-muted); font-size: 10px;">Walk-in Slots</div>
+                      <div style="font-weight: 600;">8 reserved</div>
+                    </div>
+                  </div>
+                  <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+                    <div style="color: var(--text-muted); font-size: 10px; margin-bottom: 4px;">Working Days</div>
+                    <div style="display: flex; gap: 4px;">
+                      <span class="badge badge-primary">Mon</span>
+                      <span class="badge badge-primary">Tue</span>
+                      <span class="badge badge-primary">Wed</span>
+                      <span class="badge badge-normal">Thu</span>
+                      <span class="badge badge-primary">Fri</span>
+                      <span class="badge badge-primary">Sat</span>
+                      <span class="badge badge-normal">Sun</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Today's Summary -->
+              <div class="card mb-3">
+                <div class="card-header">
+                  <h3 style="font-size: 12px;">📊 Today's Summary</h3>
+                </div>
+                <div class="card-body" style="font-size: 12px;">
+                  <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                      <span style="color: var(--text-muted);">Utilization</span>
+                      <span style="font-weight: 600;">59%</span>
+                    </div>
+                    <div style="height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden;">
+                      <div style="width: 59%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">Booked</span>
+                    <span>19 / 32</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">Walk-ins</span>
+                    <span>5 / 8</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                    <span style="color: var(--text-muted);">No-shows</span>
+                    <span style="color: var(--danger);">2</span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-muted);">Avg Consult Time</span>
+                    <span>16 min</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Book -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 style="font-size: 12px;">⚡ Quick Book</h3>
+                </div>
+                <div class="card-body">
+                  <div class="form-group mb-3">
+                    <label style="font-size: 11px;">Patient</label>
+                    <input type="text" placeholder="Search patient..." style="font-size: 12px; padding: 6px 10px;">
+                  </div>
+                  <div class="form-group mb-3">
+                    <label style="font-size: 11px;">Slot</label>
+                    <select style="font-size: 12px; padding: 6px 10px;">
+                      <option>11:20 AM (Available)</option>
+                      <option>11:40 AM (Available)</option>
+                      <option>2:20 PM (Available)</option>
+                      <option>2:40 PM (Available)</option>
+                    </select>
+                  </div>
+                  <div class="form-group mb-3">
+                    <label style="font-size: 11px;">Type</label>
+                    <select style="font-size: 12px; padding: 6px 10px;">
+                      <option>General Consultation</option>
+                      <option>Follow-up</option>
+                      <option>Procedure</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary btn-sm w-full">Book Appointment</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 7: FOLLOW-UPS
+           Front Desk + Doctor View — Missed, upcoming, overdue follow-ups
+           ============================================================ -->
+      <div id="screen-followup" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Front Desk + Doctor View</strong> — Track follow-up appointments, send reminders, and manage missed visits to ensure continuity of care.
+          </div>
+
+          <!-- Follow-up Stats -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="label">📅 Due Today</div>
+              <div class="value">8</div>
+              <div class="sub">5 confirmed, 3 pending</div>
+            </div>
+            <div class="stat-card alert">
+              <div class="label">⚠️ Overdue</div>
+              <div class="value" style="color: var(--danger);">12</div>
+              <div class="sub">Missed in last 7 days</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">📆 This Week</div>
+              <div class="value">34</div>
+              <div class="sub">Mon–Sat remaining</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">📩 Reminders Sent</div>
+              <div class="value">28</div>
+              <div class="sub">SMS + WhatsApp today</div>
+            </div>
+          </div>
+
+          <!-- Tabs: Overdue / Today / Upcoming -->
+          <div class="tabs mb-4">
+            <div class="tab" style="color: var(--danger); border-bottom-color: var(--danger);">⚠️ Overdue (12)</div>
+            <div class="tab active">📅 Due Today (8)</div>
+            <div class="tab">📆 Upcoming (34)</div>
+            <div class="tab">✅ Completed (156)</div>
+          </div>
+
+          <!-- Follow-up Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3>📅 Follow-ups Due Today</h3>
+              <div class="flex gap-2">
+                <select style="background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px; color: var(--text-primary); font-size: 12px;">
+                  <option>All Doctors</option>
+                  <option>Dr. Priya Sharma</option>
+                  <option>Dr. Vikram Patel</option>
+                </select>
+                <button class="btn btn-outline btn-sm">📩 Send All Reminders</button>
+              </div>
+            </div>
+            <div class="card-body" style="padding: 0;">
+              <table style="width: 100%; font-size: 13px;">
+                <thead>
+                  <tr style="border-bottom: 2px solid var(--border);">
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">PATIENT</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">ORIGINAL VISIT</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">DOCTOR</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">REASON</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">STATUS</th>
+                    <th style="text-align: left; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">REMINDER</th>
+                    <th style="text-align: right; padding: 10px 16px; font-size: 11px; color: var(--text-muted); font-weight: 600;">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px 16px;">
+                      <div style="font-weight: 500;">Rajesh Kumar</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">M, 41 · 9876543210</div>
+                    </td>
+                    <td style="padding: 10px 16px;">
+                      <div>01 Feb 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Back pain + MRI review</div>
+                    </td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;">Review MRI report</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success">Confirmed</span></td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success" style="font-size: 10px;">✓ SMS sent</span></td>
+                    <td style="padding: 10px 16px; text-align: right;">
+                      <button class="btn btn-primary btn-xs">Check In</button>
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px 16px;">
+                      <div style="font-weight: 500;">Meera Devi</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">F, 72 · 9123456789</div>
+                    </td>
+                    <td style="padding: 10px 16px;">
+                      <div>25 Jan 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Breathlessness evaluation</div>
+                    </td>
+                    <td style="padding: 10px 16px;">Dr. Vikram Patel</td>
+                    <td style="padding: 10px 16px;">Echo report review</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success">Confirmed</span></td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success" style="font-size: 10px;">✓ WhatsApp</span></td>
+                    <td style="padding: 10px 16px; text-align: right;">
+                      <button class="btn btn-primary btn-xs">Check In</button>
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px 16px;">
+                      <div style="font-weight: 500;">Sanjay Gupta</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">M, 56 · 9988776655</div>
+                    </td>
+                    <td style="padding: 10px 16px;">
+                      <div>30 Jan 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Chest pain workup</div>
+                    </td>
+                    <td style="padding: 10px 16px;">Dr. Vikram Patel</td>
+                    <td style="padding: 10px 16px;">Stress test results</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-warning">Pending</span></td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-orange" style="font-size: 10px;">⏳ No response</span></td>
+                    <td style="padding: 10px 16px; text-align: right;">
+                      <div class="flex gap-2" style="justify-content: flex-end;">
+                        <button class="btn btn-outline btn-xs">📩 Remind</button>
+                        <button class="btn btn-outline btn-xs">📞 Call</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr style="border-bottom: 1px solid var(--border);">
+                    <td style="padding: 10px 16px;">
+                      <div style="font-weight: 500;">Priya Nair</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">F, 28 · 9876501234</div>
+                    </td>
+                    <td style="padding: 10px 16px;">
+                      <div>05 Feb 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Fever, cough</div>
+                    </td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;">Symptom check</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-warning">Pending</span></td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-normal" style="font-size: 10px;">Not sent</span></td>
+                    <td style="padding: 10px 16px; text-align: right;">
+                      <div class="flex gap-2" style="justify-content: flex-end;">
+                        <button class="btn btn-outline btn-xs">📩 Remind</button>
+                        <button class="btn btn-outline btn-xs">📅 Reschedule</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px 16px;">
+                      <div style="font-weight: 500;">Amit Verma</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">M, 34 · 9012345678</div>
+                    </td>
+                    <td style="padding: 10px 16px;">
+                      <div>28 Jan 2026</div>
+                      <div style="font-size: 11px; color: var(--text-muted);">Diabetes management</div>
+                    </td>
+                    <td style="padding: 10px 16px;">Dr. Priya Sharma</td>
+                    <td style="padding: 10px 16px;">HbA1c review</td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success">Confirmed</span></td>
+                    <td style="padding: 10px 16px;"><span class="badge badge-success" style="font-size: 10px;">✓ SMS sent</span></td>
+                    <td style="padding: 10px 16px; text-align: right;">
+                      <button class="btn btn-primary btn-xs">Check In</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============================================================
+           SCREEN 8: ANALYTICS
+           Admin / Doctor View — OPD performance metrics and trends
+           ============================================================ -->
+      <div id="screen-analytics" class="screen-content">
+        <div class="content">
+          <div class="alert-banner info">
+            👁️ <strong>Admin / Doctor View</strong> — Real-time OPD performance analytics, doctor utilization, patient flow trends, and revenue insights.
+          </div>
+
+          <!-- Date Range + Filters -->
+          <div class="filter-bar mb-4">
+            <select>
+              <option selected>Today</option>
+              <option>This Week</option>
+              <option>This Month</option>
+              <option>Last 30 Days</option>
+              <option>Custom Range</option>
+            </select>
+            <select>
+              <option>All Departments</option>
+              <option>General Medicine</option>
+              <option>Cardiology</option>
+              <option>Pediatrics</option>
+            </select>
+            <select>
+              <option>All Doctors</option>
+              <option>Dr. Priya Sharma</option>
+              <option>Dr. Vikram Patel</option>
+              <option>Dr. Anjali Mehta</option>
+            </select>
+            <div style="flex: 1;"></div>
+            <button class="btn btn-outline btn-sm">📥 Export Report</button>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="stats-row">
+            <div class="stat-card">
+              <div class="label">👥 Total Patients</div>
+              <div class="value">47</div>
+              <div class="sub" style="color: var(--success);">↑ 12% vs yesterday</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">⏱️ Avg Wait Time</div>
+              <div class="value">22 min</div>
+              <div class="sub" style="color: var(--danger);">↑ 3 min vs target</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">🩺 Avg Consult</div>
+              <div class="value">16 min</div>
+              <div class="sub" style="color: var(--success);">↓ 2 min vs last week</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">💰 Revenue</div>
+              <div class="value">₹1.2L</div>
+              <div class="sub" style="color: var(--success);">↑ 8% vs yesterday</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">🚫 No-Shows</div>
+              <div class="value">2</div>
+              <div class="sub">4.2% rate</div>
+            </div>
+            <div class="stat-card">
+              <div class="label">⭐ Satisfaction</div>
+              <div class="value">4.6</div>
+              <div class="sub">Based on 18 ratings</div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+            <!-- Patient Flow Chart (simulated) -->
+            <div class="card">
+              <div class="card-header">
+                <h3>📈 Patient Flow — Hourly</h3>
+              </div>
+              <div class="card-body">
+                <div style="display: flex; align-items: flex-end; gap: 8px; height: 160px; padding-top: 10px;">
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; height: 40px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">8AM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; height: 100px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">9AM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--primary); border-radius: 4px 4px 0 0; height: 140px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">10AM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--primary-dim); border-radius: 4px 4px 0 0; height: 120px; border: 2px dashed var(--primary);"></div>
+                    <span style="font-size: 10px; color: var(--primary);">11AM*</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: 4px 4px 0 0; height: 80px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">12PM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: 4px 4px 0 0; height: 20px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">1PM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: 4px 4px 0 0; height: 90px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">2PM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: 4px 4px 0 0; height: 70px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">3PM</span>
+                  </div>
+                  <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                    <div style="width: 100%; background: var(--bg-surface); border: 1px dashed var(--border); border-radius: 4px 4px 0 0; height: 50px;"></div>
+                    <span style="font-size: 10px; color: var(--text-muted);">4PM</span>
+                  </div>
+                </div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+                  Solid = actual · Dashed = projected · * = current hour
+                </div>
+              </div>
+            </div>
+
+            <!-- Doctor Utilization -->
+            <div class="card">
+              <div class="card-header">
+                <h3>🩺 Doctor Utilization</h3>
+              </div>
+              <div class="card-body">
+                <!-- Dr. Priya -->
+                <div style="margin-bottom: 14px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px;">
+                    <span style="font-weight: 500;">Dr. Priya Sharma</span>
+                    <span>12/20 patients · <span style="color: var(--success);">60%</span></span>
+                  </div>
+                  <div style="height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 60%; height: 100%; background: var(--success); border-radius: 4px;"></div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Avg consult: 16 min · Avg wait: 22 min</div>
+                </div>
+                <!-- Dr. Vikram -->
+                <div style="margin-bottom: 14px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px;">
+                    <span style="font-weight: 500;">Dr. Vikram Patel</span>
+                    <span>8/16 patients · <span style="color: var(--primary);">50%</span></span>
+                  </div>
+                  <div style="height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 50%; height: 100%; background: var(--primary); border-radius: 4px;"></div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Avg consult: 22 min · Avg wait: 18 min</div>
+                </div>
+                <!-- Dr. Anjali -->
+                <div style="margin-bottom: 14px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px;">
+                    <span style="font-weight: 500;">Dr. Anjali Mehta</span>
+                    <span>15/24 patients · <span style="color: var(--warning);">63%</span></span>
+                  </div>
+                  <div style="height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 63%; height: 100%; background: var(--warning); border-radius: 4px;"></div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Avg consult: 12 min · Avg wait: 28 min</div>
+                </div>
+                <!-- Dr. Rajesh -->
+                <div style="margin-bottom: 14px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px;">
+                    <span style="font-weight: 500;">Dr. Rajesh Kumar</span>
+                    <span>6/18 patients · <span style="color: var(--text-muted);">33%</span></span>
+                  </div>
+                  <div style="height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 33%; height: 100%; background: var(--text-muted); border-radius: 4px;"></div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Avg consult: 18 min · Avg wait: 15 min</div>
+                </div>
+                <!-- Dr. Neha -->
+                <div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px;">
+                    <span style="font-weight: 500;">Dr. Neha Kapoor</span>
+                    <span>6/14 patients · <span style="color: var(--text-muted);">43%</span></span>
+                  </div>
+                  <div style="height: 8px; background: var(--bg-surface); border-radius: 4px; overflow: hidden;">
+                    <div style="width: 43%; height: 100%; background: var(--cyan); border-radius: 4px;"></div>
+                  </div>
+                  <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Avg consult: 20 min · Avg wait: 20 min</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
+            <!-- Wait Time Distribution -->
+            <div class="card">
+              <div class="card-header">
+                <h3 style="font-size: 13px;">⏳ Wait Time Distribution</h3>
+              </div>
+              <div class="card-body" style="font-size: 12px;">
+                <div style="margin-bottom: 10px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span>0–10 min</span>
+                    <span style="color: var(--success);">12 patients</span>
+                  </div>
+                  <div style="height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 48%; height: 100%; background: var(--success); border-radius: 3px;"></div>
+                  </div>
+                </div>
+                <div style="margin-bottom: 10px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span>10–20 min</span>
+                    <span style="color: var(--primary);">8 patients</span>
+                  </div>
+                  <div style="height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 32%; height: 100%; background: var(--primary); border-radius: 3px;"></div>
+                  </div>
+                </div>
+                <div style="margin-bottom: 10px;">
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span>20–30 min</span>
+                    <span style="color: var(--warning);">3 patients</span>
+                  </div>
+                  <div style="height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 12%; height: 100%; background: var(--warning); border-radius: 3px;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="display: flex; justify-content: space-between; margin-bottom: 3px;">
+                    <span>30+ min</span>
+                    <span style="color: var(--danger);">2 patients</span>
+                  </div>
+                  <div style="height: 6px; background: var(--bg-surface); border-radius: 3px; overflow: hidden;">
+                    <div style="width: 8%; height: 100%; background: var(--danger); border-radius: 3px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Consultation Types -->
+            <div class="card">
+              <div class="card-header">
+                <h3 style="font-size: 13px;">🏥 Consultation Types</h3>
+              </div>
+              <div class="card-body" style="font-size: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <div class="flex items-center gap-2">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--primary);"></span>
+                    <span>General OPD</span>
+                  </div>
+                  <span style="font-weight: 600;">28 <span style="color: var(--text-muted); font-weight: 400;">(60%)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <div class="flex items-center gap-2">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--cyan);"></span>
+                    <span>Follow-up</span>
+                  </div>
+                  <span style="font-weight: 600;">10 <span style="color: var(--text-muted); font-weight: 400;">(21%)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <div class="flex items-center gap-2">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--danger);"></span>
+                    <span>Emergency</span>
+                  </div>
+                  <span style="font-weight: 600;">3 <span style="color: var(--text-muted); font-weight: 400;">(6%)</span></span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+                  <div class="flex items-center gap-2">
+                    <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--purple);"></span>
+                    <span>Teleconsult</span>
+                  </div>
+                  <span style="font-weight: 600;">6 <span style="color: var(--text-muted); font-weight: 400;">(13%)</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Revenue Breakdown -->
+            <div class="card">
+              <div class="card-header">
+                <h3 style="font-size: 13px;">💰 Revenue Breakdown</h3>
+              </div>
+              <div class="card-body" style="font-size: 12px;">
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <span>Consultation Fees</span>
+                  <span style="font-weight: 600;">₹23,500</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <span>Investigations</span>
+                  <span style="font-weight: 600;">₹67,200</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <span>Procedures</span>
+                  <span style="font-weight: 600;">₹18,000</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border);">
+                  <span>Pharmacy</span>
+                  <span style="font-weight: 600;">₹12,800</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; font-weight: 700; font-size: 14px;">
+                  <span>Total</span>
+                  <span style="color: var(--primary);">₹1,21,500</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main-area -->
+  </div><!-- /app-shell -->
+
+  <!-- ================================================================
+       TAB SWITCHING + SIDEBAR ACTIVE STATE
+       ================================================================ -->
+  <script>
+    function showScreen(screenId) {
+      // Hide all screens
+      document.querySelectorAll('.screen-content').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      // Show target screen
+      var target = document.getElementById('screen-' + screenId);
+      if (target) target.classList.add('active');
+
+      // Update screen tabs
+      document.querySelectorAll('.screen-tab').forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      // Find the tab that matches
+      var tabs = document.querySelectorAll('.screen-tab');
+      var screenMap = {
+        'queue': 0, 'walkin': 1, 'vitals': 2, 'consult': 3,
+        'rx': 4, 'schedule': 5, 'followup': 6, 'analytics': 7
+      };
+      if (screenMap[screenId] !== undefined && tabs[screenMap[screenId]]) {
+        tabs[screenMap[screenId]].classList.add('active');
+      }
+
+      // Update sidebar active state
+      var sidebarLinks = document.querySelectorAll('.sidebar-nav .nav-section:nth-child(2) .nav-item');
+      sidebarLinks.forEach(function(link) { link.classList.remove('active'); });
+      if (screenMap[screenId] !== undefined && sidebarLinks[screenMap[screenId]]) {
+        sidebarLinks[screenMap[screenId]].classList.add('active');
+      }
+
+      // Update breadcrumb
+      var breadcrumbMap = {
+        'queue': "Today's Queue", 'walkin': 'Walk-In Registration',
+        'vitals': 'Vitals Station', 'consult': 'Consultation Workspace',
+        'rx': 'Prescription Builder', 'schedule': 'Scheduling',
+        'followup': 'Follow-ups', 'analytics': 'Analytics'
+      };
+      var breadcrumb = document.querySelector('.breadcrumb');
+      if (breadcrumb && breadcrumbMap[screenId]) {
+        breadcrumb.innerHTML = 'OPD › <span>' + breadcrumbMap[screenId] + '</span>';
+      }
+
+      // Update user role context based on screen
+      var roleMap = {
+        'queue': { name: 'Rekha Sharma', role: 'Front Desk · Reception', initials: 'RS' },
+        'walkin': { name: 'Rekha Sharma', role: 'Front Desk · Reception', initials: 'RS' },
+        'vitals': { name: 'Sunita Yadav', role: 'Nurse · Triage', initials: 'SY' },
+        'consult': { name: 'Dr. Priya Sharma', role: 'Doctor · Gen. Medicine', initials: 'PS' },
+        'rx': { name: 'Dr. Priya Sharma', role: 'Doctor · Gen. Medicine', initials: 'PS' },
+        'schedule': { name: 'Rekha Sharma', role: 'Front Desk · Reception', initials: 'RS' },
+        'followup': { name: 'Rekha Sharma', role: 'Front Desk · Reception', initials: 'RS' },
+        'analytics': { name: 'Dr. Anil Kapoor', role: 'Admin · HOD Medicine', initials: 'AK' }
+      };
+      var userInfo = roleMap[screenId];
+      if (userInfo) {
+        var nameEl = document.querySelector('.sidebar-user .info .name');
+        var roleEl = document.querySelector('.sidebar-user .info .role');
+        var avatarEl = document.querySelector('.sidebar-user .avatar');
+        if (nameEl) nameEl.textContent = userInfo.name;
+        if (roleEl) roleEl.textContent = userInfo.role;
+        if (avatarEl) avatarEl.textContent = userInfo.initials;
+      }
+    }
+  </script>
+</body>
+</html>

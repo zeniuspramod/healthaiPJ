@@ -25,7 +25,6 @@ import {
   Switch,
   Checkbox,
 } from "@healthai/ui";
-import { TabsContent } from "@healthai/ui";
 import { ShieldCheck } from "lucide-react";
 import type { ProvisionStaffRequest } from "@/services/staff-provisioning";
 import type { StaffMemberResponse } from "@/services/staff-member/staff-member.contract";
@@ -111,6 +110,7 @@ interface BaseTabProps {
   register: UseFormRegister<ProvisionStaffRequest>;
   errors: FieldErrors<ProvisionStaffRequest>;
   isSubmitting: boolean;
+  isActive: boolean;
 }
 
 interface SelectTabProps extends BaseTabProps {
@@ -133,9 +133,14 @@ export function PersonalTab({
   setValue,
   initialData,
   isSubmitting,
+  isActive,
 }: SelectTabProps): ReactNode {
   return (
-    <TabsContent value="personal" className="space-y-4 mt-4">
+    <div
+      className={`space-y-4 mt-4 ${isActive ? "block" : "hidden"}`}
+      role="tabpanel"
+      aria-hidden={!isActive}
+    >
       <div className="grid grid-cols-3 gap-4">
         <FormField
           label="First Name"
@@ -303,7 +308,7 @@ export function PersonalTab({
           />
         </FormField>
       </div>
-    </TabsContent>
+    </div>
   );
 }
 
@@ -317,12 +322,17 @@ export function EmploymentTab({
   setValue,
   initialData,
   isSubmitting,
+  isActive,
   departments,
 }: SelectTabProps & {
   departments?: { data?: DepartmentOption[] };
 }): ReactNode {
   return (
-    <TabsContent value="employment" className="space-y-4 mt-4">
+    <div
+      className={`space-y-4 mt-4 ${isActive ? "block" : "hidden"}`}
+      role="tabpanel"
+      aria-hidden={!isActive}
+    >
       <div className="grid grid-cols-2 gap-4">
         <FormField label="Category" required error={errors.category?.message}>
           <Select
@@ -422,7 +432,7 @@ export function EmploymentTab({
           />
         </FormField>
       </div>
-    </TabsContent>
+    </div>
   );
 }
 
@@ -434,10 +444,15 @@ export function ProfessionalTab({
   register,
   errors,
   isSubmitting,
+  isActive,
   isClinicalStaff,
 }: BaseTabProps & { isClinicalStaff: boolean }): ReactNode {
   return (
-    <TabsContent value="professional" className="space-y-4 mt-4">
+    <div
+      className={`space-y-4 mt-4 ${isActive ? "block" : "hidden"}`}
+      role="tabpanel"
+      aria-hidden={!isActive}
+    >
       {!isClinicalStaff && (
         <div className="p-4 bg-muted rounded-md">
           <p className="text-sm text-muted-foreground">
@@ -487,7 +502,7 @@ export function ProfessionalTab({
           />
         </FormField>
       </div>
-    </TabsContent>
+    </div>
   );
 }
 
@@ -499,9 +514,14 @@ export function EmergencyTab({
   register,
   errors,
   isSubmitting,
+  isActive,
 }: BaseTabProps): ReactNode {
   return (
-    <TabsContent value="emergency" className="space-y-4 mt-4">
+    <div
+      className={`space-y-4 mt-4 ${isActive ? "block" : "hidden"}`}
+      role="tabpanel"
+      aria-hidden={!isActive}
+    >
       <div className="grid grid-cols-2 gap-4">
         <FormField label="Contact Name">
           <Input
@@ -537,7 +557,7 @@ export function EmergencyTab({
           />
         </div>
       </FormField>
-    </TabsContent>
+    </div>
   );
 }
 
@@ -550,6 +570,7 @@ interface SystemAccessTabProps {
   onToggleAccess: (checked: boolean) => void;
   errors: FieldErrors<ProvisionStaffRequest>;
   isSubmitting: boolean;
+  isActive: boolean;
   availableRoles: RoleSummary[];
   selectedRoleIds: string[];
   onRoleToggle: (roleId: string, checked: boolean) => void;
@@ -561,13 +582,18 @@ export function SystemAccessTab({
   onToggleAccess,
   errors,
   isSubmitting,
+  isActive,
   availableRoles,
   selectedRoleIds,
   onRoleToggle,
   onSendWelcomeEmailChange,
 }: SystemAccessTabProps): ReactNode {
   return (
-    <TabsContent value="access" className="space-y-4 mt-4">
+    <div
+      className={`space-y-4 mt-4 ${isActive ? "block" : "hidden"}`}
+      role="tabpanel"
+      aria-hidden={!isActive}
+    >
       <div className="flex items-center justify-between p-4 border rounded-lg">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
@@ -645,7 +671,7 @@ export function SystemAccessTab({
           </div>
         </div>
       )}
-    </TabsContent>
+    </div>
   );
 }
 
