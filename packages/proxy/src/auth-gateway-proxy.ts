@@ -86,27 +86,33 @@ export function createAuthGatewayProxy(options: AuthGatewayProxyOptions) {
         // 3. VALIDATE WITH AUTH GATEWAY
         // ═══════════════════════════════════════════════════════════
         try {
-            const response = await fetch(
-                `${ServiceURLs.authGateway.internal}/api/internal/validate`,
-                {
-                    headers: {
-                        'Cookie': `auth_token=${authToken.value}`
-                    },
-                    cache: 'no-store'
-                }
-            )
+            const validateUrl = `${ServiceURLs.authGateway.internal}/api/internal/validate`
+            console.log('[Proxy] Validating token with Auth Gateway:', validateUrl)
+            console.log('[Proxy] Auth token present:', !!authToken.value)
+            
+            const response = await fetch(validateUrl, {
+                headers: {
+                    'Cookie': `auth_token=${authToken.value}`
+                },
+                cache: 'no-store'
+            })
+
+            console.log('[Proxy] Auth Gateway response status:', response.status)
 
             if (!response.ok) {
+                console.error('[Proxy] Auth Gateway validation failed:', response.status, response.statusText)
                 const loginUrl = `${ServiceURLs.authGateway.public}/login`
                 return NextResponse.redirect(new URL(loginUrl, request.url))
             }
 
             const data = await response.json()
+            console.log('[Proxy] Token validated successfully for user:', data.user?.email)
 
             // ═══════════════════════════════════════════════════════════
             // 4. ROLE VALIDATION (if required)
             // ═══════════════════════════════════════════════════════════
             if (options.requiredRole && data.user.role !== options.requiredRole) {
+                console.error('[Proxy] Role mismatch. Required:', options.requiredRole, 'Got:', data.user.role)
                 const loginUrl = `${ServiceURLs.authGateway.public}/login?error=unauthorized`
                 return NextResponse.redirect(new URL(loginUrl, request.url))
             }
@@ -142,6 +148,9 @@ export function createAuthGatewayProxy(options: AuthGatewayProxyOptions) {
             }
 
             console.error('[Proxy] Error validating auth gateway session:', error)
+            console.error('[Proxy] Auth Gateway URL was:', ServiceURLs.authGateway.internal)
+            console.error('[Proxy] Error details:', error instanceof Error ? error.message : String(error))
+            
             const loginUrl = `${ServiceURLs.authGateway.public}/login?error=session_error`
             return NextResponse.redirect(new URL(loginUrl, request.url))
         }

@@ -45,7 +45,7 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
           name: `${admin.firstName} ${admin.lastName}`,
           email: admin.email,
           phone: admin.phone,
-          role: admin.role,
+          role: 'role' in admin ? admin.role : 'admin',
           status: admin.isActive ? 'active' : 'inactive',
           createdAt: admin.createdAt,
           lastLoginAt: null, // lastLoginAt is not available in Administrator type, only in AdministratorDetails

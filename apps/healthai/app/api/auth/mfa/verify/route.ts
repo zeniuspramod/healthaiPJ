@@ -54,7 +54,8 @@ import { MfaVerifySchema } from "@/lib/validation";
  * - Creates cross-portal session on successful verification
  * - Returns exchange code for portal redirection
  */
-async function mfaVerifyHandler(req: NextRequest): Promise<NextResponse> {
+async function mfaVerifyHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. VALIDATE REQUEST BODY

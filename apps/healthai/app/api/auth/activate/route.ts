@@ -60,7 +60,8 @@ import crypto from "crypto";
  * 6. Mark activation token as used
  * 7. Return appropriate redirect URL based on user type
  */
-async function activateHandler(req: NextRequest): Promise<NextResponse> {
+async function activateHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. VALIDATE REQUEST BODY

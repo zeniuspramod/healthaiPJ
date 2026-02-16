@@ -81,7 +81,7 @@ export { TenantOrchestratorService as TenantService } from "./platform/tenant/te
 // Also export specialized services for direct access
 export { TenantCreationService } from "./platform/tenant/tenant-creation.service";
 export { TenantProvisioningService } from "./platform/tenant/tenant-provisioning.service";
-export { TenantConfigService } from "./platform/tenant/tenant-config.service";
+export { TenantConfigService as TenantConfigSeedService } from "./platform/tenant/tenant-config.service";
 export { TenantSubscriptionService } from "./platform/tenant/tenant-subscription.service";
 export { TenantQueryService } from "./platform/tenant/tenant-query.service";
 export { TenantModificationService } from "./platform/tenant/tenant-modification.service";

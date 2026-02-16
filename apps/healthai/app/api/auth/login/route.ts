@@ -46,7 +46,8 @@ import { LoginRequestSchema } from "@/lib/validation";
  *
  * Rate Limit: 5 requests per 15 minutes per IP (RateLimitPresets.auth)
  */
-async function loginHandler(req: NextRequest): Promise<NextResponse> {
+async function loginHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. VALIDATE REQUEST BODY
@@ -96,8 +97,10 @@ async function loginHandler(req: NextRequest): Promise<NextResponse> {
     // ═══════════════════════════════════════════════════════════
     // 4. CREATE CROSS-PORTAL SESSION
     // ═══════════════════════════════════════════════════════════
-    console.log(`[Auth Gateway] Creating cross-portal session for ${resolution.email}...`);
-    
+    console.log(
+      `[Auth Gateway] Creating cross-portal session for ${resolution.email}...`,
+    );
+
     let session;
     try {
       session = await CrossPortalSessionService.createSession({
@@ -160,8 +163,8 @@ async function loginHandler(req: NextRequest): Promise<NextResponse> {
     return response;
   } catch (error: any) {
     // Log error for debugging (consider using a proper logger in production)
-    console.error('[Auth Gateway] Login error:', error);
-    console.error('[Auth Gateway] Error stack:', error.stack);
+    console.error("[Auth Gateway] Login error:", error);
+    console.error("[Auth Gateway] Error stack:", error.stack);
 
     return NextResponse.json(
       {

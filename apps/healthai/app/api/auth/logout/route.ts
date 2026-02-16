@@ -44,7 +44,8 @@ import {
  * - Clears auth_token cookie even if session revocation fails
  * - Includes CORS headers for cross-origin logout support
  */
-async function logoutHandler(req: NextRequest): Promise<NextResponse> {
+async function logoutHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. EXTRACT SESSION TOKEN
@@ -105,7 +106,8 @@ async function logoutHandler(req: NextRequest): Promise<NextResponse> {
  * Response:
  * - 204: No content with CORS headers
  */
-async function logoutOptionsHandler(req: NextRequest): Promise<NextResponse> {
+async function logoutOptionsHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   const response = new NextResponse(null, { status: 204 });
   response.headers.set(
     "Access-Control-Allow-Origin",

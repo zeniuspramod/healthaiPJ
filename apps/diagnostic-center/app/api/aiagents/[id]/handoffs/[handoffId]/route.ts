@@ -34,8 +34,6 @@ type RouteContext = {
   params: Promise<{ id: string; handoffId: string }>;
 };
 
-type UpdateHandoffData = z.infer<typeof UpdateHandoffSchema>;
-
 // ============================================================================
 // SECTION 3: HANDLER FUNCTIONS (Required)
 // ============================================================================

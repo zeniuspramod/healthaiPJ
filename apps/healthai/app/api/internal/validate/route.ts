@@ -69,7 +69,8 @@ interface ValidateResponse {
  * - Returns cached user data from session (no additional DB queries)
  * - Supports multiple token sources for flexibility
  */
-async function validateHandler(req: NextRequest): Promise<NextResponse> {
+async function validateHandler(...args: unknown[]): Promise<Response> {
+  const req = args[0] as NextRequest;
   try {
     // ═══════════════════════════════════════════════════════════
     // 1. EXTRACT SESSION TOKEN
