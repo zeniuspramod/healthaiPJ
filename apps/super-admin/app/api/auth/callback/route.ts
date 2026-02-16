@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { CrossPortalSessionService, withRateLimit, RateLimitPresets } from '@healthai/services'
+import { ServiceURLs } from '@healthai/config'
 import { z } from 'zod'
 
 // ============================================================================
@@ -15,32 +16,25 @@ const callbackQuerySchema = z.object({
 // ============================================================================
 
 function redirectToLogin(error: string, baseUrl: string) {
-    const authGatewayUrl = process.env.NEXT_PUBLIC_AUTH_GATEWAY_URL || 'http://localhost:3004'
+    const authGatewayUrl = ServiceURLs.authGateway.public
     return NextResponse.redirect(new URL(`${authGatewayUrl}/login?error=${error}`, baseUrl))
 }
 
 function redirectToDashboard(sessionToken: string, request: NextRequest) {
-    // Use server-side env var for runtime flexibility
-    const baseUrl = process.env.SUPER_ADMIN_URL || new URL(request.url).origin
+    // Use ServiceURLs for consistent configuration management
+    const baseUrl = ServiceURLs.superAdmin.public
 
     console.log('[Callback] ===== REDIRECT TO DASHBOARD =====')
-    console.log('[Callback] baseUrl:', baseUrl)
     console.log('[Callback] request.url:', request.url)
-    console.log('[Callback] request.url.origin:', new URL(request.url).origin)
-    console.log('[Callback] SUPER_ADMIN_URL env:', process.env.SUPER_ADMIN_URL)
+    console.log('[Callback] Final baseUrl:', baseUrl)
     
     const response = NextResponse.redirect(new URL('/dashboard', baseUrl))
 
     // Determine if we're in a secure context (HTTPS)
     const isSecure = request.url.startsWith('https://') || process.env.NODE_ENV === 'production'
-    
-    // Extract domain for cookie (remove port if present)
-    const urlObj = new URL(request.url)
-    const domain = urlObj.hostname  
 
     console.log('[Callback] Cookie settings:')
     console.log('[Callback]   - domain: NOT SET (will default to current domain)')
-    console.log('[Callback]   - current hostname:', domain)
     console.log('[Callback]   - secure:', isSecure)
     console.log('[Callback]   - token length:', sessionToken.length)
 
@@ -101,8 +95,6 @@ function handleError(error: unknown, request: NextRequest): NextResponse {
  * - 302: Redirect to login with error on failure
  */
 async function handleGet(request: NextRequest) {
-    const ip = request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown'
-    
     try {
         // Validate query parameters
         const searchParams = request.nextUrl.searchParams

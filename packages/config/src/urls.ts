@@ -58,7 +58,7 @@ export class ServiceURLs {
   static get diagnostic() {
     return {
       get public() {
-        return ServiceURLs.getOptional("NEXT_PUBLIC_DIAGNOSTIC_URL", "http://localhost:3002");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_DIAGNOSTIC_URL", "http://localhost:3003");
       },
     };
   }
@@ -141,7 +141,7 @@ export class ServiceURLs {
   static get healthai() {
     return {
       get public() {
-        return ServiceURLs.getOptional("NEXT_PUBLIC_SITE_URL", "http://localhost:3004");
+        return ServiceURLs.getOptional("NEXT_PUBLIC_AUTH_GATEWAY_URL", "http://localhost:3004");
       },
     };
   }
@@ -178,8 +178,8 @@ export class ServiceURLs {
         return process.env.NEXT_PUBLIC_PATIENT_URL;
       case "NEXT_PUBLIC_DENTAL_PORTAL_URL":
         return process.env.NEXT_PUBLIC_DENTAL_PORTAL_URL;
-      case "NEXT_PUBLIC_SITE_URL":
-        return process.env.NEXT_PUBLIC_SITE_URL;
+      // case "NEXT_PUBLIC_SITE_URL":
+      //   return process.env.NEXT_PUBLIC_SITE_URL;
       case "NEXT_PUBLIC_HOSPITAL_URL":
         return process.env.NEXT_PUBLIC_HOSPITAL_URL;
       default:
