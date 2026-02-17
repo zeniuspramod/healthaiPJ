@@ -169,29 +169,6 @@ export class UserCreationService {
   }
 
   /**
-   * Determines the correct database context based on tenant type
-   * 
-   * @param tenantId - Tenant identifier
-   * @returns Tenant type from management database
-   */
-  private static async getTenantType(tenantId: string): Promise<string | null> {
-    const tenant = await managementDb.tenant.findUnique({
-      where: { id: tenantId },
-      select: { type: true },
-    });
-    return tenant?.type || null;
-  }
-
-  /**
-   * Check if a tenant is a diagnostic center
-   * Used to determine which database context to use
-   */
-  private static async isDiagnosticCenter(tenantId: string): Promise<boolean> {
-    const tenantType = await this.getTenantType(tenantId);
-    return tenantType === "diagnostic_center";
-  }
-
-  /**
    * Check if a tenant is a dental clinic
    * Used to determine which database context to use (dental vs application)
    */
@@ -219,8 +196,11 @@ export class UserCreationService {
    * Used to determine which database context to use (hospital vs application)
    */
   private static async isHospital(tenantId: string): Promise<boolean> {
-    const tenantType = await this.getTenantType(tenantId);
-    return tenantType === "hospital";
+    const tenant = await managementDb.tenant.findUnique({
+      where: { id: tenantId },
+      select: { type: true },
+    });
+    return tenant?.type === "hospital";
   }
 
   private static async createProfileInTargetDb(
@@ -241,161 +221,144 @@ export class UserCreationService {
       return admin.id;
     }
 
-    // For tenant-based users, determine the correct database by tenant type
-    // This ensures users are created in the correct schema regardless of portal parameter
-    if (input.tenantId) {
-      // Priority 1: Diagnostic Center (check tenant type, not just portal parameter)
-      if (await this.isDiagnosticCenter(input.tenantId)) {
-        const { db } = await getDiagnosticTenantContext(input.tenantId);
+    // Diagnostic User Profile
+    if (input.portal === "diagnostic" && input.tenantId) {
+      const { db } = await getDiagnosticTenantContext(input.tenantId);
 
-        // Check if user already exists in diagnostic DB to avoid unique constraint error
-        const existingUser = await db.user.findUnique({
-          where: { email: input.email },
-        });
+      // Check if user already exists in diagnostic DB to avoid unique constraint error
+      const existingUser = await db.user.findUnique({
+        where: { email: input.email },
+      });
 
-        if (existingUser) {
-          console.log(
-            `[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`,
-          );
-          return existingUser.id;
-        }
-
-        /**
-         * Create user in diagnostic database
-         * 
-         * Note: staffType, specialty, qualification, and registrationNo fields
-         * only exist in the diagnostic schema. They are conditionally included
-         * using spread operators to maintain compatibility with other schemas
-         * (hospital, dental, application) that don't have these fields.
-         * 
-         * This prevents Prisma errors when the same CreateUserInput interface
-         * is used across different database contexts.
-         */
-        const user = await db.user.create({
-          data: {
-            email: input.email,
-            // password explicitly excluded - handled by AuthIdentity
-            firstName: input.firstName,
-            lastName: input.lastName,
-            role: input.role,
-            tenantId: input.tenantId,
-            phone: input.phone || "",
-            // Diagnostic-specific fields (conditionally included for schema compatibility)
-            ...(input.staffType && { staffType: input.staffType }),
-            ...(input.specialty && { specialty: input.specialty }),
-            ...(input.qualification && { qualification: input.qualification }),
-            ...(input.registrationNo && { registrationNo: input.registrationNo }),
-            isActive: true,
-          },
-        });
+      if (existingUser) {
         console.log(
-          `[UserCreation] Successfully created user in diagnostic DB: ${user.id}`,
+          `[UserCreation] User ${input.email} already exists in diagnostic DB. Linking to existing profile.`,
         );
-        return user.id;
+        return existingUser.id;
       }
 
-      // Priority 2: Hospital (check tenant type)
-      if (await this.isHospital(input.tenantId)) {
-        console.log(
-          `[UserCreation] Creating user in HOSPITAL database for tenant: ${input.tenantId}`,
-        );
-        const { db } = await getHospitalTenantContext(input.tenantId);
-
-        // Check if user already exists in hospital DB to avoid unique constraint error
-        // Hospital schema uses composite unique on [tenantId, email]
-        const existingUser = await db.user.findUnique({
-          where: {
-            tenantId_email: {
-              tenantId: input.tenantId,
-              email: input.email,
-            },
-          },
-        });
-
-        if (existingUser) {
-          console.log(
-            `[UserCreation] User ${input.email} already exists in hospital DB. Linking to existing profile.`,
-          );
-          return existingUser.id;
-        }
-
-        const user = await db.user.create({
-          data: {
-            email: input.email,
-            firstName: input.firstName,
-            lastName: input.lastName,
-            tenantId: input.tenantId,
-            phone: input.phone || "",
-            isActive: true,
-            isVerified: false,
-          },
-        });
-
-        // Provision StaffMember + admin UserRole for the hospital admin (Req 2.1, 2.2)
-        try {
-          await this.provisionHospitalStaff(db, input, user.id);
-        } catch (staffError) {
-          console.error(
-            `[UserCreation] StaffMember/UserRole creation failed. Rolling back hospital user ${user.id}`,
-            staffError,
-          );
-          await this.rollbackProfile(input, user.id);
-          throw staffError;
-        }
-
-        console.log(
-          `[UserCreation] Successfully created user + staff in hospital DB: ${user.id}`,
-        );
-        return user.id;
-      }
-
-      // Priority 3: Dental Clinic (check tenant type and specialty)
-      if (await this.isDentalClinic(input.tenantId)) {
-        console.log(
-          `[UserCreation] Creating user in DENTAL database for tenant: ${input.tenantId}`,
-        );
-        const { db } = await getDentalTenantContext(input.tenantId);
-
-        // Check if user already exists in dental DB to avoid unique constraint error
-        const existingUser = await db.user.findUnique({
-          where: { email: input.email },
-        });
-
-        if (existingUser) {
-          console.log(
-            `[UserCreation] User ${input.email} already exists in dental DB. Linking to existing profile.`,
-          );
-          return existingUser.id;
-        }
-
-        // Prepare and validate user data to ensure no password is set
-        // NOTE: Dental schema does NOT have patientId field
-        const userData = {
+      const user = await db.user.create({
+        data: {
           email: input.email,
+          // password explicitly excluded - handled by AuthIdentity
           firstName: input.firstName,
           lastName: input.lastName,
           role: input.role,
           tenantId: input.tenantId,
           phone: input.phone || "",
+          staffType: input.staffType,
+          specialty: input.specialty,
+          qualification: input.qualification,
+          registrationNo: input.registrationNo,
           isActive: true,
-          // password field explicitly excluded
-          // patientId field does NOT exist in dental schema
-        };
+        },
+      });
+      return user.id;
+    }
 
-        // Validate user data follows authentication architecture requirements
-        UserValidationService.validateUserCreation(userData);
+    // Hospital User Profile (must check BEFORE dental clinic)
+    if (input.tenantId && (await this.isHospital(input.tenantId))) {
+      console.log(
+        `[UserCreation] Creating user in HOSPITAL database for tenant: ${input.tenantId}`,
+      );
+      const { db } = await getHospitalTenantContext(input.tenantId);
 
-        const user = await db.user.create({
-          data: userData,
-        });
+      // Check if user already exists in hospital DB to avoid unique constraint error
+      // Hospital schema uses composite unique on [tenantId, email]
+      const existingUser = await db.user.findUnique({
+        where: {
+          tenantId_email: {
+            tenantId: input.tenantId,
+            email: input.email,
+          },
+        },
+      });
 
+      if (existingUser) {
         console.log(
-          `[UserCreation] Successfully created user in dental DB: ${user.id}`,
+          `[UserCreation] User ${input.email} already exists in hospital DB. Linking to existing profile.`,
         );
-        return user.id;
+        return existingUser.id;
       }
 
-      // Priority 4: Application/Tenant Database (fallback for other clinic types)
+      const user = await db.user.create({
+        data: {
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+          tenantId: input.tenantId,
+          phone: input.phone || "",
+          isActive: true,
+          isVerified: false,
+        },
+      });
+
+      // Provision StaffMember + admin UserRole for the hospital admin (Req 2.1, 2.2)
+      try {
+        await this.provisionHospitalStaff(db, input, user.id);
+      } catch (staffError) {
+        console.error(
+          `[UserCreation] StaffMember/UserRole creation failed. Rolling back hospital user ${user.id}`,
+          staffError,
+        );
+        await this.rollbackProfile(input, user.id);
+        throw staffError;
+      }
+
+      console.log(
+        `[UserCreation] Successfully created user + staff in hospital DB: ${user.id}`,
+      );
+      return user.id;
+    }
+
+    // Dental Clinic User Profile
+    if (input.tenantId && (await this.isDentalClinic(input.tenantId))) {
+      console.log(
+        `[UserCreation] Creating user in DENTAL database for tenant: ${input.tenantId}`,
+      );
+      const { db } = await getDentalTenantContext(input.tenantId);
+
+      // Check if user already exists in dental DB to avoid unique constraint error
+      const existingUser = await db.user.findUnique({
+        where: { email: input.email },
+      });
+
+      if (existingUser) {
+        console.log(
+          `[UserCreation] User ${input.email} already exists in dental DB. Linking to existing profile.`,
+        );
+        return existingUser.id;
+      }
+
+      // Prepare and validate user data to ensure no password is set
+      // NOTE: Dental schema does NOT have patientId field
+      const userData = {
+        email: input.email,
+        firstName: input.firstName,
+        lastName: input.lastName,
+        role: input.role,
+        tenantId: input.tenantId,
+        phone: input.phone || "",
+        isActive: true,
+        // password field explicitly excluded
+        // patientId field does NOT exist in dental schema
+      };
+
+      // Validate user data follows authentication architecture requirements
+      UserValidationService.validateUserCreation(userData);
+
+      const user = await db.user.create({
+        data: userData,
+      });
+
+      console.log(
+        `[UserCreation] Successfully created user in dental DB: ${user.id}`,
+      );
+      return user.id;
+    }
+
+    // Application/Tenant/Patient Profile (hospitals, non-dental clinics)
+    if (input.tenantId) {
       const { db } = await getTenantContext(input.tenantId);
 
       // Check if user already exists in application DB to avoid unique constraint error
@@ -429,9 +392,6 @@ export class UserCreationService {
       const user = await db.user.create({
         data: userData,
       });
-      console.log(
-        `[UserCreation] Successfully created user in application DB: ${user.id}`,
-      );
       return user.id;
     }
 

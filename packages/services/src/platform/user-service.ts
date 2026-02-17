@@ -50,6 +50,8 @@ export class UserService {
         const { AuthIdentityService } = await import('../auth/auth-identity-service')
         const TenantNotificationService = await import('./tenant-notification-service')
 
+        console.log("P Inside User Service : Createuser ")
+        console.log("P Inside User Service : Createuser input values ", input)
         // Delegate to the centralized service which creates AuthIdentity + Profile
         const result = await UserCreationService.createUser({
             email: input.email,
