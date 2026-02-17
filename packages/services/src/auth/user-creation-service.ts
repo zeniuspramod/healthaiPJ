@@ -1,15 +1,12 @@
 import {
   managementDb,
-  ApplicationClient,
   getTenantContext,
   getDiagnosticTenantContext,
   getDentalTenantContext,
   getHospitalTenantContext,
-  ManagementTypes,
 } from "@healthai/database";
 import { AuthIdentityService } from "./auth-identity-service";
 import { UserValidationService } from "../validation/user-validation-service";
-import bcrypt from "bcryptjs";
 
 // ---------------------------------------------------------------------------
 // CONSTANTS — Hospital Staff Provisioning Defaults
@@ -240,6 +237,17 @@ export class UserCreationService {
         return existingUser.id;
       }
 
+      /**
+       * Create user in diagnostic database
+       * 
+       * Note: staffType, specialty, qualification, and registrationNo fields
+       * only exist in the diagnostic schema. They are conditionally included
+       * using spread operators to maintain compatibility with other schemas
+       * (hospital, dental, application) that don't have these fields.
+       * 
+       * This prevents Prisma errors when the same CreateUserInput interface
+       * is used across different database contexts.
+       */
       const user = await db.user.create({
         data: {
           email: input.email,
@@ -249,10 +257,11 @@ export class UserCreationService {
           role: input.role,
           tenantId: input.tenantId,
           phone: input.phone || "",
-          staffType: input.staffType,
-          specialty: input.specialty,
-          qualification: input.qualification,
-          registrationNo: input.registrationNo,
+          // Diagnostic-specific fields (conditionally included for schema compatibility)
+          ...(input.staffType && { staffType: input.staffType }),
+          ...(input.specialty && { specialty: input.specialty }),
+          ...(input.qualification && { qualification: input.qualification }),
+          ...(input.registrationNo && { registrationNo: input.registrationNo }),
           isActive: true,
         },
       });
