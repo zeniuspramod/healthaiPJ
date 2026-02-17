@@ -10,7 +10,9 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
   try {
     const params = await context.params
     const tenantId = params.id
-
+console.log("TRying to debug pramod ")
+console.log("TRying to debug pramod Contaxt value ", context)
+//console.log("TRying to debug pramod prisma value ", prisma)
     // 1. Get Tenant details
     const tenant = await prisma.tenant.findUnique({
       where: { id: tenantId },
@@ -28,7 +30,7 @@ export const GET = withSuperAdmin(async (request: Request, context: any) => {
         { status: 404 }
       )
     }
-
+console.log("find tenant  ")
     // 2. Use AdministratorProvisioningService directly instead of HTTP call
     console.log(
       `[SuperAdmin] Fetching administrators for tenant: ${tenantId} (type: ${tenant.type}, deployment: ${tenant.deploymentModel})`
