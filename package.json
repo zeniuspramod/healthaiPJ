@@ -13,9 +13,7 @@
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky install",
     "clear-queue": "ts-node scripts/clear-test-queue.ts",
-    "generate": "prisma generate",
-    "build": "prisma generate",
-    "postinstall": "prisma generate"
+    "db:generate": "turbo run db:generate"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
