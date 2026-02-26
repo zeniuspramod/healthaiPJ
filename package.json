@@ -12,7 +12,7 @@
     "test:coverage": "turbo run test:coverage",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky install",
-    "clear-queue": "ts-node scripts/clear-test-queue.ts",
+    "clear-queue": "ts-node scripts/clear-test-queue.ts"
    
   },
   "devDependencies": {
